@@ -4,7 +4,7 @@ author: Liran Tal"
 description: 
 pubDate: 2024-06-27
 slug: "popular-javascript-polyfill-library-delivers-malware-nodejs-core-performance-boosts"
-image: ~/assets/images/blog/intro-to-prototype-pollution.png
+image: ~/../public/images/newsletter/polyfill.png
 ---
 
 ![malware code found in polyfill.js library from cdn.polyfill.io](/images/newsletter/polyfill.png)

@@ -4,7 +4,7 @@ author: Liran Tal"
 description: 
 pubDate: 2024-07-14
 slug: "nodejs-security-release-react-server-components-authorization-bypass"
-image: ~/assets/images/blog/intro-to-prototype-pollution.png
+image: ~/../public/images/newsletter/react-server-components-authorization-bypass.png
 ---
 
 ​[How easy it is to introduce broken access control when using React Server Components?](https://www.nodejs-security.com/blog/how-to-protect-against-a-security-breach-in-react-server-components) In this RSC example, Sasha shared on Twitter how they inadvertently wrote a React Server Component code that would have resulted in a security breach, if not refactored in time to fix the issue. It is very apparent that this is a very confusing security issue to developers based on social chatter.  <sub>[nodejs-security.com]</sub>
