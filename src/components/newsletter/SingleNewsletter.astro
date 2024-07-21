@@ -23,14 +23,15 @@ const { Content } = await entry.render();
 			>
 				{
                     // split a text line by command and return a span block break for each item
-                    post.title.split(',').map((text, index) => {
-                        return (
-                            index === 0 ? 
-                            <span class="block">{text},</span> :
-                            index === post.title.split(',').length - 1 ?
-                                <span>{text}</span> : <span class="block">{text},</span>   
-                        )
-                    })
+                    // post.title.split(',').map((text, index) => {
+                    //     return (
+                    //         index === 0 ? 
+                    //         <span class="block">{text},</span> :
+                    //         index === post.title.split(',').length - 1 ?
+                    //             <span>{text}</span> : <span class="block">{text},</span>   
+                    //     )
+                    // })
+					post.title
                 }
 			</h1>
 
