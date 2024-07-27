@@ -1,5 +1,39 @@
 ---
 import { Code } from 'astro:components';
+
+const codeVulnerable = `    import fs from "node:fs"
+    import path from "node:path"
+    import fastify from "fastify"
+
+    fastify.get("/static", async (req, rep) => {
+        const filename = req.query.filename
+        const filePath = path.join(
+            "/opt/app/uploads", filename)
+
+        const fileContents = fs.readFileSync(filePath)
+        rep.code(200).send(fileContents)
+    });
+
+    fastify.listen({ port: 3000 })`
+
+const codeVulnerableHint = `    import fs from "node:fs"
+    import path from "node:path"
+    import fastify from "fastify"
+
+    fastify.get("/static", async (req, rep) => {
+        const filename = req.query.filename
+        // ❌ path is insecurely constructed by concatenating
+        //    user input which could include path traversal '../'
+        //    and read files outside the uploads/ directory
+        const filePath = path.join(
+            "/opt/app/uploads", filename)
+
+
+        const fileContents = fs.readFileSync(filePath)
+        rep.code(200).send(fileContents)
+    })
+
+    fastify.listen({ port: 3000 })`
 ---
 
 <section class="items-center md:w-3/5 px-4 mx-auto flex-col justify-center my-24">
@@ -13,6 +47,7 @@ import { Code } from 'astro:components';
     </p>
 
     <div class="bg-gray-50 dark:bg-gray-800 rounded-t-md p-2">
+        <div class="flex flex-row gap-4 justify-between">
         <p
             class="bg-blue-100 text-red-800 text-xs font-medium inline-flex items-center px-2.5 py-0.5 rounded-md dark:bg-gray-700 dark:text-red-400"
         >
@@ -32,35 +67,50 @@ import { Code } from 'astro:components';
             >
             Vulnerable Code
         </p>
+        <a id="code-snippet-1-btn" href="#"
+            class="bg-blue-100 text-blue-800 text-xs font-medium inline-flex items-center px-2.5 py-0.5 rounded-md dark:bg-gray-700 dark:text-blue-400"
+        >
+            Toggle Hint
+        </a>
+        </div>
     </div>
     <div class="text-xs md:text-base">
-        <Code
-            code={`
-    const fs = require("fs");
-    const path = require("path");
-    const fastify = require("fastify")();
-
-    const config = require('./config.json');
-
-    fastify.get("/static", async (req, rep) => {
-
-        const filename = req.query.filename;
-        const filePath = path.join(
-            "/opt/app/uploads", filename);
-
-        try {
-            const fileContents = fs.readFileSync(
-                filePath);
-            rep.code(200).send(fileContents);
-        } catch (err) {
-            rep.code(404).send("File not found");
-        }
-    });
-
-    fastify.listen({ port: 3000 });
-    `}
-            theme="material-theme-palenight"
-            lang="js"
-        />
+        <div style="display: block" id="code-snippet-1-vuln">
+            <Code
+                code={codeVulnerable}
+                theme="material-theme-palenight"
+                lang="js"
+            />
+        </div>
+        <div style="display: none" id="code-snippet-1-hint">
+            <Code
+                code={codeVulnerableHint}
+                theme="material-theme-palenight"
+                lang="js"
+            />
+        </div>
     </div>
 </section>
+
+<script>
+    // on document ready attach an onClick event handler for toggleCodeHint:
+    document.addEventListener("DOMContentLoaded", function() {
+        const vulnCode = document.querySelector("#code-snippet-1-vuln");
+        const hintCode = document.querySelector("#code-snippet-1-hint");
+
+        const toggleCodeHint = function(e) {
+            e.preventDefault();
+            
+            if (vulnCode.style.display === "none") {
+                vulnCode.style.display = "block";
+                hintCode.style.display = "none";
+            } else {
+                vulnCode.style.display = "none";
+                hintCode.style.display = "block";
+            }
+        }
+
+        const hintLink = document.getElementById("code-snippet-1-btn");
+        hintLink.addEventListener("click", toggleCodeHint);
+    });
+</script>
