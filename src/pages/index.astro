@@ -46,12 +46,6 @@ export const prerender = false
 		priceAfterDiscount={bundlePricing.priceAfterDiscount}
 	/>
 
-	<AmazonSearch
-		discountPercentage={bundlePricing.discountPercentage}
-		linkBuy={bundlePricing.linkBuy}
-		priceAfterDiscount={bundlePricing.priceAfterDiscount}
-	/>
-
 	<VulnerableCodeSnippet1 />
 
 	<NpmInstallVulnerable />
@@ -87,6 +81,12 @@ export const prerender = false
 	<VulnerableCodeSnippet2 />
 
 	<TestimonialCollection />
+
+	<AmazonSearch
+		discountPercentage={bundlePricing.discountPercentage}
+		linkBuy={bundlePricing.linkBuy}
+		priceAfterDiscount={bundlePricing.priceAfterDiscount}
+	/>
 
 	<BookModulesCommandInjectionHighLevel />
 
