@@ -47,10 +47,10 @@ export const { getStaticPaths, GET } = OGImageRoute({
 				path: bgFile,
 				fit: 'fill',
 			},
-			padding: 44,
+			padding: 52,
 			font: {
 				title: {
-					size: 52,
+					size: 48,
 					lineHeight: 1.2,
 					families: [
 						'Work Sans',
@@ -68,7 +68,7 @@ export const { getStaticPaths, GET } = OGImageRoute({
 					color: [255, 255, 255],
 				},
 				description: {
-					size: 42,
+					size: 38,
 					lineHeight: 1.2,
 					families: ['Inter', 'Noto Sans', 'Noto Sans SC', 'Noto Sans JP'],
 					weight: 'Normal',
