@@ -13,15 +13,15 @@ image: ~/../public/images/newsletter/prototype-pollution.png
 
 ## Headlines
 
-​[​**🚧 Node.js 22.5.0 included a bug that broke many builds**​](https://nodejs.org/en/blog/release/v22.5.1) — A bug in Node.js 22.5.0 caused many CI setups to fail their npm and yarn build workflows. **Upgrade to Node.js 22.5.1 for a fix** <sub>nodejs</sub>
+​[​🚧 Node.js 22.5.0 included a bug that broke many builds](https://nodejs.org/en/blog/release/v22.5.1) — A bug in Node.js 22.5.0 caused many CI setups to fail their npm and yarn build workflows. **Upgrade to Node.js 22.5.1 for a fix** <sub>nodejs</sub>
 
-​[​**$ node --experimental-permission --allow-fs-write=***​](https://github.com/nodejs/node/pull/53609) — On-going discussion on the Node.js repository about verbose runtime warning when wildcards are used in filesystem trust policy <sub>github</sub>
+​[​$ node --experimental-permission --allow-fs-write=​](https://github.com/nodejs/node/pull/53609) — On-going discussion on the Node.js repository about verbose runtime warning when wildcards are used in filesystem trust policy <sub>github</sub>
 
-​[​**import sqlite from 'node:sqlite'**​](https://github.com/nodejs/node/pull/53752) — SQLite is coming to a Node.js runtime version near you with initial support being merged in Node.js core <sub>github</sub>
+​[​import sqlite from 'node:sqlite'​](https://github.com/nodejs/node/pull/53752) — SQLite is coming to a Node.js runtime version near you with initial support being merged in Node.js core <sub>github</sub>
 
-​[​**Carlos Sousa**​](https://github.com/ada-url/ada/pull/674)​[​ **improves Node.js URL.canParse performance by 50%**​](https://github.com/ada-url/ada/pull/674) <sub>github</sub>
+​[Carlos Sousa improves Node.js URL.canParse performance by 50%​](https://github.com/ada-url/ada/pull/674) <sub>github</sub>
 
-​[​**Yagiz Nizipli**​](https://github.com/nodejs/node/pull/53667)​[​ **with more performance magic: fs.dir 100% faster**​](https://0reg.dev/blog/electron-math) <sub>github</sub>
+​[​Yagiz Nizipli​ with more performance magic: fs.dir 100% faster​](https://0reg.dev/blog/electron-math) <sub>github</sub>
 
 ​
 🚨 Lodash prototype pollution vulnerabilities, upgrade to >= 4.17.17 affected versions are vulnerable through the zipObjectDeep function due to improper user input sanitization in the baseZipObject function:
