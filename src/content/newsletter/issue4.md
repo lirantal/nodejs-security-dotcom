@@ -39,8 +39,8 @@ A git diff, courtesy of one of my side projects:
 
 ## On npm
 
-- ​[​**Arcjet**​](https://arcjet.com)​ — Arcjet adds a security layer in your server code to help developers with rate limiting, email validation and other security concerns. Arcjet supports Node.js as well as server-side rendered JavaScript via Next.js and other JavaScript runtimes (a la Bun and Hono).
-- [**pkg.pkr.new**](https://github.com/stackblitz-labs/pkg.pr.new) — From StackBlitz, a new way to release packages for npm by supporting continuous preview of releases without the need to publish to npm registry directly.
+- ​[​Arcjet​](https://arcjet.com)​ — Arcjet adds a security layer in your server code to help developers with rate limiting, email validation and other security concerns. Arcjet supports Node.js as well as server-side rendered JavaScript via Next.js and other JavaScript runtimes (a la Bun and Hono).
+- [pkg.pkr.new](https://github.com/stackblitz-labs/pkg.pr.new) — From StackBlitz, a new way to release packages for npm by supporting continuous preview of releases without the need to publish to npm registry directly.
 
 ## New Security Vulnerabilities
 
