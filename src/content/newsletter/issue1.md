@@ -1,6 +1,6 @@
 ---
 title: Popular JavaScript polyfill library delivers malware, Node.js core performance boosts and more
-author: Liran Tal"
+author: "Liran Tal"
 description: 
 pubDate: 2024-06-27
 slug: "popular-javascript-polyfill-library-delivers-malware-nodejs-core-performance-boosts"

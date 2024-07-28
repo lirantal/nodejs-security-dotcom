@@ -1,6 +1,6 @@
 ---
 title: Revisiting Prototype Pollution vulnerabilities in JavaScript, Disruptive Node.js 22.5.0 version get fixed, Nuxt security, and Nuxt v4.0​
-author: Liran Tal"
+author: "Liran Tal"
 description: 
 pubDate: 2024-07-22
 slug: "revisiting-prototype-pollution-vulnerabilities-in-javascript-disruptive-node-js-22-5-0-version-get-fixed-nuxt-security-and-nuxt-v4-0"
