@@ -1,12 +1,13 @@
 ---
-title: "Node API Security"
+title: "NodeJS Secure Coding"
 description: >-
   
-pubDate: '2024-03-02'
+pubDate: '2025-12-12'
 categories: ['']
 keywords: []
-slug: 'a'
+slug: ''
 draft: true
 tags: ['nodejs', 'secure', 'configuration']
 image: ~/assets/images/blog/nodejs-vulnerability-scanner-eol.jpeg
 ---
+
