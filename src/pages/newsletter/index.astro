@@ -54,29 +54,32 @@ const sortedByDateDescendingEntries = newsletterEntries.sort((a, b) => {
 										></path>
 									</svg>
 
-									<span class="text-sm">
-										<time datetime={item.data.pubDate.toISOString()}>
-											{item.data.pubDate.toISOString().substring(0, 10)}
-										</time>
-										
-									</span>
+									<a href={`/newsletter/${item.slug}`}>
+										<span class="text-sm">
+											Issue #{sortedByDateDescendingEntries.length - index}:
+										</span>
+
+										<span class="text-sm">
+											<time datetime={item.data.pubDate.toISOString()}>
+												{item.data.pubDate.toISOString().substring(0, 10)}
+											</time>
+										</span>
+									</a>							
 								</li>
-								<span class="mt-1 text-sm">
-									Issue #{sortedByDateDescendingEntries.length - index}
-								</span>
+								
 							</div>
 
-								<h2 class="text-xl">
-									<a href={`/newsletter/${item.slug}`}>{item.data.title}</a>
+								
+								<h2 class="mt-2 text-xl">
+									<a href={`/newsletter/${item.slug}`}>{item.data.title}
+										<div class="text-indigo-500 inline-flex items-center">
+											<svg class="w-3 h-3 ml-2" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+											<path d="M5 12h14"></path>
+											<path d="M12 5l7 7-7 7"></path>
+											</svg>
+										</div>
+									</a>
 								</h2>
-								<p class="leading-relaxed"></p>
-								<a class="text-indigo-500 inline-flex items-center mt-4" href={`/newsletter/${item.slug}`}>
-									Read
-									<svg class="w-4 h-4 ml-2" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-									<path d="M5 12h14"></path>
-									<path d="M12 5l7 7-7 7"></path>
-									</svg>
-								</a>
 							</div>
 						</div>
 					</div>
