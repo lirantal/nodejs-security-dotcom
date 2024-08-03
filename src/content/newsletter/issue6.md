@@ -44,6 +44,18 @@ image: ~/../public/images/newsletter/dr-axel-rauschmayer-free-javascript-books.p
 
 - vue-template-compiler found vulnerable to [​Cross-site Scripting​](https://security.snyk.io/vuln/SNYK-JS-VUETEMPLATECOMPILER-7554675), 24 July 2024
 
+## Node.js Tip of the Week
+
+🔮 New Node.js feature is environment variables support — You can keep using dotenv, or you can remove it and spin up Node.js with:
+
+```sh
+node --env-file=./.env
+```
+
+and it will automatically populate your `process.env`:
+
+![nodejs environment variables support with --env](/images/newsletter/nodejs-env-file.png)
+
 ## Hiring
 
 - Mindera hiring for [​Backend Software Engineer, Node.js​](https://apply.workable.com/minderacraft/j/1BA8B4C207/) in 🇵🇹

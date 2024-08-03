@@ -45,9 +45,18 @@ Noteworthy Node.js CLI frameworks:
 - ​[​resvg-js​](https://github.com/yisibl/resvg-js)​ — A high-performance SVG renderer and toolkit, powered by Rust based `resvg` and `napi-rs`.
 - ​[​configstore​](https://www.npmjs.com/package/configstore)​ — Easily load and persist config without having to think about where and how.
 
+
 ## New Security Vulnerabilities
 
-- **vue-template-compiler** found vulnerable to [​Cross-site Scripting​](https://security.snyk.io/vuln/SNYK-JS-VUETEMPLATECOMPILER-7554675), 24 July 2024
+- **@75lb/deepmerge** found vulnerable to [Prototype Pollution](https://security.snyk.io/vuln/SNYK-JS-75LBDEEPMERGE-7575311), 31 July 2024
+- **json-override** found vulnerable to [Prototype Pollution](https://security.snyk.io/vuln/SNYK-JS-JSONOVERRIDE-7575312), 31 July 2024
+- **kibana** found vulnerable to [Denial of Service](https://security.snyk.io/package/npm/kibana), 31 July 2024
+
+## Node.js Tip of the Week
+
+🔮 New in Node.js native test runner — You can mock method calls with `mock.method(object, method)` and supply an optional implementation too:
+
+![NodeJS Native Test Runner](/images/newsletter/nodejs-native-test-runner.png)
 
 ## Hiring
 
