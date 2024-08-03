@@ -12,8 +12,6 @@ image: ~/../public/images/newsletter/
 
 ​[​Environment variables and configuration anti patterns in Node.js applications​](https://lirantal.com/blog/environment-variables-configuration-anti-patterns-node-js-applications) — Do you use `.env.development` ? or maybe `_process.env[KEY]_` ? These are just a few of regular Node.js configuration anti-patterns I see in web applications this is a long post on them.
 
----
-
 ## Headlines
 
 ​[​Best Practices for Bootstrapping a Node.js Application Configuration​](https://lirantal.com/blog/best-practices-for-bootstrapping-a-node-js-application-configuration) — A direct continuation to the above article, these are my opinionated best practices for managing configuration in Node.js applications.
@@ -21,6 +19,12 @@ image: ~/../public/images/newsletter/
 ​​[​Profiling Node.js Applications​](https://betterstack.com/community/guides/scaling-nodejs/profiling-nodejs-applications/) — A well-rounded step-by-step blog posts on how to use the internal Node.js profiler, DevTools, the Node.js Inspector and the _perf_ tool. Serving a good introduction to the scope of finding performance bottlenecks.
 
 [🦖 Deno adds new Reference API docs​](https://docs.deno.com/api/deno/).
+
+---
+
+wow Coinbase just recently shelled $500,000 in their bug bounty program 😮💰
+
+![coinbase paid 500,000 USD in their bug bounty program](/images/newsletter/coinbase-bug-bounty.png)
 
 ​​[​Analyzing Real-World Node.js Command Injection Examples​](https://www.nodejs-security.com/blog/securing-your-nodejs-apps-by-analyzing-real-world-command-injection-examples).
 
