@@ -23,7 +23,7 @@ image: ~/../public/images/newsletter/react-server-components-authorization-bypas
 
 ![new dependencies advisor](/images/newsletter/new-dependencies-advisor.png)
 
-<hr/>
+---
 
 Care to meet many Node.js collaborators and developers in a Ireland castle? Get tickets to [NodeConf EU](https://www.nodeconf.eu/) conference happening on November 4-6, 2024. FYI, the Call For Papers is also open, submit talks!
 
@@ -53,7 +53,7 @@ Care to meet many Node.js collaborators and developers in a Ireland castle? Get 
 - Datadog hiring for [Library Software Engineer, Node.js](https://careers.datadoghq.com/detail/5863184/?gh_jid=5863184) in EMEA
 - Datadog hiring for [Staff Software Engineer JS, React](https://careers.datadoghq.com/detail/5731186/?gh_jid=5731186) in 🇮🇳
 
-<hr/>
+---
 
 > you should pin your actions usage to a SHA. Want the security but don't want the bother, [Frizbee](https://github.com/stacklok/frizbee-action) can take care of that for you 
 

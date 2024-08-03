@@ -22,7 +22,7 @@ image: ~/../public/images/newsletter/polyfill.png
 
 [The security vulnerability of serving images via a route as opposed to static middleware in Node.js](https://www.nodejs-security.com/blog/security-vulnerability-serving-images-via-route-nodejs) <sub>[nodejs-security.com]</sub>
 
-<hr/>
+---
 
 In other news, a tutorial on the devto website wants to teach developers about building Node.js servers and completely fails to provide security disclaimers or follow secure coding practices. Surely, there are other issues at play but I'll give the author the benefit of the doubt they wanted to teach the basics. Hopefully you can find the security issues here:
 
@@ -50,7 +50,7 @@ In other news, a tutorial on the devto website wants to teach developers about b
 - Datadog hiring for [Library Software Engineer, Node.js](https://careers.datadoghq.com/detail/5863184/?gh_jid=5863184) in EMEA
 - Datadog hiring for [Software Engineer, Web Browser SDK](https://careers.datadoghq.com/detail/5731186/?gh_jid=5731186) in 🇵🇹
 
-
+---
 
 > ICYMI - node:test now supports experimental ESM+CJS module mocking it will remain experimental at least until the folks maintaining node figure out how they want module hooks to work, June 19, 2024​
 

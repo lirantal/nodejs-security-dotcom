@@ -21,7 +21,7 @@ Given that a Security Researcher was awarded $10,000 for a Dependency Confusion 
 
 [Rafael Gonzaga shares the nodejs-cve-checker repository](https://github.com/nodejs/nodejs-cve-checker/issues) — Tooling to help keep track of validated and confirmed CVEs that were published to NVD after a Node.js Security release.
 
-<hr/>
+---
 
 ## Node.js News
 
