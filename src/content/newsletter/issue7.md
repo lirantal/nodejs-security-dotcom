@@ -47,6 +47,14 @@ It is a [​Node.js data validating tutorial​](https://blog.appsignal.com/202
 
 - vue-template-compiler found vulnerable to [​Cross-site Scripting​](https://security.snyk.io/vuln/SNYK-JS-VUETEMPLATECOMPILER-7554675), 24 July 2024
 
+## Node.js Tip of the Week
+
+🔮 Ditch `__dirname` and its alternatives.
+
+Node.js v20.11.0 and Node.js v21.2.0 with built-in support for `import.meta.dirname` and `import.meta.filename`.
+
+![Node.js support for __dirname using import.meta](/images/newsletter/nodejs-import-meta-dirname.png)
+
 ## Hiring
 
 - Mindera hiring for [​Backend Software Engineer, Node.js​](https://apply.workable.com/minderacraft/j/1BA8B4C207/) in 🇵🇹
