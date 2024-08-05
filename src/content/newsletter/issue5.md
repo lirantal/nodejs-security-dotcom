@@ -1,19 +1,23 @@
 ---
-title: "Building Node.js CLIs - Pretty Layouts & Best Practices and Semantic version releases​"
+title: "Building Secure Node.js CLIs - Argument Injection, Pretty Layouts, Best Practices and Semantic Version Releases​"
 author: "Liran Tal"
 description: 
-pubDate: 2024-08-04
-slug: "building-nodejs-clis"
-draft: true
+pubDate: 2024-08-05
+slug: "building-secure-node-js-cli"
 image: ~/../public/images/newsletter/nodejs-cli-apps-best-practices.png
 ---
 
+ [38 ​Node.js CLI Best Practices​](https://github.com/lirantal/nodejs-cli-apps-best-practices) — A collection of curated best practices on how to build successful, empathic and user-friendly Node.js Command Line Interface (CLI) applications.
 
-[​Node.js CLI Best Practices​](https://github.com/lirantal/nodejs-cli-apps-best-practices) — A collection of curated best practices on how to build successful, empathic and user-friendly Node.js Command Line Interface (CLI) applications.
+ This list also features a **Security** section, featuring a security tip on avoiding Argument Injection vulnerabilities (which is thoroughly explained in my [Node.js Secure Coding](https://www.nodejs-security.com/book/command-injection) book).
 
 ![nodejs-cli-apps-best-practices](/images/newsletter/nodejs-cli-apps-best-practices.png)
 
 ## Headlines
+
+​[​Destroyed by Dashes: CVE-2023-26143​](https://www.nodejs-security.com/blog/destroyed-by-dashes-how-two-hyphens-cause-argument-injection-vulnerability-in-blamer-npm-package) — How two hyphens cause argument injection vulnerability in the `blamer` npm package? see how I exploited the `git blame` command to overwrite arbitrary files.
+
+![Snyk Advisor shows Blamer package on npm with 50k downloads found vulnerable to a type of command injection vulnerability](/images/newsletter/blamer-npm-package-on-snyk-advisor.png)
 
 ​[​@xterm/xtermjs​](https://xtermjs.org/) — Build terminals in the browser.
 

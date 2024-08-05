@@ -8,9 +8,7 @@ draft: true
 image: ~/../public/images/newsletter/blamer-npm-package-on-snyk-advisor.png
 ---
 
-​[​Destroyed by Dashes: CVE-2023-26143​](https://www.nodejs-security.com/blog/destroyed-by-dashes-how-two-hyphens-cause-argument-injection-vulnerability-in-blamer-npm-package) — How two hyphens cause argument injection vulnerability in _blamer_ npm package? the story unfolds how the package allowed overwriting arbitrary files by exploiting the `_git blame_` command.
-
-![Snyk Advisor shows blamer npm package](/images/newsletter/blamer-npm-package-on-snyk-advisor.png)
+<TBD Headline>
 
 ## Headlines
 
