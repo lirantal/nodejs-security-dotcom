@@ -13,7 +13,7 @@ image: ~/assets/images/blog/express-static-serve-image-files-insecure.png
 
 Node.js developers building on a web framework like Express.js might be inclined to serve images via a programmatic route controller that they can build their business logic in instead of using static middleware. However, this approach can introduce security vulnerabilities to your application, and result in path traversal attacks.
 
-In this article, I'll show you why this concern, that was brought up as a [real question on reddit](https://www.reddit.com/r/node/comments/1cs8az0/is_there_a_way_to_serve_images_via_a_route_as/) is an imminnet security risk, and even more alarming, how the most upvoted answer on the thread is a security vulnerability waiting to happen.
+In this article, I'll show you why this concern, that was brought up as a [real question on reddit](https://www.reddit.com/r/node/comments/1cs8az0/is_there_a_way_to_serve_images_via_a_route_as/) is an imminent security risk, and even more alarming, how the most up-voted answer on the thread is a security vulnerability waiting to happen.
 
 Put your seatbelt on, we're going to explore the security risks of serving images via a route and how this approach greatly undermines the security of your Node.js application.
 
