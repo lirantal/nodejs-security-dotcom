@@ -2,12 +2,11 @@
 title: "Free JavaScript books, Node.js UDP Permission Model support & Performance gains, StackBlitz new npm package release previewer"
 author: "Liran Tal"
 description: 
-pubDate: 2024-08-10
+pubDate: 2024-08-26
 slug: "free-javascript-books-nodejs"
 draft: true
 image: ~/../public/images/newsletter/dr-axel-rauschmayer-free-javascript-books.png
 ---
-
 
 ​​Dr. Axel Rauschmayer shares his collection of [free JavaScript books​](https://exploringjs.com/)
 

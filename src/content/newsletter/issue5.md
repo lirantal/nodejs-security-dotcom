@@ -7,9 +7,9 @@ slug: "building-secure-node-js-cli"
 image: ~/../public/images/newsletter/nodejs-cli-apps-best-practices.png
 ---
 
- [38 ​Node.js CLI Best Practices​](https://github.com/lirantal/nodejs-cli-apps-best-practices) — A collection of curated best practices on how to build successful, empathic and user-friendly Node.js Command Line Interface (CLI) applications.
+[38 ​Node.js CLI Best Practices​](https://github.com/lirantal/nodejs-cli-apps-best-practices) — A collection of curated best practices on how to build successful, empathic and user-friendly Node.js Command Line Interface (CLI) applications.
 
- This list also features a **Security** section, featuring a security tip on avoiding Argument Injection vulnerabilities (which is thoroughly explained in my [Node.js Secure Coding](https://www.nodejs-security.com/book/command-injection) book).
+This list also features a **Security** section, featuring a security tip on avoiding Argument Injection vulnerabilities (which is thoroughly explained in my [Node.js Secure Coding](https://www.nodejs-security.com/book/command-injection) book).
 
 ![nodejs-cli-apps-best-practices](/images/newsletter/nodejs-cli-apps-best-practices.png)
 

@@ -2,7 +2,7 @@
 title: "Anti-Patterns and Best Practices in Node.js configuration, Profiling Node.js, Node.js local-first Logging System, and Deno new reference API docs"
 author: "Liran Tal"
 description: 
-pubDate: 2024-08-20
+pubDate: 2024-09-16
 slug: "best-practices-nodejs-node-js-configuration"
 draft: true
 image: ~/../public/images/newsletter/
@@ -47,6 +47,18 @@ Does anyone want to take a guess on the multiple security vulnerabilities in thi
 ## New Security Vulnerabilities
 
 - vue-template-compiler found vulnerable to [​Cross-site Scripting​](https://security.snyk.io/vuln/SNYK-JS-VUETEMPLATECOMPILER-7554675), 24 July 2024
+
+## Node.js Tip of the Week
+
+🔮 New Node.js feature is a fancy Deno-like process permissions model - Node.js has those built in with `--experimental-permission` flag
+
+```sh
+node --env-file=.env --experimental-permission server.js
+```
+
+Here's how it looks like in practice:
+
+![NodeJS has a Deno-like process permission-model](/images/newsletter/nodejs-experimental-permission.png)
 
 ## Hiring
 

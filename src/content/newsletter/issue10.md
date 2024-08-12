@@ -2,7 +2,7 @@
 title: "Argument injection vulnerabilities, Node.js security compliance guide, and fuzz testing for JavaScript"
 author: "Liran Tal"
 description: 
-pubDate: 2024-08-28
+pubDate: 2024-10-14
 slug: "argument-injection-vulnerabilities-nodejs"
 draft: true
 image: ~/../public/images/newsletter/blamer-npm-package-on-snyk-advisor.png

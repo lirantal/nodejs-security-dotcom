@@ -2,7 +2,7 @@
 title: "Native TypeScript support in Node.js core? 2024 Node.js security initiatives, vulnerability quiz and selected npm packages"
 author: "Liran Tal"
 description: 
-pubDate: 2024-08-17
+pubDate: 2024-09-02
 slug: "native-typescript-support-nodejs"
 draft: true
 image: ~/../public/images/newsletter/

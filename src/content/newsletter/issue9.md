@@ -2,7 +2,7 @@
 title: "Command Injection intro, Node.js ESM dual support, Corepack core module outlook and new dotenv secrets solution​"
 author: "Liran Tal"
 description: 
-pubDate: 2024-08-25
+pubDate: 2024-09-30
 slug: "command-injection-intro-nodejs"
 draft: true
 image: ~/../public/images/newsletter/brief-introduction-command-injection-nodejs.png
