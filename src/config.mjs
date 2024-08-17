@@ -67,18 +67,29 @@ export const STORE = {
 			priceBeforeDiscount: '$57.60',
 			priceAfterDiscount: '$31.68',
 		},
+		// books bundle 
 		bundle: {
-			discountCode: 'AYMTUXMA',
-			discountPercentage: 62,
-			priceBeforeDiscount: '$115.20',
-			priceAfterDiscount: '$43.77',
+			discountCode: 'GYNDQ0OQ',
+			discountPercentage: 40,
+			priceBeforeDiscount: '$172.80',
+			priceAfterDiscount: '$103.68',
 		},
+		// 2 books bundle
 		AYMTUXMA: {
 			discountCode: 'AYMTUXMA',
-			discountPercentage: 62,
+			discountPercentage: 30,
 			priceBeforeDiscount: '$115.20',
-			priceAfterDiscount: '$43.77',
+			priceAfterDiscount: '$80.64',
 		},
+		// 3 books bundle
+		GYNDQ0OQ: {
+			discountCode: 'GYNDQ0OQ',
+			discountPercentage: 40,
+			priceBeforeDiscount: '$172.80',
+			priceAfterDiscount: '$103.68',
+		},
+		//
+		
 		E0MDYZMW: {
 			discountCode: 'E0MDYZMW',
 			discountPercentage: 100,
