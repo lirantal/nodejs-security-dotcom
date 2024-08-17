@@ -1,0 +1,134 @@
+---
+
+import DeveloperCircles from '~/components/widgets/DeveloperCircles.astro';
+
+const {
+    discountPercentage,
+    priceBeforeDiscount,
+    priceAfterDiscount,
+    linkBuy,
+    linkLearnMore,
+} = Astro.props;
+
+---
+
+<script is:inline>
+    // randomly select a title out of 5 options in the array:
+    const titles = [
+        {
+            title: 'Master Node.js Secure Coding',
+            subtitle: 'Gain comprehensive 100% practical hands-on secure coding techniques'
+        },
+      {
+        title: 'Ship Secure JavaScript Apps',
+        subtitle: 'Master secure coding practices you can apply at work'
+      },
+      {
+        title: 'Become a Node.js Security Wizard',
+        subtitle: 'Learn secure coding techniques and build unbreakable Node.js apps'
+      },
+      {
+        title: 'How Good Is Your Node.js?',
+        subtitle: 'Level up your server-side JavaScript skills to find & fix security issues'
+      },
+      {
+        title: 'Master the Art of Node.js Security',
+        subtitle: 'Become the Node.js Security Wizard at your company by training on backend security techniques and fixing security issues'
+      },
+      {
+        title: 'Master Node.js Security',
+        subtitle: 'Learn how to apply NodeJS Secure Coding techniques to prevent JavaScript Command Injection and Path Traversal vulnerabilities'
+      }
+    ];
+
+    const titleContent = titles[Math.floor(Math.random() * titles.length)];
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const title = document.getElementById('title');
+        title.textContent = titleContent.title;
+
+        const subtitle = document.getElementById('subtitle');
+        subtitle.textContent = titleContent.subtitle;
+    });
+</script>
+
+<section>
+	<!-- <div class="max-w-6xl mx-auto px-4 sm:px-6"> -->
+        <div class="max-w-screen-xl px-2 mx-auto h-screen">
+		<div class="py-6 md:py-10">
+            
+			<div class="text-center pb-4 md:pb-4">
+                <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl dark:text-white">
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-300 to-secondary-500" id="title">
+                        Master Node.js Security
+                    </span>
+                </h1>
+				<div class="max-w-3xl mx-auto">
+                    <p class="mb-4 text-gray-600 lg:mb-4 md:text-xl dark:text-gray-300" id="subtitle">
+                        Learn how to apply NodeJS Secure Coding techniques to prevent JavaScript Command Injection
+                    </p>
+
+                    <!-- start hero CTA button -->
+                    <div class="max-md:flex max-md:flex-col max-md:items-center max-md:justify-center">
+
+                        <div class="mt-2 ml-3">
+                            <a
+                                class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-14 py-2.5 text-center inline-flex items-center me-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                                href={linkBuy}
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                <svg class="w-3.5 h-3.5 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 18 21">
+                                    <path d="M15 12a1 1 0 0 0 .962-.726l2-7A1 1 0 0 0 17 3H3.77L3.175.745A1 1 0 0 0 2.208 0H1a1 1 0 0 0 0 2h.438l.6 2.255v.019l2 7 .746 2.986A3 3 0 1 0 9 17a2.966 2.966 0 0 0-.184-1h2.368c-.118.32-.18.659-.184 1a3 3 0 1 0 3-3H6.78l-.5-2H15Z"/>
+                                </svg>
+                                Buy Now
+                            </a>
+                        </div>
+
+                        <div>
+                            <span class="text-sm text-black dark:text-slate-50">
+                                2 training books for 
+                            </span>
+                            <span class="text-sm font-normal line-through text-slate-400">
+                                {priceBeforeDiscount}
+                            </span>
+        
+                            <span class="ml-1 text-sm text-black dark:text-slate-50">
+                                {priceAfterDiscount}
+                            </span>
+        
+                            <span class="block"></span>
+                        </div>
+                    </div>
+                    <!-- end hero CTA button -->
+
+				</div>
+			</div>
+        
+            <!-- start book cover images -->
+            <div class="mt-12 lg:col-span-4 flex gap-2 items-center justify-center relative">
+                <div>
+                    <img src="/images/book/book-command-injection-cover-light.png" alt="Node.js Secure Coding book on Command Injection vulnerabilities" 
+                        width="180"
+                        class="mx-auto my-4 rounded-lg shadow-lg dark:shadow-gray-500 lg:hover:shadow-2xl hover:relative lg:hover:scale-150 lg:hover:z-10" />
+                </div>      
+                    <div>
+                        <img src="/images/book/book-path-traversal-cover-light.png" alt="Node.js Secure Coding book on Path Traversal vulnerabilities"
+                        width="180"
+                        class="mx-auto my-4 rounded-lg shadow-lg dark:shadow-gray-500 lg:hover:shadow-2xl hover:relative lg:hover:scale-150 lg:hover:z-10" />
+                    </div>
+            </div>
+            <!-- end book cover images -->
+
+            <DeveloperCircles />
+            
+		</div>
+        
+	</div>
+</section>
+
+<style>
+img {
+    z-index: 5;
+  }
+</style>

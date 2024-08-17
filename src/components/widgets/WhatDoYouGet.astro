@@ -1,0 +1,67 @@
+---
+const features = [
+  {
+    text: 'Learn secure coding techniques to prevent',
+    highlight: 'Command Injection vulnerabilities',
+  },
+  {
+    text: 'Learn hardened secure coding preventions to avoid ',
+    highlight: 'Path Traversal vulnerabilities',
+  },
+  {
+    text: 'You analyze vulnerable code found in',
+    highlight: 'real-world npm packages'
+  },
+  {
+    text: 'The books spans more than 223 pages'
+  },
+  {
+    text: 'Learn from security mistakes of 19 vulnerable npm packages'
+  },
+  {
+    text: 'A whooping 73 self-assessment questions to test your knowledge'
+  },
+  {
+    text: 'Learn from mistakes of vulnerable packages with',
+    highlight: 'millions of downloads'
+  },
+];
+---
+
+<section class="items-center md:w-3/5 px-4 mx-auto flex-col justify-center my-4 py-24">
+
+    <h2 id="code-snippet-1" class="mb-4 text-3xl font-bold text-center">What do you get?</h2>
+    <p class="sm:px-8 xl:px-32 text-center mb-4">
+        When you purchase the training books, here is what you can expect:
+    </p>
+    
+     <!-- Start books features -->
+     <div class="mb-4 justify-center items-center flex">
+        <!-- List -->
+        <ul role="list" class="space-y-1 text-gray-500 dark:text-slate-200">
+          {features.map((feature) => (
+            <li class="flex space-x-2 rtl:space-x-reverse items-center">
+              <svg
+                class="flex-shrink-0 w-3.5 h-3.5 text-blue-600 dark:text-blue-500"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5Zm3.707 8.207-4 4a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L9 10.586l3.293-3.293a1 1 0 0 1 1.414 1.414Z"
+                />
+              </svg>
+              <span class="leading-tight">
+                {feature.text}
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-secondary-500 dark:from-purple-300 dark:to-secondary-500">
+                  {feature.highlight}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    <!-- end book features -->
+
+</section>

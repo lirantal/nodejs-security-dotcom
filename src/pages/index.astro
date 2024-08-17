@@ -9,7 +9,9 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 import TestimonialHeroBlock from '~/components/widgets/CommandInjection/TestimonialHeroBlock.astro';
 import TestimonialCollection from '~/components/widgets/TestimonialCollection.astro';
 import DeveloperCompanies from '~/components/widgets/DeveloperCompanies.astro';
-import HeroBookBundle from '~/components/widgets/HeroBookBundle.astro';
+import HeroBookBundle from '~/components/widgets/HeroBookBundleV2.astro';
+import WhatDoYouGet from '~/components/widgets/WhatDoYouGet.astro';
+import TestimonialBySecurityPros from '~/components/widgets/TestimonialBySecurityPros.astro';
 import BookModulesCommandInjectionHighLevel from '~/components/widgets/BookModulesCommandInjectionHighLevel.astro';
 import BookModulesPathTraversalHighLevel from '~/components/widgets/BookModulesPathTraversalHighLevel.astro';
 import BookCoverHeroCommandInjection from '~/components/widgets/CommandInjection/BookCoverHeroCommandInjection.astro';
@@ -46,11 +48,19 @@ export const prerender = false
 		priceAfterDiscount={bundlePricing.priceAfterDiscount}
 	/>
 
+	<WhatDoYouGet />
+
+	<TestimonialCollection />
+
+	<BookAuthor />
+
 	<VulnerableCodeSnippet1 />
 
 	<NpmInstallVulnerable />
 
 	<BookAuthor />
+
+	<DeveloperCompanies />
 
 	<BookCoverHeroCommandInjection
 		linkLearnMore={"/book/command-injection"}
@@ -64,7 +74,7 @@ export const prerender = false
 		bundlePricing={bundlePricing}
 	/>
 
-	<DeveloperCompanies />
+	<TestimonialBySecurityPros />
 
 	<BookCoverHeroPathTraversal
 		linkLearnMore={"/book/path-traversal"}
@@ -80,7 +90,7 @@ export const prerender = false
 
 	<VulnerableCodeSnippet2 />
 
-	<TestimonialCollection />
+	
 
 	<AmazonSearch
 		discountPercentage={bundlePricing.discountPercentage}
