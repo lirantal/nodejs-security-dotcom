@@ -143,7 +143,7 @@ export const STORE = {
 	},
 
 	bundle: {
-		linkBuy: 'https://nodejs-secure-coding.lirantal.com/checkout/buy/8eca5d4c-87fb-41d2-859a-c9d2fa81ffd9',
+		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/81459955-5d6f-4f83-a863-02591d4ca182',
 	},
 
 	CommandInjection: {
