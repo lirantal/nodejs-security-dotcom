@@ -2,6 +2,10 @@
 
 import DeveloperCircles from '~/components/widgets/DeveloperCircles.astro';
 
+const vulnerablePackages = [
+        'next', 'axios', 'fastify', 'st', 'simple-git', 'ejs'
+    ]
+
 const {
     discountPercentage,
     priceBeforeDiscount,
@@ -37,10 +41,9 @@ const {
       },
       {
         title: 'Master Node.js Security',
-        subtitle: 'Learn how to apply NodeJS Secure Coding techniques to prevent JavaScript Command Injection and Path Traversal vulnerabilities'
+        subtitle: 'Learn how to apply NodeJS Secure Coding techniques to prevent vulnerabilities in server-side JavaScript code such as Command Injection, Path Traversal, and Code Injection weaknesses that can be exploited against your Node.js applications'
       }
     ];
-
     const titleContent = titles[Math.floor(Math.random() * titles.length)];
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -57,19 +60,46 @@ const {
         <div class="max-w-screen-xl px-2 mx-auto h-screen">
 		<div class="py-6 md:py-10">
             
-			<div class="text-center pb-4 md:pb-4">
+			<div class="text-center pb-2 md:pb-4">
                 <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl dark:text-white">
                     <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-300 to-secondary-500" id="title">
                         Master Node.js Security
                     </span>
                 </h1>
 				<div class="max-w-3xl mx-auto">
-                    <p class="mb-4 text-gray-600 lg:mb-4 md:text-xl dark:text-gray-300" id="subtitle">
-                        Learn how to apply NodeJS Secure Coding techniques to prevent JavaScript Command Injection
+                    <p class="mb-4 text-gray-600 lg:mb-4 md:text-xl dark:text-gray-300">
+                        Over the years, thousands of security vulnerabilities were discovered for Node.js packages, including 
+
+                        <span class="mx-1">
+                        { 
+                            vulnerablePackages.map((pkg, index) => (
+                                    <code class=" text-sm">
+                                        <span class="text-red-700">
+                                            {pkg}
+                                        </span>
+                                        <span class="-ml-2">
+                                            {index < vulnerablePackages.length - 1 ? ', ' : ''}
+                                        </span>
+                                    </code>
+
+                            ))
+                        }
+                        </span>
+                            and many others.
+
+                        <p class="mb-4 text-gray-600 lg:mb-4 md:text-xl dark:text-gray-300">
+                             It's time you learn from their mistakes, adopt secure coding practices and level up.
+                        </p>
                     </p>
 
+                    <p class="mb-4 text-gray-600 lg:mb-4 md:text-xl dark:text-gray-300" id="subtitle">
+                        Learn how to apply NodeJS Secure Coding techniques to prevent vulnerabilities in server-side JavaScript code such as Command Injection, Path Traversal, and Code Injection weaknesses that can be exploited against your Node.js applications
+                    </p>
+
+
+
                     <!-- start hero CTA button -->
-                    <div class="max-md:flex max-md:flex-col max-md:items-center max-md:justify-center">
+                    <div class="mt-8 max-md:flex max-md:flex-col max-md:items-center max-md:justify-center">
 
                         <div class="mt-2 ml-3">
                             <a
@@ -106,7 +136,7 @@ const {
 			</div>
         
             <!-- start book cover images -->
-            <div class="mt-12 lg:col-span-4 flex gap-2 items-center justify-center relative">
+            <div class="lg:col-span-4 flex gap-2 items-center justify-center relative">
                 <div>
                     <img src="/images/book/book-command-injection-cover-light.png" alt="Node.js Secure Coding book on Command Injection vulnerabilities" 
                         width="180"
@@ -126,7 +156,15 @@ const {
             <!-- end book cover images -->
 
             <DeveloperCircles />
+          
             
+            <div class="mt-20 flex justify-center items-center text-center invisible lg:visible">
+                <div>
+                    Learn more
+                    <svg class="-mt-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M4.29289 8.29289C4.68342 7.90237 5.31658 7.90237 5.70711 8.29289L12 14.5858L18.2929 8.29289C18.6834 7.90237 19.3166 7.90237 19.7071 8.29289C20.0976 8.68342 20.0976 9.31658 19.7071 9.70711L12.7071 16.7071C12.3166 17.0976 11.6834 17.0976 11.2929 16.7071L4.29289 9.70711C3.90237 9.31658 3.90237 8.68342 4.29289 8.29289Z" fill="#000000"></path> </g></svg>
+                </div>
+            </div>
+
 		</div>
         
 	</div>
