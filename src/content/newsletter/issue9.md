@@ -46,6 +46,19 @@ A good ​discussion​ on SQL syntax, abstraction, and the impact on security:
 
 - vue-template-compiler found vulnerable to [​Cross-site Scripting​](https://security.snyk.io/vuln/SNYK-JS-VUETEMPLATECOMPILER-7554675), 24 July 2024
 
+## Node.js Tip of the Week
+
+🔮 New Node.js feature is experimental Node.js test runner capability
+
+Now you can also include coverage reports using the Node.js native test runner with `--experimental-test-coverage`
+
+
+```sh
+node --experimental-test-coverage --test ./tests
+```
+
+![code coverage in nodejs](/images/newsletter/nodejs-experimental-test-coverage.png)
+
 ## Hiring
 
 - Mindera hiring for [​Backend Software Engineer, Node.js​](https://apply.workable.com/minderacraft/j/1BA8B4C207/) in 🇵🇹
