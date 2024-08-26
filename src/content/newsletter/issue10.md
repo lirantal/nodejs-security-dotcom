@@ -38,6 +38,16 @@ See below a screenshot of one of the vulnerable packages I am writing about in t
 ## New Security Vulnerabilities
 
 - vue-template-compiler found vulnerable to [​Cross-site Scripting​](https://security.snyk.io/vuln/SNYK-JS-VUETEMPLATECOMPILER-7554675), 24 July 2024
+  
+## Node.js Tip of the Week
+
+🔮 Ditch `minimatch` and other file globbing dependencies.
+
+Node.js LTS (20.17.0) added experimental support for matching a path to a glob using `matchesGlob` method in the `path` module:
+
+![NodeJS added matchesglob support for matching file paths](/images/newsletter/nodejs-matchesglob.png)
+
+Screenshot courtesy of [@styfle​](https://x.com/styfle/status/1826310997818441893), thanks!
 
 ## Hiring
 
