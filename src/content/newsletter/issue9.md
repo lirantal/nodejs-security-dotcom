@@ -1,5 +1,5 @@
 ---
-title: "Command Injection intro, Node.js ESM dual support, Corepack core module outlook and new dotenv secrets solution​"
+title: "Command Injection intro, Node.js ESM dual support, Corepack core module outlook and StackBlitz new npm package release previewer"
 author: "Liran Tal"
 description: 
 pubDate: 2024-09-30
@@ -22,9 +22,9 @@ image: ~/../public/images/newsletter/brief-introduction-command-injection-nodejs
 
 ​[​Fastify landing v5.0.0-alpha2 with many changes​](https://github.com/fastify/fastify/releases/tag/v5.0.0-alpha.2).
 
-​[​Manage secrets with dotenv? Try dotenvx​](https://github.com/dotenvx/dotenvx?tab=readme-ov-file#encryption) — The maintainers of dotenv, the popular .env secrets file project for Node.js is building a pro-version called dotenvx to improve workflows and secrets management for developers.
+​[​Test your packages before publishing with pkr.pr.new ​](https://github.com/stackblitz-labs/pkg.pr.new) — StackBlitz published a new toolchain to allow for preview releases of npm packages without releasing them to the npmjs registry.
 
-![dotenvx](/images/newsletter/dotenvx.png)
+![pkg-pr-new from stackblitz](/images/newsletter/pkg-pr-new-stackblitz.png)
 
 ---
 
@@ -40,7 +40,6 @@ A good ​discussion​ on SQL syntax, abstraction, and the impact on security:
 - ​[​vuln-regex-detector​](https://www.npmjs.com/package/vuln-regex-detector)​ — This module lets you check a regex for vulnerability. In JavaScript, regular expressions (regexes) can be "vulnerable": susceptible to catastrophic backtracking. If your application is used on the client side, this can be a performance issue. On the server side, this can expose you to Regular Expression Denial of Service (ReDoS).
   
 - ​[​git-secrets​](https://github.com/awslabs/git-secrets)​ — Prevents you from committing secrets and credentials into git repositories.
-
 
 ## New Security Vulnerabilities
 
