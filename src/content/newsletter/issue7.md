@@ -5,7 +5,7 @@ description:
 pubDate: 2024-09-02
 slug: "native-typescript-support-nodejs"
 draft: false
-image: ~/../public/images/newsletter/
+image: ~/../public/images/newsletter/express-poor-cookie-setup.png
 ---
 
 
