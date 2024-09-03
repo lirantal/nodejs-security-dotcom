@@ -35,7 +35,7 @@ It is a [​Node.js data validating tutorial​](https://blog.appsignal.com/202
 
 ![vulnerable snippet of code from Node.js REST API tutorial](/images/newsletter/nodejs-rest-api-tutorial.png)
 
-​[​patch-package​](https://www.npmjs.com/package/patch-package) — A tool in experienced Node.js engineers arsenal is _package-package_, an npm package that allows to easily maintain patches for upstream packages by applying git patch diffs straight in your _node_modules_ directory.
+​[​patch-package​](https://www.npmjs.com/package/patch-package) — A tool in experienced Node.js engineers arsenal is _patch-package_, an npm package that allows to easily maintain patches for upstream packages by applying git patch diffs straight in your _node_modules_ directory.
 
 
 ## 📦 On npm
