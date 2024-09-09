@@ -1,0 +1,77 @@
+---
+title: "Secure coding is so hard even CISA gets it wrong"
+description: >-
+  
+date: '2024-09-19'
+pubDate: '2024-09-19'
+categories: ['']
+keywords: []
+slug: "secure-coding-hard-even-cisa-gets-wrong"
+draft: true
+tags: ['nodejs', 'secure', 'configuration']
+image: ~/assets/images/blog/nodejs-vulnerability-scanner-eol.jpeg
+---
+
+CISA is the Cybersecurity and Infrastructure Security Agency, a US government agency that is supposed to be the expert on cybersecurity. What happens when CISA gets secure coding wrong? Let's explore an example.
+
+In July 2024, CISA released a document called ["Securely Configuring Enterprise Tricorder Devices"](https://www.cisa.gov/resources-tools/resources/secure-design-alert-eliminating-os-command-injection-vulnerabilities) that is supposed to help organizations secure their devices. However, this document is has some errors and incorrect advice. Let's explore some references from this security document and see what is wrong with them.
+
+![CISA OS Command Injection mitigation instructions are wrong](/images/blog/cisa-os-command-injection-mitigation-instructions-are-wrong.png)
+
+## OS Command Injection in the spotlight
+
+First off, CISA's focus on Command Injection vulnerabilities is a good thing. Command Injection is a serious security vulnerability that can lead to remote code execution.
+
+I've personally been involved in security research activities that resulted in disclosing Command Injection vulnerabilities in popular npm packages and writing a [dedicated developer security book on command injection](https://www.nodejs-security.com/book/command-injection) to teach developers about secure coding practices in Node.js.
+
+Moreover, CISA's [Known and Exploited Vulnerabilities (KEV)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) reference cites OS Command Injection quite a few times as a common vulnerability type that is actively exploited by attackers.
+
+Per CISA's definition for Command Injection:
+
+> OS command injection vulnerabilities arise when manufacturers fail to properly validate and sanitize user input when constructing commands to execute on the underlying OS
+
+## CISA Secure Configuration Guide
+
+What are the Secure By Design lessons to learn from CISA's Secure Configuration Guide? Let's explore their recommendations.
+
+> Whenever possible, use built-in library functions that separate commands from their arguments instead of constructing raw strings that are fed into a general-purpose system command.
+
+Using the built-in library function for Node.js developers for example, means that you are urged to use `child_process` core module instead of other third-party dependencies like `execa`. Specifically though, this recommendation mentions to use APIs that separate commands from their arguments which is a good start to prevent Command Injection vulnerabilities. For Node.js developers, this means using `child_process.execFile` instead of `child_process.exec`.
+
+> Use input parameterization to keep data separate from commands; validate and sanitize all user-supplied input.
+
+Not entirely sure how input parameteritzation is different from the above comment about separating commands from their arguments. However, the advice to validate and sanitize all user-supplied input has its place, though by itself it isn't a security control. Why not? because validating and sanitizing input for command injection often relies on a denylist approach which is not recommended for security controls.
+
+> Limit the parts of commands constructed by user input to only what is necessary.
+
+This advice is somewhat affiliated with the principle of least privilege. If you don't need to execute a command, don't do it. If you don't need to execute a command with user input, don't do it either. However, this is somewhat obvious and doesn't provide much value in terms of secure coding practices. Developers will not just execute commands for the sake of it.
+
+So what's wrong with CISA's Secure Configuration Guide? Let's look at their Python example:
+
+```python
+subprocess.run(["mkdir", user_input])
+```
+
+> Note: I also wrote about this and other [common Node.js security mistakes](/blog/common-nodejs-security-issues-mitigation)
+
+The CISA document mentions that you should disallow the use of Python API like `os.system` for concatenating user input with commands. Instead of that, they recommend using `subprocess.run` which separates the command from its arguments.
+
+Yet... there's a particular type of Command Injection vulnerability that is known as Argument Injection.
+
+An Argument Injection vulnerability occurs when user input is concatenated with a command argument, not the command itself. This is a common mistake that developers make when they think they are safe from Command Injection vulnerabilities.
+
+Some operating system commands accept arguments that can be used to execute other commands or side effects like overwriting files. For example, the `tar` command in Unix-like systems accepts the `-exec` argument which can be used to execute arbitrary commands. Similarly, the `find` command accepts the `-exec` argument which can be used to execute arbitrary commands, and the `git fetch` command accepts `--upload-pack` an argument as follows:
+
+```sh
+git fetch origin '--upload-pack=sleep 30; git@g.com/a/b'
+```
+
+## CISA Secure Configuration Guide is not enough
+
+CISA's Secure Configuration Guide is a good start for organizations that are looking to secure their code and while the secure coding advice and their Python example is a step in the right direction, it is not enough to prevent Command Injection vulnerabilities.
+
+Developers need to understand the underlying principles of secure coding practices and how to apply them in their code.
+
+I recommend reading my [write-up on finding an Argument Injection](/blog/destroyed-by-dashes-how-two-hyphens-cause-argument-injection-vulnerability-in-blamer-npm-package) type of OS Command Injection vulnerability in the popular `blamer` npm package.
+
+Better yet, level up your secure coding practices and get my [Node.js Secure Coding book](/book/command-injection) to learn more about secure coding practices in Node.js and how to prevent Command Injection vulnerabilities in your codebase.

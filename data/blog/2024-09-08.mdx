@@ -55,6 +55,8 @@ util.parseUrl = function(str) {
 
 What could go wrong with this URL regex validation code?
 
+<BlogCallToAction client:load />
+
 ## The Vulnerability: CVE-2022-0122
 
 // rephrase this description for a formal tone in an article: parseUrl functionality in node-forge mishandles certain uses of backslash such as https:/\/\/\ and interprets the URI as a relative path. Browsers accept backslashes after the protocol, and treat it as a normal slash, while node-forge sees it as a relative path and leads to URL Redirection to Untrusted Site.
