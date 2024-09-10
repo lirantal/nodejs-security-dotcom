@@ -7,7 +7,7 @@ pubDate: '2024-09-10'
 categories: ['']
 keywords: []
 slug: 'node-api-security'
-draft: true
+draft: false
 tags: ['nodejs', 'secure', 'configuration']
 image: ~/assets/images/blog/node-api-security.jpg
 ---
@@ -73,6 +73,8 @@ return s;
 Can you find the vulnerability in the code above and figure out how HTTP Parameter Pollution (HPP) could be used to bypass the security controls and access unauthorized data?
 
 As for GraphQL based APIs, the security concerns are different and are more inherent to how GraphQL servers are implemented and how they handle user input. For example, a common security issue with GraphQL is the ability to perform a Denial of Service (DoS) attack by sending a large query to the server that would consume a lot of resources and slow down the server.
+
+<BlogCallToAction client:load />
 
 ## Broken Authorization
 
