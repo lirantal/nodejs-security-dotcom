@@ -59,9 +59,7 @@ What could go wrong with this URL regex validation code?
 
 ## The Vulnerability: CVE-2022-0122
 
-// rephrase this description for a formal tone in an article: parseUrl functionality in node-forge mishandles certain uses of backslash such as https:/\/\/\ and interprets the URI as a relative path. Browsers accept backslashes after the protocol, and treat it as a normal slash, while node-forge sees it as a relative path and leads to URL Redirection to Untrusted Site.
-
-The `parseUrl` function in the `node-forge` npm package makes use of a regex pattern that is vulnerable to a URL redirection. If an attacker provides a URL with a backslash after the protocol, such as `https:/\/\/\`, the `parseUrl` function will interpret the URL as a relative path and redirect the user to an untrusted site.
+The function from the `node-forge` packaged called `parseUrl` makes use of a regex pattern that is vulnerable to a URL redirection. If an attacker provides a URL with a backslash after the protocol, such as `https:/\/\/\`, the `parseUrl` function will interpret the URL as a relative path and redirect the user to an untrusted site.
 
 The vulnerable regex pattern used in the `parseUrl` function is `^(https?):\/\/([^:&^\/]*):?(\d*)(.*)$` creates room for URL confusion and redirection to an untrusted site due to the backslash after the protocol in the URL provided by the attacker.
 
