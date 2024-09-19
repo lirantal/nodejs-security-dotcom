@@ -173,6 +173,12 @@ For a practical attack scenario, imagine that this Bun application reads configu
 
 Then the attacker could potentially inject properties into the configuration object.
 
+## Bun's SQLite API and SQL Injection vulnerabilities
+
+Multi-query statements (e.g. SELECT 1; SELECT 2;) in a single call to database.run(query)
+
+Bun allows for multi-query statements in a single call to the `db.query()` function. This is a feature that is not available in the Node.js `sqlite3` package `.run()`, which is a good thing because it prevents SQL injection vulnerabilities, but it is definitely possible to achieve with the `sqlite3` package by using the `.exec()` function.
+
 ## Bun defaults to disallowing preinstall and postinstall scripts
 
 Bun is both a server-side JavaScript runtime and a package manager and it makes several security-by-default decisions for you, which are great to have out of the box.
