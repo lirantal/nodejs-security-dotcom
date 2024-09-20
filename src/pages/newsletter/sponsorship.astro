@@ -1,0 +1,126 @@
+---
+import { getCanonical } from '~/utils/permalinks';
+import Layout from '~/layouts/BooksLayout.astro';
+import ogImage from '~/assets/images/nodejs-security-newsletter-og-v1.png';
+import DeveloperCompanies from '~/components/widgets/DeveloperCompanies.astro';
+import DeveloperCircles from '~/components/widgets/DeveloperCircles.astro';
+
+import NewsletterStats from '~/assets/images/nodejs-security-newsletter-stats.png';
+
+const meta = {
+	title: 'Node.js Security Newsletter | Node.js Secure Coding | Liran Tal',
+	description: `Sponsor the world's leading Node.js Security Newsletter and Engage with Core and Leading Server-side JavaScript Developers.`,
+	canonical: getCanonical(Astro.url.pathname),
+	image: ogImage,
+}
+
+const sponsorshipRequest = 'https://nodejs-secure-coding.lirantal.com/buy/0af5d8d2-f275-47b8-9477-b1732f4dedf6';
+---
+
+<Layout {meta}>
+
+    <section class="">
+        <div class="container mx-auto flex px-5 py-24 items-center text-center justify-center flex-col">
+    
+            <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
+                Sponsor the Leading Node.js Security Newsletter 🚀
+            </h1>
+
+            <p class="mb-8 text-2xl font-normal text-gray-500 lg:text-2xl sm:px-16 xl:px-48 dark:text-gray-200">
+                Connect with the world's leading Node.js developers and security professionals.
+            </p>
+    
+            <div class="lg:flex lg:flex-row justify-center items-center">
+                <div class="flex flex-col justify-center items-center">
+                    <div class="w-20 mb-4 justify-center items-center">
+                        <img class="rounded-full" src="/images/lirantal-profile-picture.png" alt="Liran Tal profile picture" />
+                    </div>
+                    <h3 class="text-sm">curated personally by Liran Tal</h3>
+                </div>
+            </div>
+
+            <div class="mt-4 flex flex-col mb-8 lg:mb-8 space-y-4 sm:flex-row sm:justify-center sm:space-y-0 sm:space-x-4">
+                <a href={sponsorshipRequest} class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-purple-700 hover:bg-purple-800 focus:ring-4 focus:ring-purple-300 dark:focus:ring-purple-900">
+                    🗞️ Get on the Newsletter  
+                    <svg class="ml-2 -mr-1 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container mx-auto flex px-5 items-center text-center justify-center flex-col">
+        
+        <h1 class="mb-4 text-3xl font-semibold tracking-tight leading-none text-gray-900 md:text-3xl lg:text-3xl dark:text-white">
+            Why Sponsor the Node.js Security Newsletter?
+        </h1>
+
+        <div class="px-4 md:py-4 sm:px-6 mx-auto md:px-24 lg:px-8 lg:py-4 max-w-6xl">
+            <div class="grid lg:grid-cols-3 row-gap-8 md:grid-cols-1 sm:grid-cols-1">
+                <div class="pr-4 pl-4 text-center md:border-r dark:md:border-slate-500 md:mb-0">
+                    <div class="text-4xl font-bold lg:text-5xl xl:text-6xl text-pink-500 font-heading">563</div>
+                    <p class="text-sm font-medium tracking-widest text-gray-800 dark:text-slate-400 uppercase lg:text-base">
+                        subscribed readers
+                    </p>
+                    <p class="text-gray-800 dark:text-slate-400 mt-4">
+                        The Node.js Security Newsletter is read by over 500 subscribers, including developers, security professionals, and Node.js enthusiasts.
+                    </p>
+                </div>
+                <div class="pr-4 pl-4 text-center md:border-r dark:md:border-slate-500 mb-10 md:mb-0">
+                    <div class="text-4xl font-bold lg:text-5xl xl:text-6xl text-pink-500 font-heading">53-60%</div>
+                    <p class="text-sm font-medium tracking-widest text-gray-800 dark:text-slate-400 uppercase lg:text-base">
+                        Open Rate
+                    </p>
+                    <p class="text-gray-800 dark:text-slate-400 mt-4">
+                        All editions, starting in June 27th first issue to this date (20th September) have an average open rate of 53-60%.
+                    </p>
+                </div>
+                <div class="pr-4 pl-4 text-center dark:md:border-slate-500 font-heading">
+                    <div class="text-4xl font-bold lg:text-5xl xl:text-6xl text-pink-500">11.4%</div>
+                    <p class="text-sm font-medium tracking-widest text-gray-800 dark:text-slate-400 uppercase lg:text-base">
+                        Click Rate
+                    </p>
+                    <p class="text-gray-800 dark:text-slate-400 mt-4">
+                        This book reviews up-to-date security vulnerabilities from the recent years, ranging from 2018 to 2022.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <p class="my-8">
+                Full transparency. Here are the stats from the Newsletter platform for the issue sent on September 20th, 2024 (and past issues provided upon request):
+            </p>
+        </div>
+        <div class="mx-auto items-center text-center justify-center">
+            <img class="" alt="Node.js Security Newsletter statistics" src={NewsletterStats.src} width="800" />
+        </div>
+
+    </section>
+
+    <section class="py-32 container mx-auto flex px-5 items-center text-center justify-center flex-col">
+        
+        <h1 class="mb-4 text-3xl font-semibold tracking-tight leading-none text-gray-900 md:text-3xl lg:text-3xl dark:text-white">
+            Who reads the Node.js Security Newsletter?
+        </h1>
+
+        <p>
+            Developers, security professionals, and Node.js enthusiasts from all around the world, some of which work at the following companies:
+        </p>
+
+        <div class="lg:flex lg:flex-row justify-center items-center mx-auto">
+            <div class="flex flex-col justify-center items-center">
+                <div class="mt-4">
+                    <DeveloperCircles />
+                </div>
+            </div>
+        </div>
+
+        <div class="my-8">
+            <DeveloperCompanies companyList={['Microsoft', 'GitHub', 'NearForm', 'Snyk', 'SecureWorks', 'Maersk', 'JohnDeere', 'TriggerDotDev', 'Starbucks', 'Appsflyer', 'Banco BV', 'Fortech']} embed={true} />
+        </div>
+
+    </section>
+
+</Layout>
+
+

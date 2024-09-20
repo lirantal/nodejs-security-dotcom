@@ -1,6 +1,5 @@
 ---
 
-
 import SnykLogo from '~/assets/images/snyk-logo.png'
 import MicrosoftLogo from '~/assets/images/microsoft-logo.png'
 import OutbrainLogo from '~/assets/images/outbrain-logo.png'
@@ -150,30 +149,47 @@ const developersFromCompanies = [
 // @TBD to also add: OBT Live and Devvy based on DM conversations
 // https://obt.live/ and https://devvy.co.uk/
 
+// Define the companyList prop
+const { companyList, embed } = Astro.props;
+
+// Determine which companies to render
+const companiesToRender = companyList?.length ? developersFromCompanies.filter(company => companyList.includes(company.alt)) : developersFromCompanies;
+
 ---
 
-<section class="bg-white dark:bg-gray-900 mt-32 mb-32">
-    
-
-    <div class="py-8 lg:py-16 mx-auto max-w-screen-xl px-4">
-        
-        <h3 class="mb-8 lg:mb-16 text-3xl font-extrabold tracking-tight leading-tight text-center text-gray-900 dark:text-white md:text-3xl">
-            Bought by Developers From These Companies
-        </h3>
-
-        <div class="grid grid-cols-2 gap-8 text-gray-500 sm:gap-12 md:grid-cols-3 lg:grid-cols-6 dark:text-gray-400">
-
-            {
-                developersFromCompanies.map(company => (
-                    <div class="flex justify-center items-center mr-5 mb-5 lg:mb-0 hover:text-gray-800 dark:hover:text-gray-400">
-                        <img class={company?.class} alt={company.alt} src={company.logoFile.src} width="200" loading="lazy" />
-                    </div>
-                ))
-            }
-
-        </div>
+{ embed ? (
+    <div class="grid grid-cols-2 gap-8 text-gray-500 sm:gap-12 md:grid-cols-3 lg:grid-cols-6 dark:text-gray-400">
+        {
+            companiesToRender.map(company => (
+                <div class="flex justify-center items-center mr-5 mb-5 lg:mb-0 hover:text-gray-800 dark:hover:text-gray-400">
+                    <img class={company?.class} alt={company.alt} src={company.logoFile.src} width="200" loading="lazy" />
+                </div>
+            ))
+        }
     </div>
-</section>
+) : (
+    <section class="bg-white dark:bg-gray-900 mt-32 mb-32">
+        
+        <div class="py-8 lg:py-16 mx-auto max-w-screen-xl px-4">
+            
+            <h3 class="mb-8 lg:mb-16 text-3xl font-extrabold tracking-tight leading-tight text-center text-gray-900 dark:text-white md:text-3xl">
+                Bought by Developers From These Companies
+            </h3>
+
+            <div class="grid grid-cols-2 gap-8 text-gray-500 sm:gap-12 md:grid-cols-3 lg:grid-cols-6 dark:text-gray-400">
+
+                {
+                    companiesToRender.map(company => (
+                        <div class="flex justify-center items-center mr-5 mb-5 lg:mb-0 hover:text-gray-800 dark:hover:text-gray-400">
+                            <img class={company?.class} alt={company.alt} src={company.logoFile.src} width="200" loading="lazy" />
+                        </div>
+                    ))
+                }
+
+            </div>
+        </div>
+    </section>
+)}
 
 <style>
     html.dark img.logo {
