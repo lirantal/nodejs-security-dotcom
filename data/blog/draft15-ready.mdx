@@ -130,6 +130,8 @@ bunx npm
 Hello from bin-npm!
 ```
 
+Note: Bun's `Bun.which()` API is noted to be unaffected by bin planting attacks by default, however, `Bun.which()` allows for a `cwd` and `PATH` configuration parameters, which if not properly handled could result in a similar bin planting result.
+
 ## Bun system process execution and OS command injection vulnerabilities
 
 Bun's API for executing system commands is split into 2 main APIs:
