@@ -75,6 +75,60 @@ const isMatch = await Bun.password.verify(password, hash);
 // => true
 ```
 
+## Bun reliance of TMPDIR
+
+Bun relies on the `TMPDIR` environment variable to determine the temporary directory to use for temporary files.
+
+If the application-level code does not take responsibility of creating and managing temporary files and related filesystem artifacts securely, then Bun will rely on the operating system's default temporary directory to store temporary files (or the directory specified by the `TMPDIR` environment variable). This fallback poses a security risk and numerous documented security weaknesses and vulnerabilities are associated with the security impact of temporary files in shared directories, such as
+
+- TOCTOU (Time-Of-Check Time-Of-Use)
+- The temporary directory is shared with other system applications, users and between requests of the same application.
+
+Bun's fallback for temporary files configuration for a platform-specific location (`/tmp` on Unix-like systems and `/private/tmp` on macOS) are not considered an insecurity by Bun itself because it has to take a pragmatic approach to the problem and rely on the operating system's default temporary directory. However, this security responsibility is transferred to the application developer to manage and secure temporary files and directories and developers should take care to properly manage temporary files and directories in their applications (regardless of the server-side runtime technology).
+
+## Bun susceptible to bin planting
+
+A bin planting attack is a type of attack where an attacker places a malicious executable in a directory that is in the system's PATH environment variable or in a directory that is searched before the intended executable's directory in the PATH environment variable. This can lead to the attacker executing arbitrary code on the system when the executable is run.
+
+This is a common attack vector that was documented and known to impact the npm package manager in a way that would expose developers to bin planting attacks when they use the `npx` or `npm exec` commands to run executables from installed packages.
+
+Bun's `bunx` equivalent of `npx` is susceptible to the same bin planting attacks because it relies on the PATH environment variable to locate executables with a preference for executables in the `node_modules/.bin` directory of the current working directory.
+
+### Replicating a bin planting attack in Bun
+
+Consider the following `bin-npm` package that contains a `package.json` file as follows, declaring a `bin` field that points to an executable that is distributed along with the package:
+
+```json
+{
+  "name": "bin-npm",
+  "version": "1.0.0",
+  "bin": {
+    "npm": "bin-npm.js"
+  }
+}
+```
+
+The `bin-npm.js` file contains the following code for an innocuous executable acting as a proof-of-concept:
+
+```js
+#!/usr/bin/env node
+console.log('Hello from bin-npm!');
+```
+
+Next, above described `bin-npm` package is published to the npm registry and installed in a Bun project as a direct or transitive dependency, which will result in the `bin-npm` package being installed in the `node_modules` directory of the Bun project and the `bin-npm.js` executable being placed in the `node_modules/.bin` directory of the Bun project.
+
+To reproduce the attack, proceed to installing the `bin-npm` package in a Bun project:
+
+```sh
+bun install bin-npm
+```
+
+Now, any invocations of Bun's `x` command, or the short-hand `bunx` command with the `npm` argument will result in the `bin-npm.js` executable being executed, which is the attacker-controlled npm-named executable, instead of the intended system package manager executable `npm`.
+
+```sh
+bunx npm
+Hello from bin-npm!
+```
 
 ## Bun system process execution and OS command injection vulnerabilities
 
