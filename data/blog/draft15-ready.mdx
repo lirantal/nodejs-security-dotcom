@@ -21,7 +21,7 @@ Bun has been making waves in the Node.js community for its incredible performanc
 
 ## Bun makes secure decisions by default
 
-Bun simplifies many of the security choices that you would have to make and defaults to secure decisions. Let's explore one example of this.
+Bun simplifies many of the security choices that you would have to make and defaults to secure decisions. KISS (Keep It Simple, Stupid) is a principle that is very underrated in both software development and the security domain and I love seeing Bun follows it through its API design. Let's explore one example of this.
 
 If you've ever implemented authentication in a backend system, you've probably went through a learning process of how to securely store and manage user passwords. You've probably learned that storing passwords in plain text is a bad idea and that you should hash them using a secure hashing algorithm like `bcrypt`.
 
@@ -52,15 +52,29 @@ Bun simplifies this entire process by providing a secure-by-default `bun.passwor
 const password = "super-secure-pa$$word";
 
 const hash = await Bun.password.hash(password);
+const isMatch = await Bun.password.verify(password, hash);
+```
+
+You need to make zero decisions about which hashing algorithm to use and only rely on Bun making the security decisions for you with this lovely simplistic `Bun.password` API. Amazing!
+
+### Bun.password Secure Hashing Defaults
+
+The `Bun.password` API defaults to using the `argon2` hashing algorithm, which along with `scrypt` and `bcrypt` is considered one of the most secure hashing algorithms available today. `argon2` is also officially recommended to be the password hashing algorithm of choice by the [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+
+Even if you made a conscious and research-based choice of using `argon2` in your Node.js application, you'd still need to specifically configure the different parameters of the algorithm (memory cost, time cost, parallelism factor) to follow secure algorithm conventions for your use-case. For one, within the `argon2` specification, there are 3 different variants of the algorithm: `argon2d`, `argon2i`, and `argon2id`, each with different security properties and use-cases, some of which are more resistant to side-channel attacks than others and may render them as less appropriate for password hashing.
+
+Bun shows remarkable security-by-default decisions by using the `argon2id` variant of the `argon2` algorithm, which is considered the most secure variant of the algorithm and well adequate for password hashing. Following that, Bun's configuration for the minimum memory cost (the `m` parameter), the time cost (the `t` parameter), and the parallelism factor (the `p` parameter) are set to `65536`, `2`, and `1` respectively, which are considered secure defaults and are slightly higher than the recommended default minimum by the OWASP organization.
+
+```js
+const password = "super-secure-pa$$word";
+
+const hash = await Bun.password.hash(password);
 // => $argon2id$v=19$m=65536,t=2,p=1$tFq+9AVr1bfPxQdh6E8DQRhEXg/M/SqYCNu6gVdRRNs$GzJ8PuBi+K+BVojzPfS5mjnC8OpLGtv8KJqF99eP6a4
 
 const isMatch = await Bun.password.verify(password, hash);
 // => true
 ```
 
-You need to make zero decisions about which hashing algorithm to use and only rely on Bun making the security decisions for you with this lovely simplistic `Bun.password` API. Amazing!
-
-KISS (Keep It Simple, Stupid) is a principle that is very underrated in both software development and the security domain and I love seeing Bun follows it through its API design.
 
 ## Bun system process execution and OS command injection vulnerabilities
 
