@@ -1,0 +1,178 @@
+---
+
+import DeveloperCircles from '~/components/widgets/DeveloperCircles.astro';
+
+import BunSecurityGuideLogo from '~/assets/images/bun-security-guide-1.png';
+import InTheGuide from '~/components/widgets/BunSecurityGuide/InTheGuide.astro';
+
+const {
+    discountPercentage,
+    priceBeforeDiscount,
+    priceAfterDiscount,
+    linkBuy,
+    linkLearnMore,
+} = Astro.props;
+
+---
+
+<script is:inline>
+    // randomly select a title out of 5 options in the array:
+    // const titles = [
+    //   { 
+    //     title: 'A Bun Security Guide',
+    //     subtitle: `Learn what makes Bun a secure runtime for server-side JavaScript.`
+    //   },
+    //   {
+    //     title: 'Secure Your Bun Applications',
+    //     subtitle: 'From Node.js Security to Bun Security - Adopting Secure Coding Techniques to Prevent Vulnerabilities in Server-side JavaScript Code'
+    //   },
+    //   {
+    //     title: 'Become a Bun Security Wizard',
+    //     subtitle: 'Gain unique insights on the application security surface for the modern JavaScript Bun runtime'
+    //   }
+    // ];
+    // const titleContent = titles[Math.floor(Math.random() * titles.length)];
+
+    // document.addEventListener('DOMContentLoaded', function() {
+    //     const title = document.getElementById('title');
+    //     title.textContent = titleContent.title;
+
+    //     const subtitle = document.getElementById('subtitle');
+    //     subtitle.textContent = titleContent.subtitle;
+    // });
+</script>
+
+<section>
+	<!-- <div class="max-w-6xl mx-auto px-4 sm:px-6"> -->
+        <div class="max-w-screen-xl px-2 mx-auto">
+		<div class="py-6 md:py-10">
+            
+			<div class="text-center pb-2 md:pb-4">
+                <div class="w-32 mb-4 mx-auto items-center text-center justify-center">
+                    <img class="" alt="Bun Security Guide" src={BunSecurityGuideLogo.src} width="200" />
+                </div>
+                
+                <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl dark:text-white">
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-yellow-900 dark:from-yellow-50 dark:to-yellow-600" id="title">
+                        Bun Security Essentials
+                    </span>
+                </h1>
+				<div class="max-w-3xl mx-auto">
+
+                    <p class="mb-4 text-gray-600 lg:mb-4 md:text-xl dark:text-gray-300" id="subtitle">
+                        Mastering Bun security practices: Analyzing runtime defenses, hardening APIs, and implementing secure coding conventions
+                    </p>
+
+                    <!-- start hero CTA button -->
+                    <div class="mt-8 max-md:flex max-md:flex-col max-md:items-center max-md:justify-center">
+
+                        <div class="mt-2">
+                            <a
+                                class="text-black hover:text-white bg-yellow-400 hover:bg-yellow-800 focus:ring-4 focus:outline-none focus:ring-yellow-300 font-bold rounded-lg text-sm px-14 py-2.5 text-center inline-flex items-center dark:bg-yellow-400 dark:hover:bg-yellow-700 dark:focus:ring-yellow-800"
+                                href={linkBuy}
+                                target="_blank"
+                                rel="noopener"
+                            >
+                            
+                                Start cooking
+                                <svg class="w-5 h-5 ml-1" viewBox="-33 0 255 255" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <defs> <style> .cls-3 { fill: url(#linear-gradient-1); } .cls-4 { fill: #fc9502; } .cls-5 { fill: #fce202; } </style> <linearGradient id="linear-gradient-1" gradientUnits="userSpaceOnUse" x1="94.141" y1="255" x2="94.141" y2="0.188"> <stop offset="0" stop-color="#ff4c0d"></stop> <stop offset="1" stop-color="#fc9502"></stop> </linearGradient> </defs> <g id="fire"> <path d="M187.899,164.809 C185.803,214.868 144.574,254.812 94.000,254.812 C42.085,254.812 -0.000,211.312 -0.000,160.812 C-0.000,154.062 -0.121,140.572 10.000,117.812 C16.057,104.191 19.856,95.634 22.000,87.812 C23.178,83.513 25.469,76.683 32.000,87.812 C35.851,94.374 36.000,103.812 36.000,103.812 C36.000,103.812 50.328,92.817 60.000,71.812 C74.179,41.019 62.866,22.612 59.000,9.812 C57.662,5.384 56.822,-2.574 66.000,0.812 C75.352,4.263 100.076,21.570 113.000,39.812 C131.445,65.847 138.000,90.812 138.000,90.812 C138.000,90.812 143.906,83.482 146.000,75.812 C148.365,67.151 148.400,58.573 155.999,67.813 C163.226,76.600 173.959,93.113 180.000,108.812 C190.969,137.321 187.899,164.809 187.899,164.809 Z" id="path-1" class="cls-3" fill-rule="evenodd"></path> <path d="M94.000,254.812 C58.101,254.812 29.000,225.711 29.000,189.812 C29.000,168.151 37.729,155.000 55.896,137.166 C67.528,125.747 78.415,111.722 83.042,102.172 C83.953,100.292 86.026,90.495 94.019,101.966 C98.212,107.982 104.785,118.681 109.000,127.812 C116.266,143.555 118.000,158.812 118.000,158.812 C118.000,158.812 125.121,154.616 130.000,143.812 C131.573,140.330 134.753,127.148 143.643,140.328 C150.166,150.000 159.127,167.390 159.000,189.812 C159.000,225.711 129.898,254.812 94.000,254.812 Z" id="path-2" class="cls-4" fill-rule="evenodd"></path> <path d="M95.000,183.812 C104.250,183.812 104.250,200.941 116.000,223.812 C123.824,239.041 112.121,254.812 95.000,254.812 C77.879,254.812 69.000,240.933 69.000,223.812 C69.000,206.692 85.750,183.812 95.000,183.812 Z" id="path-3" class="cls-5" fill-rule="evenodd"></path> </g> </g></svg>
+                                
+                            </a>
+                        </div>
+
+                        <div>
+                            <span class="text-sm text-black dark:text-slate-50">
+                                PRE ORDER now for 
+                            </span>
+                            <span class="text-sm font-normal line-through text-slate-400">
+                                {priceBeforeDiscount}
+                            </span>
+        
+                            <span class="ml-1 text-sm text-black dark:text-slate-50">
+                                {priceAfterDiscount}
+                            </span>
+
+                            <span class="block"></span>
+                            <p class="text-sm text-slate-700 dark:text-slate-300">
+                                estimated publication date: 17th December 2024
+                            </p>
+        
+                            <span class="block"></span>
+                        </div>
+                    </div>
+                    <!-- end hero CTA button -->
+
+				</div>
+			</div>
+
+            <DeveloperCircles />
+        
+            <div>
+                <InTheGuide />
+            </div>
+
+		</div>
+        
+	</div>
+</section>
+
+
+<section class="max-w-screen-xl px-2 mx-auto py-8">
+
+    
+    <div class="items-center md:w-3/5 px-4 mx-auto flex-col justify-center">
+        <h2 id="code-snippet-1" class="text-3xl font-bold text-center">What experience do I have?</h2>
+    </div>
+    <p class="md:w-2/4 text-center mb-4 mx-auto justify-center items-center">
+        I have recently published a series of deep-dive 300 pages long books on Node.js Secure Coding
+        and invite you to explore as well:
+    </p>
+
+     <!-- start book cover images -->
+     <div class="lg:col-span-4 flex gap-2 items-center justify-center relative">
+        <div>
+            <a href="/books/command-injection">
+                <img src="/images/book/book-command-injection-cover-light.png" alt="Node.js Secure Coding book on Command Injection vulnerabilities" 
+                    width="180"
+                    class="mx-auto my-4 rounded-lg shadow-lg dark:shadow-gray-500 lg:hover:shadow-2xl hover:relative lg:hover:scale-150 lg:hover:z-10" />
+            </a>
+        </div>      
+        <div>
+            <a href="/books/path-traversal">
+                <img src="/images/book/book-path-traversal-cover-light.png" alt="Node.js Secure Coding book on Path Traversal vulnerabilities"
+                width="180"
+                class="mx-auto my-4 rounded-lg shadow-lg dark:shadow-gray-500 lg:hover:shadow-2xl hover:relative lg:hover:scale-150 lg:hover:z-10" />
+            </a>
+        </div>
+        <div>
+            <a href="/books/code-injection">
+                <img src="/images/book/book-code-injection-cover-light.png" alt="Node.js Secure Coding book on Command Injection vulnerabilities"
+                width="180"
+                class="mx-auto my-4 rounded-lg shadow-lg dark:shadow-gray-500 lg:hover:shadow-2xl hover:relative lg:hover:scale-150 lg:hover:z-10" />
+            </a>
+        </div>
+    </div>
+    <!-- end book cover images -->
+
+    <div class="text-center items-center justify-center flex mx-auto">
+        <div class="mt-2 ml-3">
+            <a
+                class="text-white hover:bg-slate-800 bg-black dark:hover:bg-slate-200 dark:text-black dark:bg-white  focus:ring-4 focus:outline-none focus:ring-yellow-300 font-bold rounded-lg text-sm px-14 py-2.5 text-center inline-flex items-center me-2 "
+                href="/"
+                target="_blank"
+                rel="noopener"
+            >
+            
+                The Node.js Secure Coding books
+            </a>
+        </div>
+    </div>
+</section>
+
+
+
+<style>
+img {
+    z-index: 5;
+  }
+</style>

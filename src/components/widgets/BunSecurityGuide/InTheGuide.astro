@@ -1,0 +1,132 @@
+---
+const learnings = [
+  {
+    text: 'Learn about Bun secure-by-default approach'
+  },
+  {
+    text: 'Learn how to protect against',
+    highlight: 'Path Traversal in Bun',
+  },
+  {
+    text: 'Learn how to protect against',
+    highlight: 'Command Injection in Bun',
+  },
+  {
+    text: 'Learn how and why Bun is affected by',
+    highlight: 'Prototype Pollution',
+  },
+  {
+    text: 'Compare with Node.js',
+    highlight: 'secure coding techniques'
+  },
+];
+
+const features = [
+  {
+    text: 'Bun Security Essentials ebook'
+  },
+  {
+    text: 'GitHub repository with Bun code examples',
+    highlight: '',
+  },
+  {
+    text: 'Exploit and insecure code snippets',
+    highlight: '',
+  },
+  {
+    text: 'Node.js Secure Coding ebooks',
+    highlight: 'on 50% discount',
+  },
+  { 
+    text: 'Cool ebook editions in',
+    highlight: 'Light & Dark mode'
+  },
+];
+---
+
+
+
+<section class="items-center md:w-3/4 px-4 mx-auto flex-col justify-center my-8 py-8">
+
+  <h2 id="code-snippet-1" class="text-3xl font-bold text-center">What do you get?</h2>
+  <p class="sm:px-8 xl:px-32 text-center mb-4">
+      Currently estimated at a <span class="font-bold">concise 10-25 pages ebook</span> with more updates expected,
+      to help you understand Bun's security features, the vulnerable surface of the Bun runtime, 
+      and how to secure your Bun applications, in comparison to Node.js practices for application
+      security.
+  </p>
+
+  <!-- Start books features -->
+  <div class="mb-4 justify-center items-center flex">
+    <!-- List -->
+    <ul role="list" class="space-y-1 text-gray-700 dark:text-slate-200">
+      {features.map((feature) => (
+        <li class="flex space-x-2 rtl:space-x-reverse items-center">
+          <svg
+            class="flex-shrink-0 w-3.5 h-3.5 text-yellow-600 dark:text-yellow-300"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5Zm3.707 8.207-4 4a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L9 10.586l3.293-3.293a1 1 0 0 1 1.414 1.414Z"
+            />
+          </svg>
+          <span class="leading-tight">
+            {feature.text}
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-yellow-900 dark:from-yellow-200 dark:to-yellow-500">
+              {feature.highlight}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <!-- end book features -->
+
+  <div class="items-center justify-center text-center mb-4 mx-auto md:w-3/5 mt-8">
+    <span class="font-bold text-yellow-500">My Pledge:</span>
+    <p>
+      <span class="font-bold">You will receive future edition updates.</span>
+      <span class="block"></span>
+      Bun is new and under active development.
+      I will keep this ebook updated with the latest security practices and security vulnerabilities related to the Bun runtime.
+    </p>
+  </div>
+</section>
+
+<section class="items-center md:w-3/5 px-4 mx-auto flex-col justify-center">
+
+    <h2 id="code-snippet-1" class="text-3xl font-bold text-center">What you'll learn?</h2>
+    
+     <!-- Start books learnings -->
+     <div class="mb-4 justify-center items-center flex">
+        <!-- List -->
+        <ul role="list" class="space-y-1 text-gray-700 dark:text-slate-200">
+          {learnings.map((learning) => (
+            <li class="flex space-x-2 rtl:space-x-reverse items-center">
+              <svg
+                class="flex-shrink-0 w-3.5 h-3.5 text-yellow-600 dark:text-yellow-300"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5Zm3.707 8.207-4 4a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L9 10.586l3.293-3.293a1 1 0 0 1 1.414 1.414Z"
+                />
+              </svg>
+              <span class="leading-tight">
+                {learning.text}
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-yellow-900 dark:from-yellow-200 dark:to-yellow-500">
+                  {learning.highlight}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    <!-- end book learnings -->
+
+</section>

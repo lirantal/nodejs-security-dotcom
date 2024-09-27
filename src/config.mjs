@@ -67,6 +67,12 @@ export const STORE = {
 			priceBeforeDiscount: '$57.60',
 			priceAfterDiscount: '$31.68',
 		},
+		bunSecurityGuide: {
+			discountCode: '',
+			discountPercentage: 0,
+			priceBeforeDiscount: '',
+			priceAfterDiscount: '$75',
+		},
 		// books bundle 
 		bundle: {
 			discountCode: 'GYNDQ0OQ',
@@ -146,15 +152,19 @@ export const STORE = {
 		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/81459955-5d6f-4f83-a863-02591d4ca182',
 	},
 
+	bunSecurityGuide: {
+		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/dba4ee4f-7087-4fe0-a44b-f617d24464e7',
+	},
+
 	CommandInjection: {
 		// buyLink:
 		// 	'https://nodejs-secure-coding.lirantal.com/checkout/buy/6ee5f646-a6fc-4d6e-bda4-7ebbe26aea41?checkout%5Bdiscount_code%5D=E3MZY0OA',
-		sampleBookLink: 'https://nodejs-security.lemonsqueezy.com/checkout/buy/a327f061-56fe-48c7-96cd-eb6728b48f2a',
-		linkBuy: 'https://nodejs-secure-coding.lirantal.com/checkout/buy/eb07c29f-8b67-42b7-a604-4289026c7265',
+		sampleBookLink: 'https://nodejs-secure-coding.lirantal.com/buy/a327f061-56fe-48c7-96cd-eb6728b48f2a',
+		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/eb07c29f-8b67-42b7-a604-4289026c7265',
 	},
 
 	PathTraversal: {
-		linkBuy: 'https://nodejs-secure-coding.lirantal.com/checkout/buy/4e558207-a427-4a64-ac23-f67a2cdce5d0',
+		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/4e558207-a427-4a64-ac23-f67a2cdce5d0',
 	},
 
 	CodeInjection: {
@@ -162,11 +172,11 @@ export const STORE = {
 	},
 
 	EssentialNodejsSecurity: {
-		linkBuy: 'https://nodejs-secure-coding.lirantal.com/checkout/buy/5d5975e1-4481-40a5-b180-de154cc865b0',
+		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/5d5975e1-4481-40a5-b180-de154cc865b0',
 	},
 
 	WebSecurityHeaders: {
-		linkBuy: 'https://nodejs-secure-coding.lirantal.com/checkout/buy/3e91088f-cbb8-41a0-9c3a-5d60233f6f7b',
+		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/3e91088f-cbb8-41a0-9c3a-5d60233f6f7b',
 	},
 
 	plan1BuyLink: 'https://nodejs-security.lemonsqueezy.com/checkout/buy/c8e9b3ec-c540-4723-bb18-5514a2c9f53f',
