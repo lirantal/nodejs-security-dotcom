@@ -39,9 +39,9 @@ export const STORE = {
 	pricing: {
 		default: {
 			discountCode: 'E3MZY0OA',
-			discountPercentage: 30,
+			discountPercentage: 15,
 			priceBeforeDiscount: '$57.60',
-			priceAfterDiscount: '$40.32',
+			priceAfterDiscount: '$48.96',
 		},
 		A0MZIZMQ: {
 			discountCode: 'A0MZIZMQ',
@@ -57,9 +57,9 @@ export const STORE = {
 		},
 		E3MZY0OA: {
 			discountCode: 'E3MZY0OA',
-			discountPercentage: 30,
+			discountPercentage: 15,
 			priceBeforeDiscount: '$57.60',
-			priceAfterDiscount: '$40.32',
+			priceAfterDiscount: '$48.96',
 		},
 		U5MZE4OA: {
 			discountCode: 'U5MZE4OA',
@@ -70,9 +70,9 @@ export const STORE = {
 		// books bundle 
 		bundle: {
 			discountCode: 'GYNDQ0OQ',
-			discountPercentage: 40,
+			discountPercentage: 30,
 			priceBeforeDiscount: '$172.80',
-			priceAfterDiscount: '$103.68',
+			priceAfterDiscount: '$120.96',
 		},
 		// 2 books bundle
 		AYMTUXMA: {
@@ -84,9 +84,9 @@ export const STORE = {
 		// 3 books bundle
 		GYNDQ0OQ: {
 			discountCode: 'GYNDQ0OQ',
-			discountPercentage: 40,
+			discountPercentage: 30,
 			priceBeforeDiscount: '$172.80',
-			priceAfterDiscount: '$103.68',
+			priceAfterDiscount: '$120.96',
 		},
 		//
 		
