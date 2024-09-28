@@ -30,7 +30,7 @@ const meta = {
 	title: SITE.title,
 	description: SITE.description,
 	canonical: getCanonical(getHomePermalink()),
-	age: ogImage,
+	image: ogImage,
 };
 
 const discountCode = Astro.url.searchParams.get('discount_code') || 'default';
