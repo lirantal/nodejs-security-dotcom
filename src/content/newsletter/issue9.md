@@ -20,6 +20,8 @@ image: ~/../public/images/newsletter/brief-introduction-command-injection-nodejs
 
 ​[​Learn Platformatic's AI Warp to create OpenAI powered applications​](https://blog.platformatic.dev/build-a-developer-roadmap-generator-with-openai-and-react) — This step-by-step guide goes through a React and Node.js application setup on-top of Platformatic new AI Warp scaffold project to build new GenAI powered applications with an OpenAI integration.
 
+Platformatic also [raises 4.3M 💰](https://techfundingnews.com/platformatic-cements-4-3m-seed-round-to-address-node-js-challenges/) in another funding round to address Node.js challenges. Congratulations to Matteo and Luca 👏.
+
 ​[​Fastify published v5 with many updates 🎉](https://github.com/fastify/fastify/releases/tag/v5.0.0)
 
 ​[​Test your packages before publishing with pkr.pr.new ​](https://github.com/stackblitz-labs/pkg.pr.new) — StackBlitz published a new toolchain to allow for preview releases of npm packages without releasing them to the npmjs registry.
