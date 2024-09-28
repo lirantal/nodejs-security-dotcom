@@ -4,7 +4,7 @@ author: "Liran Tal"
 description: 
 pubDate: 2024-09-30
 slug: "command-injection-intro-nodejs"
-draft: true
+draft: false
 image: ~/../public/images/newsletter/brief-introduction-command-injection-nodejs.png
 ---
 
@@ -20,7 +20,7 @@ image: ~/../public/images/newsletter/brief-introduction-command-injection-nodejs
 
 ​[​Learn Platformatic's AI Warp to create OpenAI powered applications​](https://blog.platformatic.dev/build-a-developer-roadmap-generator-with-openai-and-react) — This step-by-step guide goes through a React and Node.js application setup on-top of Platformatic new AI Warp scaffold project to build new GenAI powered applications with an OpenAI integration.
 
-​[​Fastify landing v5.0.0-alpha2 with many changes​](https://github.com/fastify/fastify/releases/tag/v5.0.0-alpha.2).
+​[​Fastify published v5 with many updates 🎉](https://github.com/fastify/fastify/releases/tag/v5.0.0)
 
 ​[​Test your packages before publishing with pkr.pr.new ​](https://github.com/stackblitz-labs/pkg.pr.new) — StackBlitz published a new toolchain to allow for preview releases of npm packages without releasing them to the npmjs registry.
 
@@ -43,14 +43,17 @@ A good ​discussion​ on SQL syntax, abstraction, and the impact on security:
 
 ## New Security Vulnerabilities
 
-- vue-template-compiler found vulnerable to [​Cross-site Scripting​](https://security.snyk.io/vuln/SNYK-JS-VUETEMPLATECOMPILER-7554675), 24 July 2024
+- **rollup** CVE-2024-47068 found vulnerable to [Cross-site Scripting](https://security.snyk.io/vuln/SNYK-JS-ROLLUP-8073097), 24 September 2024
+- **@directus/api** CVE-2024-46990 found vulnerable to [Server-Side Request Forgery](https://security.snyk.io/vuln/SNYK-JS-DIRECTUSAPI-8056289), 19 September 2024
+- **find-my-way** CVE-2024-45813 (popular Node.js router package) found vulnerable to [Regular Expression Denial of Service](https://security.snyk.io/vuln/SNYK-JS-FINDMYWAY-8055229), 19 September 2024
+- **next** CVE-2024-46982 found vulnerable to [Cache Poisoning](https://security.snyk.io/vuln/SNYK-JS-NEXT-8025427), 18 September 2024
+- **@backstage/plugin-catalog-backend** CVE-2024-45815 found vulnerable to [Prototype Pollution](https://security.snyk.io/vuln/SNYK-JS-BACKSTAGEPLUGINCATALOGBACKEND-8023177), 18 September 2024
 
 ## Node.js Tip of the Week
 
 🔮 New Node.js feature is experimental Node.js test runner capability
 
 Now you can also include coverage reports using the Node.js native test runner with `--experimental-test-coverage`
-
 
 ```sh
 node --experimental-test-coverage --test ./tests
@@ -60,11 +63,16 @@ node --experimental-test-coverage --test ./tests
 
 ## Hiring
 
-- Mindera hiring for [​Backend Software Engineer, Node.js​](https://apply.workable.com/minderacraft/j/1BA8B4C207/) in 🇵🇹
-- Lattice hiring for [​Senior Software Engineer, Node.js​](https://lattice.com/job?gh_jid=7496951002) in 🇺🇸
-- incode hiring for [​Senior Backend Engineer, Node.js​](https://incode.com/careers/open-positions/?gh_jid=5214535004) in 🇷🇸
-- Tipalti hiring for [​Staff Full Stack Engineer (Node.js)](https://www.linkedin.com/jobs/view/full-stack-engineer-node-js-ai-at-tipalti-3949276903/?originalSubdomain=il)​​ in 🇮🇱
-    
+Companies hiring for Node.js / JavaScript / TypeScript roles:
+
+- **Bun** hiring for [Developer Experience Engineer](https://apply.workable.com/oven/j/FAD66BC1D1/) in San Francisco, United States 🇺🇸
+- **Snyk** hiring for [Developer Experience Engineer](https://boards.greenhouse.io/snyk/jobs/7057346002) in London, United Kingdom 🇬🇧
+- **Vercel** hiring for [Developer Experience Engineer](https://vercel.com/careers/dx-engineer-next-js-us-5334854004) in Remote, United States 🇺🇸
+- **NearForm** hiring for [Senior Developer](https://boards.greenhouse.io/nearform/jobs/5072287003) in Remote, Italy 🇮🇹
+- **Contentful** hiring for [Senior Software Engineer - TypeScript and Node.js](https://www.contentful.com/careers/job/6277354/) in Denver, United  States 🇺🇸
+- **Webflow** hiring for [Senior Software Engineer](https://echojobs.io/job/webflow-senior-software-engineer-structure-22xry) in Remote, United States 🇺🇸
+- **Fireflies.ai** hiring for [Full stack Engineer](https://fireflies.freshteam.com/jobs/oDNw9BMEJec5/full-stack-engineer-integrations-team-remote) in India 🇮🇳, Turkey 🇹🇷, Singapore 🇸🇬
+- **Calendly** hiring for [Staff Full stack Engineer](https://boards.greenhouse.io/calendly/jobs/7618641002) in Remote, United States 🇺🇸
 
 ---
 
