@@ -24,10 +24,13 @@ import NpmInstallVulnerable from '~/components/widgets/npmInstallVulnerable.astr
 
 import AmazonSearch from '~/components/widgets/AmazonSearch.astro';
 
+import ogImage from '~/assets/images/bun-security-essentials-og-v1.png';
+
 const meta = {
 	title: SITE.title,
 	description: SITE.description,
 	canonical: getCanonical(getHomePermalink()),
+	age: ogImage,
 };
 
 const discountCode = Astro.url.searchParams.get('discount_code') || 'default';
