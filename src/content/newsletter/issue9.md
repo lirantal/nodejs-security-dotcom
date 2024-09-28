@@ -37,13 +37,13 @@ A good ​discussion​ on SQL syntax, abstraction, and the impact on security:
 
 ---
 
-## On npm
+## 📦 On npm
 
 - ​[​vuln-regex-detector​](https://www.npmjs.com/package/vuln-regex-detector)​ — This module lets you check a regex for vulnerability. In JavaScript, regular expressions (regexes) can be "vulnerable": susceptible to catastrophic backtracking. If your application is used on the client side, this can be a performance issue. On the server side, this can expose you to Regular Expression Denial of Service (ReDoS).
   
 - ​[​git-secrets​](https://github.com/awslabs/git-secrets)​ — Prevents you from committing secrets and credentials into git repositories.
 
-## New Security Vulnerabilities
+## ❗ New Security Vulnerabilities
 
 - **rollup** CVE-2024-47068 found vulnerable to [Cross-site Scripting](https://security.snyk.io/vuln/SNYK-JS-ROLLUP-8073097), 24 September 2024
 - **@directus/api** CVE-2024-46990 found vulnerable to [Server-Side Request Forgery](https://security.snyk.io/vuln/SNYK-JS-DIRECTUSAPI-8056289), 19 September 2024
@@ -51,9 +51,9 @@ A good ​discussion​ on SQL syntax, abstraction, and the impact on security:
 - **next** CVE-2024-46982 found vulnerable to [Cache Poisoning](https://security.snyk.io/vuln/SNYK-JS-NEXT-8025427), 18 September 2024
 - **@backstage/plugin-catalog-backend** CVE-2024-45815 found vulnerable to [Prototype Pollution](https://security.snyk.io/vuln/SNYK-JS-BACKSTAGEPLUGINCATALOGBACKEND-8023177), 18 September 2024
 
-## Node.js Tip of the Week
+## 🔮 Node.js Tip of the Week
 
-🔮 New Node.js feature is experimental Node.js test runner capability
+New Node.js feature is experimental Node.js test runner capability
 
 Now you can also include coverage reports using the Node.js native test runner with `--experimental-test-coverage`
 
@@ -63,7 +63,7 @@ node --experimental-test-coverage --test ./tests
 
 ![code coverage in nodejs](/images/newsletter/nodejs-experimental-test-coverage.png)
 
-## Hiring
+## 💼 Hiring
 
 Companies hiring for Node.js / JavaScript / TypeScript roles:
 

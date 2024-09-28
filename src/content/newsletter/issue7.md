@@ -43,7 +43,7 @@ It is a [​Node.js data validating tutorial​](https://blog.appsignal.com/202
 - ​[​@fastify/vite​](https://fastify-vite.dev/)​ — Cleanly and elegantly integrate Fastify and Vite to create a minimal, low overhead, blazing fast setup for full stack monoliths.
 - ​[​fastify-html​](https://github.com/mcollina/fastify-html)​ - From Matteo Collina himself — generate html in the most natural Fastify way, using template tags, layouts and the plugin system.
 
-## ❗New Security Vulnerabilities
+## ❗ New Security Vulnerabilities
 
 - **ghost** found vulnerable to [CVE-2024-43409: Improper Access Control](https://security.snyk.io/vuln/SNYK-JS-GHOST-7723929), 21 Aug 2024
 - **@gurgunday/html** template engine found vulnerable to [CVE-2024-37166: Cross-site Scripting](https://security.snyk.io/vuln/SNYK-JS-GURGUNDAYHTML-7707851), 19 Aug 2024
