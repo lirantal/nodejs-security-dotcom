@@ -8,7 +8,7 @@ keywords: []
 slug: 'do-not-use-secrets-in-environment-variables-and-here-is-how-to-do-it-better'
 draft: false
 tags: ['nodejs', 'security']
-image: ~/assets/images/blog/nodejs-vulnerability-scanner-eol.jpeg
+image: ~/assets/images/blog/do-not-use-secrets-in-environment-variables.png
 ---
 
 We developers are well too fond of using environment variables to set application configuration and often use it to store secrets and other sensitive information.
@@ -491,3 +491,5 @@ If however, you don't actually store secrets as plain text on disk, and you don'
 Serverless environments like AWS Lambda, or Vercel for that matter, are much more restricted and ephemeral which comes with some added benefits. However, some of the risks still apply, such as the security risk of exposing secrets in environment variables when the function crashes and the error message is logged or returned as an API response.
 
 Another reason to consider moving away from environment variables for these serverless environments is that AWS Lambda, as one example, has a limited size for environment variables. If you have a large number of secrets or large secrets, you may run into issues with the size limit. For example: large JSON configuration payloads, large RSA keys, large JWT tokens, etc.
+
+<BlogCallToAction client:load />
