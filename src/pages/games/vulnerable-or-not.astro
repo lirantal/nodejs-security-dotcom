@@ -1,0 +1,38 @@
+---
+import { getCanonical } from '~/utils/permalinks';
+
+import Layout from '~/layouts/BooksLayout.astro';
+
+import ogImage from '~/assets/images/security-training-og-v1.png';
+
+const meta = {
+	title: 'A NodeJS Security Game: Vulnerable or Not?',
+	description: `Play an interactive game to test your Node.js security knowledge by identifying and performing code review of vulnerable code in a fun and engaging way.`,
+	canonical: getCanonical(Astro.url.pathname),
+	image: ogImage,
+};
+
+const websiteUrl = "https://vulnerable-or-not.vercel.app/?embedded=true";
+---
+<Layout {meta}>
+	
+	<section>
+        
+		<div class="px-5 py-4 mx-auto">
+			<div class="mx-auto max-w-screen-2xl text-center mb-8">
+				<h1 class="text-2xl tracking-tight mb-4">Vulnerable or Not?</h1>
+				<div class="flex flex-col items-center mr-4 mt-8">
+
+                    <iframe 
+                        src={websiteUrl} 
+                        allow="cross-origin-isolated" class="w-full h-screen" title="Node.js Security Game: Vulnerablr or Not?"
+                    >
+                        Your browser does not support iframes.
+                  </iframe>
+
+				</div>
+			</div>
+		</div>
+	</section>
+
+</Layout>

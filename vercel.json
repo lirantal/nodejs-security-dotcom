@@ -18,8 +18,5 @@
         }
       ]
     }
-  ],
-  "rewrites": [
-    { "source": "/games/vulnerable-or-not/:path*", "destination": "https://vulnerable-or-not.vercel.app/:path*" }
   ]
 }
