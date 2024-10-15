@@ -7,7 +7,7 @@ categories: ['']
 keywords: []
 slug: 'raw-sql-queries-better-for-security-than-orms'
 draft: false
-tags: ['nodejs', 'secure', 'configuration']
+tags: ['raw', 'sql', 'ORMs']
 image: ~/assets/images/blog/security-advantages-of-non-ORMs.jpg
 ---
 
@@ -169,6 +169,53 @@ At first, I was a bit skeptical about this point because from my own experience 
 For example, for ORMs to function well in terms of their higher abstraction layer, they may need more excessive permissions to the database to facilitate reflection and other means for these libraries to essentially "gather data" about the database.
 
 Another practical example is that they may require a specific permission to query table schema information to extract metadata about the tables and columns in the database so they can properly map them to the object-oriented programming language.
+
+### ORMs open up code to SQL Injection vulnerabilities
+
+> Update: this section was added on 2024-10-15, after the initial publication, as more context about ORMs and SQL injection vulnerabilities came to light.
+
+ORMs are often huge libraries. How well do you know the entire API surface of say `sequelize`, the popular Node.js ORM? Let's explore the premise of how ORMs themselves have API loopholes, which are usage patterns that are not inherently secure and can lead to SQL injection vulnerabilities. Most probably, without the developer knowing it at all. 
+
+The popular Ruby on Rails web framework makes use of an ORM called ActiveRecord. It appears that ActiveRecord exposes some APIs that developers can use, which aren't making use of parameterized queries. Here are a few examples of these:
+
+#### ActiveRecord calculate methods
+
+```ruby
+params[:column] = "age) FROM users WHERE name = 'Bob';"
+Order.calculate(:sum, params[:column])
+```
+
+Would result in the following SQL query:
+
+```sql
+SELECT SUM(age) FROM users WHERE name = 'Bob';) FROM "orders"
+```
+
+#### ActiveRecord delete_all method
+
+```ruby
+params[:id] = "1) OR 1=1--"
+User.delete_by("id = #{params[:id]}")
+```
+
+Similarly to the above, would result in the following SQL query:
+
+```sql
+DELETE FROM "users" WHERE (id = 1) OR 1=1--)
+```
+
+#### ActiveRecord vulnerable to SQL injection methods
+
+Other such methods that developers might query using the ActiveRecord ORM that aren't using parameterized queries are:
+
+- `User.exists? params[:user]`
+- `User.find_by params["admin = '1'"]`
+- The `from` method
+- The `group` method
+
+And quite a few more are on this list.
+
+The [rails-sqli.org](https://rails-sqli.org/) website has a comprehensive list of these ActiveRecord methods that are vulnerable to SQL injection attacks. It is a good reference to consult and make sure you're not accidentally using these methods in your Rails application without proper security controls in place to prevent SQL injection vulnerabilities.
 
 ## Conclusion
 
