@@ -7,6 +7,13 @@ import { fetchPosts } from '~/utils/posts';
 const posts = await fetchPosts();
 const recentBlogPosts = posts.slice(0, 5)
 
+const securityResources = [
+	{
+		title: "Bun JavaScript Security",
+		url: "https://bunsecurity.dev/",
+	}
+]
+
 export const FOOTER = {
 	published_author_links: [
 		{
@@ -63,7 +70,7 @@ const currentYear = new Date().getFullYear();
 
 <footer class:list={['border-t border-gray-200 dark:border-slate-800', bg]}>
 	<div class="max-w-6xl mx-auto px-4 sm:px-6">
-		<div class="grid grid-cols-3 gap-4 gap-y-8 sm:gap-8 py-8 md:py-12 mb-2">
+		<div class="grid grid-cols-4 gap-4 gap-y-8 sm:gap-8 py-8 md:py-12 mb-2">
 			<div>
 				<a class="inline-block font-bold text-xl" href={getHomePermalink()}>Liran Tal</a>
 
@@ -142,6 +149,24 @@ const currentYear = new Date().getFullYear();
 					})}
 				</ul>
 			</div>
+
+			<div>
+				<div class="text-gray-800 dark:text-gray-300 font-medium mb-2">Security resources</div>
+				<ul class="text-sm">
+					{securityResources.map((item) => {
+						return (
+							<li class="mb-2">
+								<div class="flex">
+									<a class="text-xs text-black hover:text-gray-700 dark:text-white bg-blue-300 font-bold dark:bg-blue-600 rounded-sm p-1" href={item.url}>
+										{item.title}
+									</a>
+								</div>
+							</li>
+						);
+					})}
+				</ul>
+			</div>
+
 		</div>
 		<div class="md:flex md:items-center md:justify-between py-6 md:py-8">
 			<ul class="flex mb-4 md:order-1 -ml-2 md:ml-4 md:mb-0">
