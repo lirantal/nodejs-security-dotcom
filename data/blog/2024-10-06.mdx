@@ -33,22 +33,25 @@ In this write-up:
 - [Why you should not store secrets in environment variables](#why-you-should-not-store-secrets-in-environment-variables)
   - [❌ Reason 1: Secrets in Environment Variables are Likely Poorly Managed](#-reason-1-secrets-in-environment-variables-are-likely-poorly-managed)
   - [❌ Reason 2: The Blurry Line Between Frontend and Backend SSR Leaks Secrets](#-reason-2-the-blurry-line-between-frontend-and-backend-ssr-leaks-secrets)
-  - [❌ Reason 3: Secrets in .env Files are Too Easy to Leak](#-reason-3-secrets-in-env-files-are-too-easy-to-leak)
+  - [❌ Reason 3: Secrets in .env **Files** are Too Easy to Leak](#-reason-3-secrets-in-env-files-are-too-easy-to-leak)
   - [❌ Reason 4: Secret Data Leaked by Logs](#-reason-4-secret-data-leaked-by-logs)
     - [Real-World Example: Seneca CVE-2019-5483](#real-world-example-seneca-cve-2019-5483)
   - [❌ Reason 5: Spawned Processes Share the Same Environment by Default](#-reason-5-spawned-processes-share-the-same-environment-by-default)
     - [FAQ: But I don't spawn child processes in my application](#faq-but-i-dont-spawn-child-processes-in-my-application)
   - [❌ Reason 6: Environment Variables are Visible in Process Lists](#-reason-6-environment-variables-are-visible-in-process-lists)
+    - [FAQ: But you can't see processes of another user](#faq-but-you-cant-see-processes-of-another-user)
     - [FAQ: But Gaining Access to the System is Unlikely](#faq-but-gaining-access-to-the-system-is-unlikely)
     - [A Path Traversal Vulnerability Exposes Secrets in Environment Variables](#a-path-traversal-vulnerability-exposes-secrets-in-environment-variables)
   - [❌ Reason 7: Build Arguments and .env Files Leak into Docker Images](#-reason-7-build-arguments-and-env-files-leak-into-docker-images)
 - [🙌 Proposal for Better Secrets Management](#-proposal-for-better-secrets-management)
+  - [0. Solving the "Secret Zero" problem](#0-solving-the-secret-zero-problem)
   - [1. The easiest and most convenient: secrets stores](#1-the-easiest-and-most-convenient-secrets-stores)
   - [2. The more secure and more complex: secrets management services](#2-the-more-secure-and-more-complex-secrets-management-services)
 - [FAQ](#faq)
   - [But if I use a secrets management service I still have to pass clientSecret as environment variable?](#but-if-i-use-a-secrets-management-service-i-still-have-to-pass-clientsecret-as-environment-variable)
   - [How does environment variables protect you against a malicious dependency?](#how-does-environment-variables-protect-you-against-a-malicious-dependency)
   - [Doesn't securely managing secrets offer some protection against a malicious dependency?](#doesnt-securely-managing-secrets-offer-some-protection-against-a-malicious-dependency)
+  - [How do I follow "secret zero" and provide a limited initial secret?](#how-do-i-follow-secret-zero-and-provide-a-limited-initial-secret)
   - [Is this relevant if I'm running my Node.js application on Lambda?](#is-this-relevant-if-im-running-my-nodejs-application-on-lambda)
 
 ## Is it wrong to store secrets in environment variables?
@@ -92,7 +95,7 @@ This truly has severe and real-world implications. Don't take it from me. Take i
 
 Both Next.js and Nuxt are doing their best to alleviate this issue by providing better documentation and creating more clear separation between client-side and server-side code. But the problem still persists and it's up to you, the developer who employs this frameworks to be aware of the risks and take the necessary precautions.
 
-### ❌ Reason 3: Secrets in .env Files are Too Easy to Leak
+### ❌ Reason 3: Secrets in .env **Files** are Too Easy to Leak
 
 In continuation to this posts' prelude - it is way too convenient to use a `.env` file to store configuration. As long as it is general configuration - while maintenance headache, at least not a security issue.
 
@@ -285,6 +288,10 @@ $ ps -wwwE
 
 On macOS, this command lists all running processes along with their full environment variables. On Linux systems, you might use `ps auxwe` or `ps eww` for similar results. In the output, search for `admin`. You'll find that the secret value is visible in plain text.
 
+#### FAQ: But you can't see processes of another user
+
+Remember, we're in the context of a web server or web application. We're not talking about risks of multi-user systems where you have some sort of shared hosting where-in some user ssh'ed into the server and can see another user's processes. No, I'm referring here to the web application itself getting exploited and such as, under whatever user it runs, it could expose environment variable data to the attacker. Let alone, there are likely many insecure and misconfigured container based deployments where the application runs as root anyway.
+
 #### FAQ: But Gaining Access to the System is Unlikely
 
 You might be raising the concern that gaining access to the system is unlikely and if a user has access to the system, they can already do a lot of damage.
@@ -390,15 +397,23 @@ To begin with, the hint lies in the title of this section: secrets **management*
 I would like to propose a 3-fold principle to better secrets management:
 
 - Always separate application configuration from secrets and credentials.
-- Secrets are either completely injected to the application from an external resource or requested at runtime. This breaks-down to several options:
-  - An infrastructure orchestration mechanism such as a Kubernetes sidecar container performs secure data fetching and make it available to the application by a temporary file available to the application to read during bootstrap, or a secret volume mount to the application container (popular with Docker Swarm and Kubernetes).
-  - An external secrets management service is used to initiate a retrieval of secrets using temporary token and the application is then responsible for fetching the secrets from the service as a follow-up runtime operation.
+- Secrets are either completely injected to the application from an external resource as an ephemeral and short-lived access, or requested at runtime by the application. This breaks-down to several options:
+  - An infrastructure orchestration mechanism such as a Kubernetes sidecar container performs secure data fetching and make it available to the application by a temporary file available to the application to read during bootstrap, or a secret volume mount to the application container (popular with Docker Swarm and Kubernetes). Another option is a one-time, short-lived, secret (often known as token), provided through an environment variable.
+  - An external secrets management service is used to initiate a retrieval of secrets using temporary and short-lived token and the application is then responsible for fetching the secrets from the service as a follow-up runtime operation.
   - Using the cloud vendor secrets management service to allow fetching secrets from application code and relying on authentication and authorization based on the cloud infrastructure and the application's identity (IAM).
 - Secrets are managed via a secrets management service or a key management service.
 
 But how do you actually follow all of this in practice?
 
 Well, secrets management solutions come in different shapes and sizes so I will refrain from recommending a specific one, but I don't want to leave you hanging so let me provide a guideline on an adoption approach and how they differ. The following is listed in ascending order of complexity and security:
+
+### 0. Solving the "Secret Zero" problem
+
+Often times we have to face the "secret zero" problem. The "secret zero" problem is in essence the chicken and egg problem of having to provide a secret to access a secret.
+
+This is why it is important to differentiate between storing secrets and providing secrets. If the application needs a single secret to bootstrap and then access a secret management service, *you can provide the initial secret through an environment variable* as long as the initial secret (often referred to as a token in many products, such as Hashicorp's vault) is short-lived and has a limited usage count. This distinction is important because we treat the orchestration and the medium through-which the initial secret is provided as trusted sources, and once the application has bootstrapped and obtained the necessary secrets to function, the initial secret passed through the environment variable is discarded and expired. Even if leaked, it is useless.
+
+Thus far, we described providing secrets to the application. If you however practice "secrets storage" which is storing long-lived secrets in environment variables, you're opening yourself to the risks I outlined in this post.
 
 ### 1. The easiest and most convenient: secrets stores
 
@@ -485,6 +500,14 @@ This question depends on the scope and context of the malicious dependency execu
 If you insecurely store your secrets in a `.env` file, environment variables or an arbitrary `config.json` file, then a malicious dependency can easily access these secrets and exfiltrate them to a remote server during the install / build process. Running `npm install` will allow any package in the dependency tree to execute arbitrary code, so it can just run `env` or `cat .env` and send the output to a remote server.
 
 If however, you don't actually store secrets as plain text on disk, and you don't actually have any plain secrets in `.env` then a postinstall malicious dep hook would be useless in terms of exfiltrating secrets.
+
+### How do I follow "secret zero" and provide a limited initial secret?
+
+Many secrets management services provide a way to authenticate and obtain a temporary, single-use token that can be used to further fetch secrets. This is often referred to as a "machine identity" or "machine identity client" and is used to authenticate the application to the secrets management service.
+
+Some examples to call out for existing products:
+- Hashicorp Vault, see their [Secure introduction of Vault clients](https://developer.hashicorp.com/vault/tutorials/app-integration/secure-introduction) documentation.
+- Infisical Token Auth, see their [Token Auth authentication method](https://infisical.com/docs/documentation/platform/identities/token-auth) documentation.
 
 ### Is this relevant if I'm running my Node.js application on Lambda?
 
