@@ -59,10 +59,9 @@ Screenshot courtesy of [@styfle​](https://x.com/styfle/status/1826310997818441
 ## 💼 Hiring
 
 - **Bun** hiring for [Developer Experience Engineer](https://apply.workable.com/oven/j/FAD66BC1D1/) in San Francisco, United States 🇺🇸
-- **Snyk** hiring for [Developer Experience Engineer](https://boards.greenhouse.io/snyk/jobs/7057346002) in London, United Kingdom 🇬🇧
 - **Vercel** hiring for [Developer Experience Engineer](https://vercel.com/careers/dx-engineer-next-js-us-5334854004) in Remote, United States 🇺🇸
 - **NearForm** hiring for [Senior Developer](https://boards.greenhouse.io/nearform/jobs/5072287003) in Remote, Italy 🇮🇹
 - **Contentful** hiring for [Senior Software Engineer - TypeScript and Node.js](https://www.contentful.com/careers/job/6277354/) in Denver, United  States 🇺🇸
-- **Webflow** hiring for [Senior Software Engineer](https://echojobs.io/job/webflow-senior-software-engineer-structure-22xry) in Remote, United States 🇺🇸
+- **Webflow** hiring for [Senior Software Engineer](https://boards.greenhouse.io/webflow/jobs/6202216) in Remote, United States 🇺🇸
 - **Fireflies.ai** hiring for [Full stack Engineer](https://fireflies.freshteam.com/jobs/oDNw9BMEJec5/full-stack-engineer-integrations-team-remote) in India 🇮🇳, Turkey 🇹🇷, Singapore 🇸🇬
 - **Calendly** hiring for [Staff Full stack Engineer](https://boards.greenhouse.io/calendly/jobs/7618641002) in Remote, United States 🇺🇸
