@@ -48,7 +48,9 @@ export default defineConfig({
 		compress(),
 		vue(),
 		AutoImport({
-			imports: ['./src/components/widgets/BlogCallToAction.vue'],
+			imports: ['./src/components/widgets/BlogCallToAction.vue',
+				'./src/components/widgets/BlogCallToActionBun.vue'
+			],
 		}),
 		mdx(),
 	],
