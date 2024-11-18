@@ -171,6 +171,18 @@ From Bun's own [source code](https://github.com/oven-sh/bun/blob/266e033d6f271da
 
 So as it appears, Bun is indeed secure by design and it's a good thing that it doesn't truncate the data to hash before passing it to the bcrypt algorithm. This is a good example of how secure by design principles can be implemented in a runtime environment and this is a good advance of other JavaScript server-side runtime projects like Node.js and Deno. 
 
+### Password Shucking
+
+A note on _password shucking_, which is a type of attack where an attacker aims to remove cryptographic layers (in our case, the bcrypt algorithm), to then focus their resources at exploiting weaker algorithms (such as MD5, SHA-256 and others). 
+
+In Bun's case, the SHA-512 hash helps create a fixed length hash without incurring a truncation loss, however it introduces this new security concern for password shucking. In and of itself, this isn't a security vulnerability or weakness, but is definitely a risk to be taken seriously as part of a threat model.
+
+As a reference, [Dropbox follows a similar approach](https://dropbox.tech/security/how-dropbox-securely-stores-your-passwords) when it comes to handling pre-hashing of passwords and then passing them to the bcrypt algorithm. More on password shucking on [Scott Brady's blog post](https://www.scottbrady91.com/authentication/beware-of-password-shucking).
+
+Rule of thumb? Never roll your own crypto and better to avoid these sort of pre-hashing techniques unless you have a very good reason to do so. If you need to make a conscious decision on password hashing you might prefer the following:
+1. Avoid bcrypt, use alternatives like argon2id or scrypt.
+2. If you use bcrypt, throw an error for larger than 72 bytes passwords.
+
 ## Learnings from the Okta bcrypt incident
 
 Several points to consider as we learn from the Okta bcrypt incident and about the bcrypt hashing algorithm with how Bun, and Node.js handles it:
