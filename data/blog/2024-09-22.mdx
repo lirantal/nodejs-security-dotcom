@@ -232,6 +232,24 @@ Does it mean you should avoid ORMs and opt-in to full on raw SQL queries? My god
 sql`SELECT * FROM users WHERE email = ${email}`
 ```
 
+[Postgres.js](https://github.com/porsager/postgres) is another example of an SQL library that leverages tagged template strings for writing SQL queries in a more raw SQL style but still uses parameterized queries under the hood. Here is the Postgres.js example:
+
+```js
+// users.js
+import sql from './db.js'
+
+async function getUsersOver(age) {
+  const users = await sql`
+    select
+      name,
+      age
+    from users
+    where age > ${ age }
+  `
+  return users
+}
+```
+
 There's also a good middle-ground with choosing Query Builders.
 
 ### So are ORMs safe from SQL Injection vulnerabilities?
