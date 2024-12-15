@@ -1,12 +1,14 @@
 ---
-title: "SQLite in Node.js, Supply Chain Security stories with LavaDome, Docusaurus lockfile-lint, Gotenberg XSS, and Hotjar Account Takeover"
+title: "Is Node.js Secure? Also SQLite in Node.js, Supply Chain Security with LavaDome, Docusaurus, Gotenberg XSS, and Hotjar Account Takeover"
 author: "Liran Tal"
 description: 
 pubDate: 2025-12-12
-slug: "a"
+slug: "nodejs-secure-sqlite-nodejs-supply-chain-security-lavadome-docusaurus-gotenberg-xss-hotjar-account-takeover"
 draft: true
-image: ~/../public/images/newsletter/sqlite-in-nodejs-22.5.0.png
+image: ~/../public/images/newsletter/is-nodejs-secure.png
 ---
+
+[Is Node.js Secure?](https://www.nodejs-security.com/blog/is-nodejs-secure) - Briefly exploring the Node.js threat model to draw some opinions on whether Node.js is secure or not.
 
 ## Headlines
 
@@ -56,6 +58,10 @@ What's happening in this lockfile diff?
 Sebastien Lorber, maintainer of Docusaurus, caught that [pull request](https://github.com/facebook/docusaurus/pull/10266) making changes to dependencies and updating the lockfile too with a weird change. This case was an innocent mistaken that exposed a developer's internal company npm proxy, but Sebastien well understood the potential impact for lockfile injection and added [lockfile-lint](https://github.com/lirantal/lockfile-lint) as part of the project's CI security. The full story about [the mysterious supply chain concern of string-width-cjs npm package](https://snyk.io/blog/supply-chain-string-width-cjs-npm/).
 
 [LavaDome bypass by detecting character height](https://github.com/LavaMoat/LavaDome/issues/48) - An interesting case that makes use of fonts and CSS rules to escape a sandbox and mutate the DOM. The specificity that requires the proof-of-concept to work shows how much the browser is complicated and hard to predict.
+
+In related supply chain security news, Jamieson O'Reilly shared a few months ago [news that well-known IntelBroker account sells NPM access](https://www.linkedin.com/posts/theonejvo_pov-youre-one-of-17-million-developers-activity-7223191549424123904-ztGR?utm_source=share&utm_medium=member_desktop) on BreachForums, along with the company's GitHub repositories. Stay alert! 
+
+![IntelBroker cyber criminal account selling NPM and GitHub access](/images/newsletter/intelbroker-npm-github-access.png)
 
 ---
 

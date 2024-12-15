@@ -1,0 +1,59 @@
+---
+title: "Typosquatting npm Packages, Fastify 5 Null Prototype Security Control, NPM Provenance and more!"
+author: "Liran Tal"
+description: 
+pubDate: 2025-12-12
+slug: "typosquatting-npm-packages-fastify-5-null-prototype-security-control-npm-provenance"
+draft: true
+image: ~/../public/images/newsletter/string-width-cjs-npm-package-security-risk.png
+---
+
+## Headlines
+
+[The mysterious supply chain concern of string-width-cjs npm package](https://snyk.io/blog/supply-chain-string-width-cjs-npm/) - How Docusaurus integration of [lockfile-lint](https://github.com/lirantal/lockfile-lint) uncovered a hidden supply chain security risk of tea tokens and a potential package look-alike for `string-width-cjs` npm package that mimics no other than Isaac Z. Schlueter's `string-width` package.
+
+![string-width-cjs npm package security risk](/images/newsletter/string-width-cjs-npm-package-security-risk.png)
+
+[What happens with secrets found in npm packages and JSFiddle?](https://cybenari.com/2024/08/whats-the-worst-place-to-leave-your-secrets/) - Mistakes and unsuspecting developers could lead them to leave credentials and secrets in places like npm packages published to the npmjs registry, or interactive JavaScript playgrounds like JSFiddle. This research, by Idan Ben Ari from Cybenari, shows how fast credentials are being harvested and exploited to actual use by adversaries, depending on where they are found and also goes to compare the country origin of attempts made:
+
+---
+
+Did you know that Fastify 5 sets the HTTP request's query parameters object to a `null` prototype? This is great. I hope you know why... 😅
+
+![fastify 5 sets the http request's query parameters object to a null prototype](/images/newsletter/fastify-5-null-prototype.png)
+
+[NPM Provenance: The missing security layer in popular JavaScript libraries](https://exaforce.com/blog/npm-provenance-the-missing-security-layer-in-popular-javascript-libraries/) - Nice work by the Exaforce team here about the importance of NPM Provenance and how it can be used to verify the authenticity of packages and their origins. This is a crucial security layer that is missing in the NPM ecosystem and can be used to prevent supply chain attacks.
+
+[shell.how](shell.how) is a cool website to explain shell commands but I hope you're not using it to validate if certain user input will result in OS Command Injection because it totally misses out on this simple payload 👇☠️
+
+![shell how command injection](/images/newsletter/shell-how-command-injection.png)
+
+[Malicious express-dompurify npm Package](https://socket.dev/blog/malicious-express-dompurify-npm-package-steals-sensitive-data) - Another typosquatting malicious packages campaign aims to steal sensitive browser and cryptocurrency wallet data. Stay safe out there folks (use [npq](https://github.com/lirantal/npq) please to verify the packages prior to installing them).
+
+---
+
+> Vitest doesn't compile it to the same thing as when you run `tsc`. So if you use Vitest for your tests and `tsc` for production you have a (very big) test/production difference.
+
+[Matthew Phillips](https://x.com/matthewcp/status/1813974948702191961) , July 18 2024
+
+---
+
+## 📦 On npm
+
+npm packages:
+- [ExpressoTS 3.0](https://nodeweekly.com/link/163222/0138a31752) – TypeScript framework for server-side apps.
+
+## ❗ New Security Vulnerabilities
+
+- **dompurify** found vulnerable to CVE-2024-48910 [Prototype Pollution](https://security.snyk.io/vuln/SNYK-JS-DOMPURIFY-8318045), 31 Oct 2024
+
+## 🧠 Can you find the security vulnerability here? 
+
+Intigriti (a bug bounty platform) shared this Node.js code snippet. Is it vulnerable? Any security concerns...?
+
+![can you find the security vulnerability here](/images/newsletter/can-you-find-the-vulnerability-3.png)
+
+## 💼 Hiring
+
+- **Fireflies.ai** hiring for [Full stack Engineer](https://fireflies.freshteam.com/jobs/oDNw9BMEJec5/full-stack-engineer-integrations-team-remote) in India 🇮🇳, Turkey 🇹🇷, Singapore 🇸🇬
+

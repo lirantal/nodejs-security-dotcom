@@ -1,71 +1,55 @@
 ---
-title: "Issue X"
+title: "Prototype Pollution Security Vulnerabilities Everywhere, XSS, Bin Planting Attacks and more Fun Security News!"
 author: "Liran Tal"
 description: 
 pubDate: 2025-12-12
-slug: "c"
+slug: "prototype-pollution-security-vulnerabilities-xss-bin-plating-attacks"
 draft: true
-image: ~/../public/images/newsletter/wizer-ctf.png
+image: ~/../public/images/newsletter/ghtml-xss-vulnerability.png
 ---
-
-Happy new Monday everyone!
-
-
-<template>
-
-
-Major stories this week include some active supply chain security campaigns on npm:
-
-[Lottie Player npm package compromised for crypto wallet theft](https://snyk.io/blog/lottie-player-npm-package-compromised-crypto-wallet-theft/) - Downgrade to 2.0.4 or upgrade to 2.0.8 versions of @lottiefiles/lottie-player to remediate the vulnerability. Make sure to test if you are affected
-
-[Halloween eve sees typosquatting campaign](https://blog.phylum.io/supply-chain-security-typosquat-campaign-targeting-puppeteer-users/) - Malicious packages targeting Puppeteer, Bignum.js, and some 137 other cryptocurrency libraries.
-
-![Halloween eve sees typosquatting campaign on npm](/images/newsletter/haloween-typosquatting-campaign.png)
-
-[npm supply chain security leveraged to breach Fortune 500 company](https://www.landh.tech/blog/20241028-hidden-supply-chain-links/) - A security team ran a campaign to demonstrate their tool following the finding of bad practices of dependencies usage and ended up with a ping from an internal server originating from a Fortune 500 company. Super interesting deep-dive and shows the real-world impact on development teams.
-
-![dependency confusion campaign](/images/newsletter/dependency-confusion-campaign.png)
-
-[Sonatype disclosed counterfeit npm packages](https://www.sonatype.com/blog/counterfeit-lodash-attack-leverages-anydesk-to-target-windows-users) - On Oct 4th 2024 disclosed `lodasher`, `them4on`, `laodasher` counterfeit npm packages aimed to backdoor Windows users with a modified AnyDesk binary.
 
 ## Headlines
 
-[Fancy an Argument Injection lab?](https://best.openssf.org/labs/argument-injection.html) - I contributed a new lab to the official OpenSSF secure coding educational resource for developers. Go check it out and learn about command injection in Node.js apps. (Of course, if you want the deep-dive check out my [Node.js Secure Coding books](https://www.nodejs-security.com/) series).
+[I found a vulnerability in ghtml](https://security.snyk.io/vuln/SNYK-JS-GHTML-7244619) - I've found an XSS attack vector for `ghtml` and `@gurgunday/html` which are npm packages proposing to be a fast JavaScript template engine.
 
-[Attacking the Node.js runtime with Path Traversal](https://www.nodejs-security.com/blog/nodejs-path-traversal-vulnerability-scanner) - How about a more offensive side of security? Check out a Node.js path traversal vulnerability scanner that is open-source and spawns fuzz testing URLs to expose mishandled file paths in Node.js based web servers.
+[npm binary planting](https://www.alxndrsn.com/2024-08-01-npx-binary-confusion/) - A come back from a security issue reported to the npm team back at 2019, demonstrating how unsuspecting developers can be tricked to install malicious packages when trying to execute scripts with `npx <bin-script-name>` such as with popular cases citing Vue.js (`npx vue-cli-service`), pm2 (`npx pm2-runtime`) and others.
 
-[node-version-audit](https://github.com/lightswitch05/node-version-audit) - Node Version Audit is a convenience tool to easily check a given Node.js version against a regularly updated list of CVE exploits, new releases, and end of life dates.
+[Breaking down the Node.js sandbox bypass CVE-2023-30587](https://blog.pixee.ai/breaking-down-the-nodejs-sandbox-bypass-cve-2023-30587) - A write-up that demonstrates long-time security researcher [Matt Austin](https://x.com/mattaustin) bypassing of Node.js own permission policies. Matt cleverly thinks outside of the (sand)box and reaches out to the Debuggr capabilities that Node.js ships it, in order to workaround the limitations set by the permission policy.
 
-![node version audit package](/images/newsletter/node-version-audit-package.png)
-
+![breaking down nodejs sandbox bypass CVE-2023-30587](/images/newsletter/breaking-down-nodejs-sandbox-bypass-cve-2023-30587.png)
 ---
 ​
-[Node.js receives a Security Audit](https://openjsf.org/blog/objectives-of-the-audit) - The OpenJS Foundation has secured funds to sponsor a fuzz-test security audit on the Node.js code-base, resulting in updates and fixes to the OSS-Fuzz project in support for Node.js related code. [Here is the juicy report details](https://ostif.org/wp-content/uploads/2024/09/node.jsauditreport.pdf).
+[Time-based attacks in Prisma ORM](https://www.elttam.com/blog/plorming-your-primsa-orm/#content) - Services that are vulnerable to TOCTOU attacks mean that they can leak information that would then allow to disclose sensitive information. This deep-dive article from elttam provides a detailed exploration of time-based ORM leaks found in the popular open-source Prisma project.
 
-[The Human Dependency Graph](https://opensauced.pizza/blog/human-dependency-graph) - This write-up offers a different perspective to think about third-party npm dependencies (and in other language ecosystems). Specifically, I like the points made about vetting maintainers of packages (considering them as humans in your dependency chain, rather than strangers). Bekah Weigel and Jordan Harband draw some insights which even if you don't fully agree with, this is worth a read.
+[How to exploit an API using prototype pollution](https://danaepp.com/how-to-exploit-an-api-using-prototype-pollution) - From Dana Epp's security blog, here's a hands-on demonstration of the dangers prototype pollution vulnerabilities hold on Node.js API servers.
+
+[How to Get a Perfect Deep Copy in JavaScript?](https://webdeveloper.beehiiv.com/p/get-perfect-deep-copy-javascript) - An experiment by Zachary Lee, who goes through the basics of shallow copies and proposes a method that cleverly uses `Reflect.ownKeys(obj)` to perform a deep clone without being susceptible to `prototype pollution` security vulnerabilities.
+
+---
+
+## 🔮 Node.js Tip of the Week
+
+**Node.js Tip of the Week:** Node.js permission model Fancy some Deno-like process permissions? Node.js has those built in with `--experimental-permission` flag.
+
+![nodejs tip of the week - permission model](/images/newsletter/nodejs-tip-of-the-week-permissions.png)
 
 ---
 
 ## 📦 On npm
 
 npm packages:
-- [plop](https://plopjs.com/) - The modern yeoman generator, plop aims to be a modern alternative for helpful project scaffolding.
 - [response-time](https://github.com/expressjs/response-time/releases/tag/2.3.3) - Response time header for Node.js web applications, often used with Express as middleware.
 
 ## ❗ New Security Vulnerabilities
 
 - **dompurify** found vulnerable to CVE-2024-48910 [Prototype Pollution](https://security.snyk.io/vuln/SNYK-JS-DOMPURIFY-8318045), 31 Oct 2024
-- **lilconfig** found vulnerable to CVE-2024-21537 [Arbitrary Code Execution](https://security.snyk.io/vuln/SNYK-JS-LILCONFIG-6263789), 30 Oct 2024
-- **langchain** found vulnerable to CVE-2024-7042 [SQL Injection](https://security.snyk.io/vuln/SNYK-JS-LANGCHAIN-8310492), 29 Oct 2024
 
 ## 🧠 Can you find the security vulnerability here? 
 
-![can you find the security vulnerability here](/images/newsletter/can-you-find-the-vulnerability-1.png)
+A friendly bug hunter I follow shared the following code snippet from their research - can you spot the vulnerability? can you suggest the exploit payload?
+
+![can you find the security vulnerability here](/images/newsletter/can-you-find-the-vulnerability-2.png)
 
 ## 💼 Hiring
 
-- **Bun** hiring for [Developer Experience Engineer](https://apply.workable.com/oven/j/FAD66BC1D1/) in San Francisco, United States 🇺🇸
-- **Vercel** hiring for [Developer Experience Engineer](https://vercel.com/careers/dx-engineer-next-js-us-5334854004) in Remote, United States 🇺🇸
-- **NearForm** hiring for [Senior Developer](https://boards.greenhouse.io/nearform/jobs/5072287003) in Remote, Italy 🇮🇹
-- **Contentful** hiring for [Senior Software Engineer - TypeScript and Node.js](https://www.contentful.com/careers/job/6277354/) in Denver, United  States 🇺🇸
 - **Fireflies.ai** hiring for [Full stack Engineer](https://fireflies.freshteam.com/jobs/oDNw9BMEJec5/full-stack-engineer-integrations-team-remote) in India 🇮🇳, Turkey 🇹🇷, Singapore 🇸🇬
