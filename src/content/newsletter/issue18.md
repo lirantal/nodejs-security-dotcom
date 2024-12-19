@@ -30,6 +30,8 @@ Did you know that Fastify 5 sets the HTTP request's query parameters object to a
 
 [Malicious express-dompurify npm Package](https://socket.dev/blog/malicious-express-dompurify-npm-package-steals-sensitive-data) - Another typosquatting malicious packages campaign aims to steal sensitive browser and cryptocurrency wallet data. Stay safe out there folks (use [npq](https://github.com/lirantal/npq) please to verify the packages prior to installing them).
 
+[Node.js Permission Model goes stable](https://github.com/nodejs/node/pull/56201) - In this pull request, the Node.js team has settled on moving the permissions model to stable.
+
 ---
 
 > Vitest doesn't compile it to the same thing as when you run `tsc`. So if you use Vitest for your tests and `tsc` for production you have a (very big) test/production difference.
