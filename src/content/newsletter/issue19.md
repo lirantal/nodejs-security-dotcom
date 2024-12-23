@@ -39,6 +39,9 @@ The Altenergy Power Control Software, which you can imagine the critical nature 
 
 ---
 
+On the topic of injection attacks and secure coding on Node.js, I'm excited to share this kind note from Jim Manico, the founder of Manicode Security, who had received his copy of the [Node.js Secure Coding book](https://www.nodejs-security.com/) and shared his excitement about it. Jim is a well-known security expert and author of the OWASP Secure Coding Practices Quick Reference Guide.
+
+![Jim Manico from Manicode Security with his copy of Node.js Secure Coding](/images/newsletter/jim-manico-nodejs-secure-coding.png)
 
 ---
 

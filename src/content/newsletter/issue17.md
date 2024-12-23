@@ -35,6 +35,12 @@ image: ~/../public/images/newsletter/ghtml-xss-vulnerability.png
 
 ---
 
+A sincere thank you to Gal Weizman, IDF Elite Computer Intelligence Unit graduate and Web Security expert at MetaMask for the kind words and support of my [Node.js Secure Coding books](https://www.nodejs-security.com/).
+
+![Gal Weizman web security expert at MetaMask recommends Node.js Secure Coding books](/images/newsletter/gal-weizman-metamask-recommends-nodejs-secure-coding-books.png)
+
+---
+
 ## 📦 On npm
 
 npm packages:
