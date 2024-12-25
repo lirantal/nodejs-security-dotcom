@@ -1,5 +1,5 @@
 ---
-title: "Typosquatting npm Packages, Fastify 5 Null Prototype Security Control, NPM Provenance and more!"
+title: "Node.js Type Stripping Goes mainstream, Typosquatting npm Packages, Fastify 5 Null Prototype Security Control, NPM Provenance and more!"
 author: "Liran Tal"
 description: 
 pubDate: 2025-12-12
@@ -7,6 +7,8 @@ slug: "typosquatting-npm-packages-fastify-5-null-prototype-security-control-npm-
 draft: true
 image: ~/../public/images/newsletter/string-width-cjs-npm-package-security-risk.png
 ---
+
+[Marco Ippolito unflags Type Stripping in Node.js](https://x.com/satanacchio/status/1871836682422817113) - A 2025 new year gift for all of you Node.js fans with Marco and the Node.js core team unflagging the `--experimental-type-stripping` flag in Node.js. This is a big step forward for the Node.js runtime and its performance optimizations.
 
 ## Headlines
 
