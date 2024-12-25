@@ -1,0 +1,62 @@
+---
+title: 'SSRF Bypasses and Denylist'
+description: >-
+  Prisma is a popular type-safe ORM for Node.js but just like all abstractions, it comes at a cost and Prisma Raw Query function may lead to SQL injection if not handled correctly.
+pubDate: '2025-12-12'
+categories: ['']
+keywords: []
+slug: 'prisma-raw-query-sql-injection'
+draft: true
+tags: ['nodejs', 'security']
+image: ~/assets/images/blog/nodejs-vulnerability-scanner-eol.jpeg
+---
+
+## Denylist
+
+### Deny the 127.0.0.0/8 subnet
+
+The IP address `127.0.0.1` is often used as a localhost address. Technically speaking, the entire IP address range comprising of the address space between 127.0.0.1 to 127.255.255.255 is reserved for the loopback (the localhost) address.
+
+As such, it might seem like a good idea to check if the hostname simply begins with a '127' character set such as the following code snippet:
+
+```javascript
+if (hostname.startsWith('127')) {
+    return 'Private';
+}
+```
+
+However, what if a hostname starts with the number '127'? For example, users are free to buy domain names such as `127-my-local-domain.com`. In this case, the above code snippet would incorrectly classify the domain provided by the user as a private IP address / hostname.
+
+### Deny the 172.16 address range
+
+A common localhost reserved address space is `172.16.0.0`. Details matter though. While we see a lot of IP addresses starting with the string `172.16.` the actual address space is not a limited to that of all the addresses within the `/16` address space. Meaning, the "last" address in that space ends at `172.16.255.255` ? Not really.
+
+The actual address space for loopback IP address spaces is limited to the scope of the following subnet definition: `172.16.0.0/21` which yields addresses starting from `172.16.0.0` and all the way up to `172.31.255.255`. This makes it a bit more tricky to check for an IP address within the range as it involves a little bit more string parsing and manipulation if you want to keep things simple and not use binary conversions and other mathematical ways to approach the problem.
+
+
+
+
+## Common SSRF Bypasses
+
+1. resolve localtest.me which resolves to 127.0.0.1
+2. not including the multicast address space (`224.0.0.0/4` and `ff00::/8`) which allows for this:
+
+```javascript
+'http://239.255.255.250:1900'  // Common SSDP discovery address
+```
+3. hex encoded 127.0.0.1 such as:
+
+```javascript
+console.log(ip.isPublic("0x7f.1"));
+```
+
+4. variations such as:
+5. 
+127.1, 127.0.1, 127.00.0x1, 127.0.0x0.1
+01200034567
+012.1.2.3
+fe80::0001, 000:0:0000::01, 000:0:0000:0:000:0:00:001
+::fFFf:127.0.0.1
+
+6. Do not allow redirects in HTTP requests. For example, you approve some-domain.com which resolves to public IP but the GET request ends up with a redirect to a local IP address that isn't checked because only the initial domain was checked. Solve this by disallowing redirects follow or by including SSRF at each socket connection made by the HTTP layer.
+
