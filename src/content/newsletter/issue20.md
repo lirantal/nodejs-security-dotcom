@@ -1,9 +1,9 @@
 ---
-title: ""
+title: "a"
 author: "Liran Tal"
 description: 
 pubDate: 2025-12-12
-slug: ""
+slug: "a"
 draft: true
 image: ~/../public/images/newsletter/argument-injection-git-shallow-clone.png
 ---

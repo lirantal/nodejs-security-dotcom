@@ -3,7 +3,7 @@ title: "State of Node.js Performance 2024, Web Almanac 2024 report and a Command
 author: "Liran Tal"
 description: 
 pubDate: 2025-12-12
-slug: ""
+slug: "state-of-nodejs-performance-2024-web-almanac-2024-report-and-a-command-injection-security-deep-dive"
 draft: true
 image: ~/../public/images/newsletter/argument-injection-git-shallow-clone.png
 ---
