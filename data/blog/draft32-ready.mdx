@@ -5,10 +5,10 @@ description: >-
 pubDate: '2025-12-12'
 categories: ['']
 keywords: []
-slug: ''
+slug: 'dont-be-fooled-multicast-ssrf-bypass-private-ip'
 draft: true
 tags: ['nodejs', 'ssrf', 'vulnerability', 'cve']
-image: ~/assets/images/blog/nodejs-vulnerability-scanner-eol.jpeg
+image: ~/assets/images/blog/multicast-ssrf-bypass-private-ip.jpg
 ---
 
 Greetings, developers and fellow appsec practitioners! Another SSRF (Server-Side Request Forgery) vulnerability report for us to learn from. In this one, an SSRF bypass vulnerability I discovered in a popular npm package called `private-ip`. This package helps developers determine if an IP address falls within a private range. However, a clever attacker can exploit a blind spot in its logic to bypass these safeguards. Let's dissect the issue and explore its practical implications.

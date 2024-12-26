@@ -5,10 +5,10 @@ description: >-
 pubDate: '2025-12-12'
 categories: ['']
 keywords: []
-slug: ''
+slug: 'bypassing-ssrf-safeguards-ssrfcheck'
 draft: true
 tags: ['nodejs', 'ssrf', 'vulnerability', 'cve']
-image: ~/assets/images/blog/nodejs-vulnerability-scanner-eol.jpeg
+image: ~/assets/images/blog/bypass-ssrf-ssrfcheck-incomplete-denylist.jpg
 ---
 
 Attention security professionals, another SSRF bypass for us. Today I'll examine a vulnerability within `ssrfcheck`, a popular npm package designed to shield applications from SSRF (Server-Side Request Forgery) attacks. While `ssrfcheck` employs a denylist to identify unsafe URLs, a critical omission renders its protection incomplete (yikes!). Let's dissect the issue and explore its technical implications.

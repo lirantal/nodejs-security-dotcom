@@ -1,14 +1,14 @@
 ---
 title: "Holes in the Safety Net: Bypassing SSRF Protection in safe-axios"
 description: >-
-    
+    Analyzing a vulnerability in safe-axios, an npm package designed to safeguard applications from SSRF attacks.
 pubDate: '2025-12-12'
 categories: ['']
 keywords: []
-slug: ''
+slug: 'bypassing-ssrf-protection-safe-axios'
 draft: true
 tags: ['nodejs', 'ssrf', 'vulnerability', 'cve']
-image: ~/assets/images/blog/nodejs-vulnerability-scanner-eol.jpeg
+image: ~/assets/images/blog/bypassing-ssrf-protection-safe-axios.jpg
 ---
 
 Can't get enough of SSRF vulnerabilities, can we now? In this vulnerable npm package we analyze a vulnerability within `safe-axios`, an open-source npm package designed to safeguard applications from SSRF (Server-Side Request Forgery) attacks. While `safe-axios` attempts to validate URLs via a denylist, an outdated list creates a bypass window for malicious actors. Let's explore the technical nitty-gritty and understand the potential consequences.
