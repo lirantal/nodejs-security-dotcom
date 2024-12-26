@@ -10,9 +10,10 @@ import solid from '@astrojs/solid-js';
 import remarkToc from 'remark-toc';
 import { remarkReadingTime } from './src/utils/remark-frontmatter-extensions.mjs';
 import compress from 'astro-compress';
-import vercel from '@astrojs/vercel/serverless';
+import vercel from '@astrojs/vercel';
 import vue from '@astrojs/vue';
 import AutoImport from 'astro-auto-import';
+import icon from "astro-icon";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -53,6 +54,22 @@ export default defineConfig({
 			],
 		}),
 		mdx(),
+		icon({
+			include: {
+			  tabler: ['*'],
+			  'flat-color-icons': [
+				'template',
+				'gallery',
+				'approval',
+				'document',
+				'advertising',
+				'currency-exchange',
+				'voice-presentation',
+				'business-contact',
+				'database',
+			  ],
+			},
+		})
 	],
 	vite: {
 		resolve: {

@@ -248,22 +248,22 @@ export const FOOTER = {
 				{
 					title: 'GitHub Star 2023',
 					link: 'https://stars.github.com/profiles/lirantal/',
-					icon: 'emojione:glowing-star',
+					// icon: 'emojione:glowing-star',
 				},
 				{
 					title: 'Pathfinder Award for Security',
 					link: 'https://openjsf.org/blog/openjs-world-2022-heres-what-you-missed',
-					icon: 'logos:openjs-foundation-icon',
+					// icon: 'logos:openjs-foundation-icon',
 				},
 				{
 					title: 'GitHub Star 2022',
 					link: 'https://stars.github.com/profiles/lirantal/',
-					icon: 'emojione:glowing-star',
+					// icon: 'emojione:glowing-star',
 				},
 				{
 					title: 'GitHub Star 2021',
 					link: 'https://stars.github.com/profiles/lirantal/',
-					icon: 'emojione:glowing-star',
+					// icon: 'emojione:glowing-star',
 				},
 			],
 		},

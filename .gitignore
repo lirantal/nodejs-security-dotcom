@@ -21,3 +21,6 @@ pnpm-debug.log*
 
 # Astro directory
 .astro
+
+# Ignore Vercel directory
+.vercel
