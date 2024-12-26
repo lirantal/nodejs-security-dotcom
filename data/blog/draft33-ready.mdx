@@ -1,0 +1,77 @@
+---
+title: "Bypassing SSRF Safeguards in ssrfcheck: A Case of Incomplete Denylists"
+description: >-
+    Dive into a critical SSRF vulnerability in the ssrfcheck npm package, exposing a blind spot in its denylist. Learn how attackers can exploit this omission and how to secure your applications.
+pubDate: '2025-12-12'
+categories: ['']
+keywords: []
+slug: ''
+draft: true
+tags: ['nodejs', 'ssrf', 'vulnerability', 'cve']
+image: ~/assets/images/blog/nodejs-vulnerability-scanner-eol.jpeg
+---
+
+Attention security professionals, another SSRF bypass for us. Today I'll examine a vulnerability within `ssrfcheck`, a popular npm package designed to shield applications from SSRF (Server-Side Request Forgery) attacks. While `ssrfcheck` employs a denylist to identify unsafe URLs, a critical omission renders its protection incomplete (yikes!). Let's dissect the issue and explore its technical implications.
+
+## Understanding ssrfcheck: Your (Mostly) Trusted SSRF Ally
+
+SSRF vulnerabilities emerge when an application unwittingly makes requests to external servers based on user-controlled input. Attackers can exploit this to fetch internal resources, execute unauthorized actions, or even launch denial-of-service attacks.
+
+`ssrfcheck` steps in by offering a validation layer. It maintains a denylist of IP addresses and ranges considered unsafe for outbound requests. If a provided URL resolves to an IP address on this list, the request is likely an SSRF attempt and gets flagged.
+
+However, a closer look reveals a gap in `ssrfcheck`'s defense mechanism.
+
+## The Vulnerability: A Blind Spot in the Denylist
+
+The crux of the issue lies in the way `ssrfcheck` constructs its denylist. While it includes various unsafe IP ranges, it overlooks a crucial category: reserved IP address spaces as defined by the IANA (Internet Assigned Numbers Authority).
+
+Specifically, the denylist lacks the following reserved range:
+
+```text
+224.0.0.0/4: This denotes the multicast address space, typically used for one-to-many communication on network protocols like UDP.
+```
+
+In real-world scenarios, exploiting this specific address space for SSRF attacks might be less common. However, the principle remains: a well-designed SSRF protection package should adhere to established standards for identifying invalid public IP addresses.
+
+For context, other popular npm packages like `ipaddr.js` (often used in conjunction with SSRF protection) correctly classify the aforementioned range as reserved and not a valid public IP address.
+
+## Analyzing the Technical Landscape: Proof of Concept (PoC)
+
+To solidify our understanding, let's delve into a code example demonstrating the bypass:
+
+1. Install the `ssrfcheck` package:
+
+```bash
+npm install ssrfcheck
+```
+
+2. Define an `app.js` file with the programmatic API of `ssrfcheck`:
+
+```javascript
+import { isSSRFSafeURL } from 'ssrfcheck';
+
+let result
+result = isSSRFSafeURL('https://012.1.2.3/whatever');
+console.log(result);  // returns false
+result = isSSRFSafeURL('https://localhost:8080/whatever');
+console.log(result);  // returns false
+
+result = isSSRFSafeURL('https://239.255.255.250:8080/whatever');
+console.log(result);  // returns true - bypassed
+```
+
+As you can observe, `ssrfcheck` incorrectly allows the URL with the reserved multicast IP address (`239.255.255.250`), potentially opening a vulnerability window.
+
+## Coordinated Security Disclosure and Next Steps
+
+This vulnerability highlights the importance of comprehensive denylists in SSRF protection tools. Here's what you can do:
+
+- Upgrade `ssrfcheck`: Once a patched version is released, update your packages to benefit from the fixed denylist.
+- Consider alternatives: Explore other SSRF protection libraries that offer more robust and up-to-date denylists.
+- Defense in depth: Remember, SSRF protection is a multi-layered approach. Combine validation tools with input sanitization and framework-specific security measures for optimal defense.
+
+Hack away responsibly!
+
+
+
+
