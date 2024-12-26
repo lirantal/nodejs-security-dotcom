@@ -21,7 +21,7 @@ export default defineConfig({
 	// Astro uses this full URL to generate your sitemap and canonical URLs in your final build
 	site: SITE.origin,
 	base: SITE.basePathname,
-	output: 'hybrid',
+	output: 'static',
 	adapter: vercel(),
 	trailingSlash: 'never',
 	redirects: {

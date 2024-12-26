@@ -2,7 +2,7 @@
 import { Icon } from 'astro-icon';
 import { PROFILE, STORE } from '~/config.mjs';
 import { getHomePermalink } from '~/utils/permalinks';
-import { fetchPosts } from '~/utils/posts';
+import { fetchPosts } from '~/utils/blog';
 
 const posts = await fetchPosts();
 const recentBlogPosts = posts.slice(0, 5)

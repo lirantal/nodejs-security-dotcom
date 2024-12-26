@@ -10,12 +10,15 @@ const trim = (str, ch) => {
 	return start > 0 || end < str.length ? str.substring(start, end) : str;
 };
 
-const trimSlash = (s) => trim(trim(s, '/'));
+export const trimSlash = (s) => trim(trim(s, '/'));
 const createPath = (...params) => '/' + params.filter((el) => !!el).join('/');
 
 const basePathname = trimSlash(SITE.basePathname);
 
-export const cleanSlug = (text) => slugify(trimSlash(text));
+export const cleanSlug = (text) => {
+    if (typeof text !== 'string') return '';
+    return slugify(trimSlash(text));
+}
 
 export const BLOG_BASE = cleanSlug(BLOG?.blog?.pathname);
 export const POST_BASE = cleanSlug(BLOG?.post?.pathname);

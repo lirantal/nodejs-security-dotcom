@@ -1,42 +1,41 @@
 ---
-import { SITE, BLOG } from '~/config.mjs';
+import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
 
 import Layout from '~/layouts/BlogLayout.astro';
 import BlogList from '~/components/blog/List.astro';
+// import Headline from '~/components/blog/Headline.astro';
 import Pagination from '~/components/atoms/Pagination.astro';
+// import PostTags from "~/components/blog/Tags.astro";
 
-import { fetchPosts } from '~/utils/posts';
-import { getCanonical, getPermalink, BLOG_BASE } from '~/utils/permalinks';
+import { blogListRobots, getStaticPathsBlogList } from '~/utils/blog';
 
-export async function getStaticPaths({ paginate }) {
-	if (BLOG?.disabled || BLOG?.blog?.disabled) return [];
+export const prerender = true;
 
-	const posts = await fetchPosts();
+export const getStaticPaths = (async ({ paginate }) => {
+  return await getStaticPathsBlogList({ paginate });
+}) satisfies GetStaticPaths;
 
-	const pathEntries = paginate(posts, {
-		params: { blog: BLOG_BASE || undefined },
-		pageSize: BLOG.postsPerPage,
-	});
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-	return pathEntries;
-}
-
-const { page } = Astro.props;
+const { page } = Astro.props as Props;
 const currentPage = page.currentPage ?? 1;
 
-import ogImage from '~/assets/images/blog-og-v1.png';
+// const allCategories = await findCategories();
+// const allTags = await findTags();
 
-const meta = {
-	title: `Blog ${currentPage > 1 ? `— Page ${currentPage} ` : ''}— ${SITE.name}`,
-	description: SITE.description,
-	canonical: getCanonical(page.url.current),
-	ogType: 'blog',
-	noindex: false,
-	image: ogImage,
+const metadata = {
+  title: `Blog${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
+  robots: {
+    index: blogListRobots?.index && currentPage === 1,
+    follow: blogListRobots?.follow,
+  },
+  openGraph: {
+    type: 'blog',
+  },
 };
 ---
 
-<Layout {meta}>
+<Layout meta={metadata}>
 	<Fragment slot="title">
 		The
 		<span class="bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-secondary-500">
@@ -45,6 +44,13 @@ const meta = {
 		Blog
 	</Fragment>
 	<br />
-	<BlogList posts={page.data} />
-	<Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+
+  <section class="px-6 sm:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
+    <BlogList posts={page.data} />
+    <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+    <!--
+      <PostTags tags={allCategories} class="mb-2" title="Search by Categories:" isCategory />
+      <PostTags tags={allTags}  title="Search by Tags:" />
+    -->
+  </section>
 </Layout>
