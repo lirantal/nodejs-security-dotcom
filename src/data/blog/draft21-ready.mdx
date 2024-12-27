@@ -132,6 +132,10 @@ How would we exploit it? Let's say we have a `sha` value that is a valid git com
 
 This is happening because of several things, but more specifically, the `exec.exec(cmd)` function in the `commitMessageFor` function is using `child_process.exec` to execute the `cmd` command. This function is known to not be a smart choice to spawn off system commands for anything risky, as it uses the system's shell interpreter turned on to execute the command.
 
+## The `ggit` Library Vulnerability
+
+So the finding is that `ggit` across all of its versions are known to be vulnerable. The latest version of `ggit` is `2.4.12` and hasn't been fixed nor issued a new security fix version.
+
 ## Command Injection Best Practices
 
 To avoid command injection vulnerabilities in Node.js code (and likely in other programming languages too), you should follow secure coding conventions, such as:
