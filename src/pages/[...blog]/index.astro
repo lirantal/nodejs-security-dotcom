@@ -24,7 +24,7 @@ const image = (await findImage(post.image)) as ImageMetadata | string | undefine
 
 const metadata = {
     title: post.title,
-    description: post.excerpt,
+    description: post.description,
     robots: {
       index: blogPostRobots?.index,
       follow: blogPostRobots?.follow,
