@@ -1,6 +1,8 @@
 ---
 import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
 
+import { SITE } from '~/config.mjs';
+
 import Layout from '~/layouts/BlogLayout.astro';
 import BlogList from '~/components/blog/List.astro';
 // import Headline from '~/components/blog/Headline.astro';
@@ -24,7 +26,7 @@ const currentPage = page.currentPage ?? 1;
 // const allTags = await findTags();
 
 const metadata = {
-  title: `Blog${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
+  title: `${SITE.name} Blog${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
   robots: {
     index: blogListRobots?.index && currentPage === 1,
     follow: blogListRobots?.follow,
