@@ -15,6 +15,8 @@ import vue from '@astrojs/vue';
 import AutoImport from 'astro-auto-import';
 import icon from "astro-icon";
 
+import {CopyFilesPlugin} from './copy-files.ts';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
@@ -69,7 +71,8 @@ export default defineConfig({
 				'database',
 			  ],
 			},
-		})
+		}),
+		CopyFilesPlugin(),
 	],
 	vite: {
 		resolve: {
