@@ -10,6 +10,7 @@ import TestimonialHeroBlock from '~/components/widgets/CommandInjection/Testimon
 import TestimonialCollection from '~/components/widgets/TestimonialCollection.astro';
 import DeveloperCompanies from '~/components/widgets/DeveloperCompanies.astro';
 import HeroBookBundle from '~/components/widgets/HeroBookBundleV2.astro';
+import HeroBookBundleTop from '~/components/widgets/HeroBookBundleTop.astro';
 import WhatDoYouGet from '~/components/widgets/WhatDoYouGet.astro';
 import TestimonialBySecurityPros from '~/components/widgets/TestimonialBySecurityPros.astro';
 import BookModulesCommandInjectionHighLevel from '~/components/widgets/BookModulesCommandInjectionHighLevel.astro';
@@ -40,6 +41,13 @@ export const prerender = false
 ---
 
 <Layout {meta}>
+
+	<HeroBookBundleTop
+		discountPercentage={bundlePricing.discountPercentage}
+		linkBuy={bundlePricing.linkBuy}
+		priceBeforeDiscount={bundlePricing.priceBeforeDiscount}
+		priceAfterDiscount={bundlePricing.priceAfterDiscount}
+	 />
 
 	<HeroBookBundle
 		discountPercentage={bundlePricing.discountPercentage}
