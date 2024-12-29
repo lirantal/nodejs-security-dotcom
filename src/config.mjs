@@ -154,6 +154,7 @@ export const STORE = {
 
 	bunSecurityGuide: {
 		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/dba4ee4f-7087-4fe0-a44b-f617d24464e7',
+		// linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/b17bc918-b65c-42c1-ac4a-7f8b407a028d?checkout%5Bdiscount_code%5D=UXMZY3MA',
 	},
 
 	CommandInjection: {
