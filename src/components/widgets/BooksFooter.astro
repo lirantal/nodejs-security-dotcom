@@ -11,7 +11,21 @@ const securityResources = [
 	{
 		title: "Bun JavaScript Security",
 		url: "https://bunsecurity.dev/",
+		icon: "tabler:burger",
+		highlight: true,
+	},
+	{
+		title: "Node.js Security Challenge",
+		url: "/ctf/node-security-challenge",
+		icon: "tabler:brain",
+
+	},
+	{
+		title: "Node.js Security Game: Vulnerable or Not",
+		url: '/games/vulnerable-or-not',
+		icon: "tabler:device-gamepad-2",
 	}
+
 ]
 
 export const FOOTER = {
@@ -156,10 +170,17 @@ const currentYear = new Date().getFullYear();
 					{securityResources.map((item) => {
 						return (
 							<li class="mb-2">
-								<div class="flex">
+								<div class="flex items-center">
+									{item.icon ? <Icon name={item.icon} class="w-4 h-4" /> : ''}
+									{item.highlight ?
 									<a class="text-xs text-black hover:text-gray-700 dark:text-white bg-blue-300 font-bold dark:bg-blue-600 rounded-sm p-1" href={item.url}>
 										{item.title}
 									</a>
+									:
+									<a class="text-xs text-black hover:text-gray-700 dark:text-white font-bold rounded-sm p-1" href={item.url}>
+										{item.title}
+									</a>
+								}
 								</div>
 							</li>
 						);
