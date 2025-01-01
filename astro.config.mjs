@@ -13,9 +13,11 @@ import compress from 'astro-compress';
 import vercel from '@astrojs/vercel';
 import vue from '@astrojs/vue';
 import AutoImport from 'astro-auto-import';
-import icon from "astro-icon";
+import icon from 'astro-icon';
 
-import {CopyFilesPlugin} from './copy-files.ts';
+import { CopyFilesPlugin } from './copy-files.ts';
+
+import starlight from '@astrojs/starlight';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -40,40 +42,71 @@ export default defineConfig({
 		sitemap({
 			changefreq: 'daily',
 			lastmod: new Date(),
-		}),
-		/* Disable this integration if you don't use Google Analytics (or other external script). */
+		}) /* Disable this integration if you don't use Google Analytics (or other external script). */,
 		partytown({
 			config: {
 				forward: ['dataLayer.push'],
 			},
 		}),
+		starlight({
+			title: 'Learn Node.js Security',
+			sidebar: [
+				{ label: 'Home', link: '/learn' },
+				{
+					label: 'Node.js Runtime Security',
+					autogenerate: { directory: 'learn/nodejs-runtime-security' },
+				},
+				// {
+				// 	label: 'Docker Node.js Security',
+				// 	autogenerate: { directory: 'learn/docker-nodejs-security' },
+				// },
+				// {
+				// 	label: 'Supply Chain Security',
+				// 	autogenerate: { directory: 'learn/supply-chain-security' },
+				// },
+			],
+			social: {
+				github: 'https://github.com/lirantal',
+				twitter: 'https://twitter.com/liran_tal',
+			},
+			disable404Route: true,
+			customCss: ['src/assets/styles/starlight.css'],
+			// sidebar: [
+			// 	{ label: 'Home', link: '/learn' },
+			// 	{
+			// 		label: 'Node.js Runtime Security',
+			// 		items: [
+			// 			{ label: 'Node.js Security Best Practices', link: '/learn/nodejs-security/nodejs-security-best-practices' },
+			// 		],
+			// 	},
+			// ],
+		}),
 		solid(),
 		compress(),
 		vue(),
 		AutoImport({
-			imports: ['./src/components/widgets/BlogCallToAction.vue',
-				'./src/components/widgets/BlogCallToActionBun.vue'
-			],
+			imports: ['./src/components/widgets/BlogCallToAction.vue', './src/components/widgets/BlogCallToActionBun.vue'],
 		}),
 		mdx(),
 		icon({
 			include: {
-			  tabler: ['*'],
-			  'flat-color-icons': [
-				'template',
-				'gallery',
-				'approval',
-				'document',
-				'advertising',
-				'currency-exchange',
-				'voice-presentation',
-				'business-contact',
-				'database',
-			  ],
+				tabler: ['*'],
+				'flat-color-icons': [
+					'template',
+					'gallery',
+					'approval',
+					'document',
+					'advertising',
+					'currency-exchange',
+					'voice-presentation',
+					'business-contact',
+					'database',
+				],
 			},
 		}),
 		CopyFilesPlugin(),
 	],
+
 	vite: {
 		resolve: {
 			alias: {

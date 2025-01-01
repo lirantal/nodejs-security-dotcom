@@ -41,6 +41,7 @@
   },
   "dependencies": {
     "@astrojs/solid-js": "^5.0.1",
+    "@astrojs/starlight": "^0.30.3",
     "@astrojs/vercel": "^8.0.1",
     "@astrojs/vue": "^5.0.3",
     "@iconify-json/flat-color-icons": "^1.2.1",

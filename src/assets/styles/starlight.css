@@ -1,0 +1,10 @@
+:root {
+    --sl-content-width: 50rem;
+    --sl-text-5xl: 3.5rem;
+  }
+
+/* enable ul and ol list styles as normal */
+.main-pane ul, ol {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
