@@ -19,8 +19,10 @@ export const GET = async () => {
 		description: SITE.description,
 		site: import.meta.env.SITE,
 		items: posts.map((post) => {
+			console.log(post.permalink);
 			return {
-				link: getPermalink(post.permalink, 'post'),
+				// link: getPermalink(post.permalink, 'post'),
+				link: post.permalink,
 				title: post.title,
 				description: post.description,
 				pubDate: post.pubDate,
