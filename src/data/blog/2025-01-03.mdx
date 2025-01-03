@@ -19,7 +19,7 @@ In this article I'll explain what IDOR is and provide some real-world IDOR vulne
 
 The security vulnerability known as Insecure Direct Object Reference (IDOR) is a type of vulnerability that occurs when developers fail to properly validate and authorize user access to system entities (known as objects), resulting in the application wrongly providing direct access to those said objects. Attackers exploit this type of security vulnerability to gain access to unauthorized data or resources, which often leads to exfiltration of sensitive information, and exposure of confidential data.
 
-## An IDOR Vulnerability Example
+## An IDOR Vulnerability Example #1
 
 The following application code uses the Fastify framework and specifically has a route that allows users to retrieve a PDF document that was generated for them.
 
@@ -67,6 +67,55 @@ This route at `/download` accepts a POST request with a JSON payload containing 
 The server then checks if the `pdfId` is present in the `pdfIds` array which was pre-populated with PDF document IDs in the system, and if so, serves the corresponding PDF file. Alternatively, the server could've spawn up an SQL query against the database or a file system check to verify the existence of the PDF document.
 
 So, what's wrong with this?
+
+## An IDOR Vulnerability Example #2
+
+Hopefully you already caught up with what is wrong with the above code and how this logic needs to be addressed. But let's try another IDOR example which doesn't revolve around object identifiers but rather around the user's role and access level.
+
+Consider the following controller code for deleting a message from the user's inbox in a messaging application:
+
+```javascript
+exports.delete_message = async (request, reply) => {
+  if (request.method !== "DELETE") {
+    return reply.code(400).send("Unaccepted request");
+  }
+
+  try {
+    // Get logged in user ID
+    const jwtToken = jwttoken(request.headers?.cookie);
+
+    // Get message user ID
+    const messageUser = await messageModel.findOne({ _id: request.params.id });
+    const messageUserId = messageUser?.user.toString();
+
+    // Check message existence
+    const message = await messageModel.findOne({ _id: request.params.id });
+    if (!message) {
+      return reply.code(400).send({ message: "Not found message" });
+    }
+
+    // Delete message
+    await messageModel.deleteOne({ _id: request.params.id });
+
+    return reply.code(200).send({ message: "Message deletion successful" });
+  } catch (err) {
+    return reply.code(500).send("Something went wrong");
+  }
+};
+```
+
+What's missing here?
+
+Logically what is happening with the above controller code? It looks like this messaging removal function is used for a `DELETE` HTTP endpoint which is supposed to delete a message from the user's own inbox by finding the message by its ID. Straight-forward. Until you realize the glaring security issue. What if the user is trying to delete a message that doesn't belong to them? The code doesn't check if the message belongs to the user before deleting it, which is a classic example of an IDOR vulnerability.
+
+What we're missing is an authorization check code block as follows before entering the message deletion logic:
+
+```javascript
+    // Compare message user ID with logged-in user ID
+    if (jwtToken._id !== messageUserId) {
+      return reply.code(403).send({ message: "Forbidden" });
+    }
+```
 
 ## IDOR and Broken Access Control
 
