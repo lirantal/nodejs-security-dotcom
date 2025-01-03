@@ -8,7 +8,7 @@ keywords: []
 slug: 'disclosing-a-command-injection-vulnerability-in-git-checkout-tool'
 draft: true
 tags: ['nodejs', 'git', 'command injection', 'cve']
-image: ~/assets/images/blog/
+image: ~/assets/images/blog/nodejs-vulnerability-scanner-eol.jpeg
 ---
 
 `git-bc` is an interactive command-line tool that allows users to checkout a git branch while it prompts for the branch name on the command-line. It is available as an npm package and can be installed via `npm install -g git-bc`.

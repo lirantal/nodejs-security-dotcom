@@ -3,7 +3,7 @@ title: "Node.js Performance Benchmarks Impact Security? Bad RegEx, and the Era f
 author: "Liran Tal"
 description: 
 pubDate: 2025-12-12
-slug: "nodejs-performance-benchmarks-impact-security-bad-regex-and-the-era-for-typescript-esm-in-2025"
+slug: "nodejs-performance-benchmarks-impact-security-bad-regex"
 draft: true
 image: ~/../public/images/newsletter/nodejs-runtime-version-download-stats.png
 ---
@@ -46,6 +46,9 @@ An all-around collection of TypeScript and ESM tools for project scaffolding, np
 - [stricli](https://bloomberg.github.io/stricli/) - Bloomberg's stricli is not very popular but they do bundle many features like TypeScript support, dual ESM and CommonJS publishing, typing command line arguments, out of the box support for auto-complete and more.
 
 ## ❗ New Security Vulnerabilities
+
+- **uptime-kuma** found vulnerable to CVE-2024-56331 [Path Traversal](https://security.snyk.io/vuln/SNYK-JS-UPTIMEKUMA-8548001), 20 Dec 2024
+- **@marp-team/marp-core** found vulnerable to [Cross-site Scripting](https://security.snyk.io/vuln/SNYK-JS-MARPTEAMMARPCORE-8551196), 20 Dec 2024
 
 ## 💼 Hiring
 

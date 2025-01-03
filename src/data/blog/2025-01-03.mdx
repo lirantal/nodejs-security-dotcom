@@ -1,0 +1,85 @@
+---
+title: "How to Hunt for IDOR Vulnerabilities To Exploit Security Misconfiguration?"
+description: >-
+  IDOR vulnerabilities are often overlooked but can lead to data exfiltration and exposure of confidential data. Here's how to hunt for them with an example Node.js code.
+pubDate: '2025-01-03'
+categories: ['']
+keywords: []
+slug: 'how-to-hunt-for-idor-vulnerabilities-to-exploit-security-misconfiguration'
+draft: false
+tags: ['idor', 'insecure direct object reference', 'security vulnerability']
+image: ~/assets/images/blog/how-to-hunt-for-idor-vulnerabilities-to-exploit-security-misconfiguration.jpg
+---
+
+Perhaps one of the trickiest security vulnerabilities to detect are those that are based on business logic and are harder for code flow analysis to verify. Insecure Direct Object Reference (IDOR) is one such vulnerability that is often overlooked by developers and static analysis security scanners alike.
+
+In this article I'll explain what IDOR is and provide some real-world IDOR vulnerability code examples in Node.js and JavaScript to help you understand how to hunt for IDOR vulnerabilities in your codebase (maybe through a code review, or maybe helpful to security analysts).
+
+## What is IDOR ?
+
+The security vulnerability known as Insecure Direct Object Reference (IDOR) is a type of vulnerability that occurs when developers fail to properly validate and authorize user access to system entities (known as objects), resulting in the application wrongly providing direct access to those said objects. Attackers exploit this type of security vulnerability to gain access to unauthorized data or resources, which often leads to exfiltration of sensitive information, and exposure of confidential data.
+
+## An IDOR Vulnerability Example
+
+The following application code uses the Fastify framework and specifically has a route that allows users to retrieve a PDF document that was generated for them.
+
+```javascript
+const Fastify = require("fastify");
+const PDFDocument = require("pdfkit");
+const fs = require("node:fs");
+
+const fastify = Fastify();
+
+fastify.register(require("@fastify/static"), { root: __dirname + "/static" });
+fastify.register(require("@fastify/formbody"));
+
+fastify.get("*", async () => {
+  return fastify.toRaw({ statusCode: 404, path: "/404.ejs" });
+});
+
+const port = process.env.PORT || 5000;
+
+fastify.listen(port, "0.0.0.0", (err) => {
+  if (err) throw err;
+  console.log(`Listening on port ${port}...!!!`);
+});
+```
+
+The above code provides the necessary boilerplate to setup a Fastify server and initialize the PDF generation library PDFKit. The server is configured to serve static files from the `static` directory and listen on port 5000.
+
+Next up, let's see how PDF documents are accessed through an HTTP endpoint:
+
+```javascript
+fastify.post("/download", async (request) => {
+  const { pdfId } = request.body;
+  const id = parseInt(pdfId);
+  if (pdfIds.includes(id)) {
+    return fastify.download(`${id}.pdf`);
+  }
+  return { result: "Pdf not found. Try with another id between 1 and 1500." };
+});
+```
+
+This route at `/download` accepts a POST request with a JSON payload containing a `pdfId` field. The frontend is likely taking in this `pdfId` from the user and sending it to the server. The web interface would look something like this:
+
+![idor vulnerability example code in Node.js](/images/blog/idor-vulnerability-example-nodejs.png)
+
+The server then checks if the `pdfId` is present in the `pdfIds` array which was pre-populated with PDF document IDs in the system, and if so, serves the corresponding PDF file. Alternatively, the server could've spawn up an SQL query against the database or a file system check to verify the existence of the PDF document.
+
+So, what's wrong with this?
+
+## IDOR and Broken Access Control
+
+The issue with IDOR lies in the fact that the server is not properly validating the user's access to the PDF document before serving it, hence it is creating an issue of broken access control - authorization which isn't properly enforced. IDOR realistically manifests because the user is allowed to directly reference and provide any ID they want, such as `10` or `150201`, until they hit a valid PDF document ID, which the server will happily serve.
+
+IDOR are difficult to detect by automated security scanners because they don't fall into the usual classification of source-to-sink injection like vulnerabilities. Instead, IDORs are based on a business logic. Who's to say that this is an actual vulnerability? maybe everyone are indeed allowed to view every PDF document in the system, in which case this isn't a problem. And so, applying the necessary context and system specification is required to determine if an IDOR vulnerability is actually present. Making secure code reviews and threat modeling an integral part of secure software development.
+
+<BlogCallToAction client:load />
+
+## IDOR Mitigation
+
+The following are some ideas of how to help mitigate IDOR vulnerabilities:
+
+1. **RBAC** - Role-based access control can help to enforce proper authorization and access control to system entities. Once you embed these as part of the underlying infrastructure of your application, it helps create awareness and a culture of security within your development team. I highly recommend taking a look at how [permit.io](https://www.permit.io/) offers a way to build permissions into an application by specifying the policy as code and allowing an easy way to achieve RBAC.
+2. **DAST** - Where-as SAST tools might eject many false positives in regards to IDOR, due to the very subtle context required to determine if an IDOR is present, Dynamic Application Security Testing (DAST) tools can help  identify IDOR vulnerabilities by simulating real-world attacks against your application.
+3. **Security Unit Tests** - You can write security unit tests, such as those that specify user roles and access levels and then assert that the server is properly enforcing these roles and access levels. This can be a great way to ensure that your application is properly enforcing access control.

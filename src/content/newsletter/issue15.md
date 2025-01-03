@@ -2,13 +2,15 @@
 title: "Is Node.js Secure? Also SQLite in Node.js, Supply Chain Security with LavaDome, Docusaurus, Gotenberg XSS, and Hotjar Account Takeover"
 author: "Liran Tal"
 description: 
-pubDate: 2025-12-12
-slug: "nodejs-secure-sqlite-nodejs-supply-chain-security-lavadome-docusaurus-gotenberg-xss-hotjar-account-takeover"
+pubDate: 2025-01-13
+slug: "nodejs-secure-sqlite-nodejs-supply-chain-security"
 draft: true
 image: ~/../public/images/newsletter/is-nodejs-secure.png
 ---
 
-[Is Node.js Secure?](https://www.nodejs-security.com/blog/is-nodejs-secure) - Briefly exploring the Node.js threat model to draw some opinions on whether Node.js is secure or not.
+[Is Node.js Secure?](https://www.nodejs-security.com/blog/is-nodejs-secure) - Briefly exploring the Node.js threat model to draw some opinions on the security posture of the Node.js runtime. While not a definitive answer here, but a good starting point to understand the security model that the Node.js project follows.
+
+![is node.js secure?](/images/newsletter/is-nodejs-secure.png)
 
 ## Headlines
 
@@ -55,7 +57,7 @@ What's happening in this lockfile diff?
 
 ![facebook docusaurus project lockfile injection story](/images/newsletter/facebook-docusaurus-lockfile-injection.png)
 
-Sebastien Lorber, maintainer of Docusaurus, caught that [pull request](https://github.com/facebook/docusaurus/pull/10266) making changes to dependencies and updating the lockfile too with a weird change. This case was an innocent mistaken that exposed a developer's internal company npm proxy, but Sebastien well understood the potential impact for lockfile injection and added [lockfile-lint](https://github.com/lirantal/lockfile-lint) as part of the project's CI security. The full story about [the mysterious supply chain concern of string-width-cjs npm package](https://snyk.io/blog/supply-chain-string-width-cjs-npm/).
+[Sebastien Lorber](https://x.com/sebastienlorber), maintainer of Docusaurus, caught that [pull request](https://github.com/facebook/docusaurus/pull/10266) making changes to dependencies and updating the lockfile too with a weird change. This case was an innocent mistaken that exposed a developer's internal company npm proxy, but Sebastien well understood the potential impact for lockfile injection and added [lockfile-lint](https://github.com/lirantal/lockfile-lint) as part of the project's CI security. The full story about [the mysterious supply chain concern of string-width-cjs npm package](https://snyk.io/blog/supply-chain-string-width-cjs-npm/).
 
 [LavaDome bypass by detecting character height](https://github.com/LavaMoat/LavaDome/issues/48) - An interesting case that makes use of fonts and CSS rules to escape a sandbox and mutate the DOM. The specificity that requires the proof-of-concept to work shows how much the browser is complicated and hard to predict.
 
@@ -73,7 +75,11 @@ Stephan Meijer published [git-insight](https://www.npmjs.com/package/git-insight
 
 ## ❗ New Security Vulnerabilities
 
-- **langchain** found vulnerable to CVE-2024-7042 [SQL Injection](https://security.snyk.io/vuln/SNYK-JS-LANGCHAIN-8310492), 29 Oct 2024
+To catch up from closing 2024, here some of the latest CVE reports from December:
+
+- **systeminformation** found vulnerable to CVE-2024-56334 [Arbitrary Code Injection](https://security.snyk.io/vuln/SNYK-JS-SYSTEMINFORMATION-8547981), 20 Dec 2024
+- **jsii** found vulnerable to [Prototype Pollution](https://security.snyk.io/vuln/SNYK-JS-JSII-8543579), 18 Dec 2024
+- **astro** found vulnerable to CVE-2024-56159 [Storage of File with Sensitive Data Under Web Root](https://security.snyk.io/vuln/SNYK-JS-ASTRO-8539778), 19 Dec 2024
 
 ## 💼 Hiring
 
