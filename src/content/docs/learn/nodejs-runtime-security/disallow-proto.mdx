@@ -1,0 +1,135 @@
+---
+title: Disallow Prototype Manipulation
+description: ""
+sidebar:
+  label: Disallow Prototype Manipulation
+  order: 3
+---
+
+If you've done any JavaScript programming in the past decade or earlier, you might've been purvey to the `__proto__` property used by many community polyfills and libraries.
+
+Some libraries, even today, use the `__proto__` property to extend the prototype of an object. Sometimes this is done to add additional functionality to an object, or to extend the functionality of an existing object. If you've spent any time preparing to JavaScript interviews you might've also come along the notion of prototype-based inheritance in JavaScript and how it differs from class-based inheritance in other languages.
+
+## What is the __proto__ ?
+
+The `__proto__` property is a non-standard property that exists on JavaScript's `Object.prototype`. It is a property that is used to access the prototype of an object. Some examples of `Object` prototype accessor patterns in JavaScript include the following:
+
+```js
+const a = {}
+console.log(a.__proto__) // Object.prototype
+
+const b = []
+console.log(b.__proto__) // Array.prototype
+```
+
+Traversing the prototype chain of an object is regarded as somewhat of a common usage pattern in JavaScript, and the `__proto__` property is one way to access the prototype of an object. Other types of prototype accessors include the following:
+
+```js
+const specialKindOfAnimal = new Object()
+
+// Points to the constructor function
+specialKindOfAnimal.constructor
+
+// Points to the prototype object
+specialKindOfAnimal.constructor.prototype
+
+// Points to the prototype object
+specialKindOfAnimal.__proto__
+
+// Points to the prototype object
+specialKindOfAnimal['__proto__']
+```
+
+## What is Prototype Pollution?
+
+Prototype pollution is a JavaScript-specific security vulnerability that occurs when an attacker is able to manipulate the prototype of an object. This in turn can lead to unexpected behavior in an application, and can be used as a chain of vulnerabilities that result in executing arbitrary code, or triggering a denial of service by introducing runtime exceptions.
+
+Following is a classic example of prototype pollution by using programmatic API in a Node.js application:
+
+```js
+const payload = '{"__proto__": null}'
+const a = {}
+console.log("Before : " + a)
+Object.assign(a, JSON.parse(payload))
+console.log("After : " + a)
+```
+
+If you run this code, you'd notice that before the `Object.assign` call, the object `a` is empty. However, after the `Object.assign` call, the object `a` is polluted with the `__proto__` property which means that the `__proto__` field from the `payload` object (imagine that this is an object coming from, or constructed by, an attacker) isn't used as a generic string name but rather gets copied over as the special `__proto__` accessor to the object `a`. This is a classic example of prototype pollution in JavaScript.
+
+## The Impact of Prototype Pollution
+
+On a client-side application, prototype pollution is somewhat limited in scope because the attacker is only able to manipulate the application's state and client-side behavior. It shouldn't be taken lightly either, but it is far less severe than the impact of prototype pollution on a server-side application.
+
+On a server-side application, whether you are running Bun, or Node.js, the JavaScript runtime exposed to a prototype pollution attack would be able to access, manipulate and potentially run arbitrary code on a server context which ultimately means it impacts the entire CIA triad: confidentiality, integrity, and availability, of a JavaScript server-side runtime.
+
+## How to Prevent Prototype Pollution?
+
+The Node.js runtime had experimented with several ways of preventing prototype pollution in the past. In a code change that goes back as early as 2020 for Node.js versions v12.17.0 and onwards and an experimental code change to freeze the intrinsics of the JavaScript runtime (available since Node.js v11.12), the Node.js runtime supports two command-line flags that can be used to prevent prototype pollution:
+
+. `--frozen-intrinsics` flag to freeze the intrinsics of the JavaScript runtime, meaning it would disallow changes to the built-in objects like `Object`, `Array`, `Function`, etc.
+. `--disable-proto=throw` flag to throw an error whenever an attempt is made to access the `__proto__` property of an object from user-land code.
+
+### Using the `disable-proto` Flag
+
+The following is an example output of running a Node.js application with the `--disable-proto=throw` flag and the resulting error when an attempt is made to access the `__proto__` property of an object or change it in any way:
+
+```sh
+Server running at http://127.0.0.1:3000/
+Before : [object Object]
+/workspaces/nodejs-runtime-security/prevent-prototype-manipulation/server.js:51
+Object.assign(a, JSON.parse(payload))
+       ^
+
+Error: Accessing Object.prototype.__proto__ has been disallowed with --disable-proto=throw
+    at Function.assign (<anonymous>)
+    at Server.<anonymous> (/workspaces/nodejs-runtime-security/prevent-prototype-manipulation/server.js:51:8)
+    at Server.emit (node:events:518:28)
+    at parserOnIncoming (node:_http_server:1141:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:118:17) {
+  code: 'ERR_PROTO_ACCESS'
+}
+```
+
+However, programmatically setting the prototype via `constructor` accessors on the object is still allowed. Meaning, the following code would now trigger an exception:
+
+```js
+const b = {}
+b.constructor.prototype.isAdmin = true
+console.log(b)
+console.log('b is admin')
+console.log(b.isAdmin)
+// would show true
+
+const c = {}
+console.log(c)
+console.log('c is admin')
+console.log(c.isAdmin)
+// would show true
+```
+
+### Using the `frozen-intrinsics` Flag
+
+The `--frozen-intrinsics` flag has somewhat different behavior. It will not throw an exception but rather silently disable manipulation of built-in JavaScript objects. For example, the above code running with the frozen intrinsics flag would show the following output:
+
+```sh
+Object <[Object: null prototype] {}> {}
+b is admin
+undefined
+Object <[Object: null prototype] {}> {}
+c is admin
+undefined
+[Object: null prototype] {}
+```
+
+If runtime code would try to change the prototype chain via the `__proto__` accessor, it would throw the following error:
+
+```sh
+TypeError <Object <Object <[Object: null prototype] {}>>>: Cannot add property isAdmin, object is not extensible
+    at Function.assign (<anonymous>)
+    at deepMerge (/workspaces/nodejs-runtime-security/prevent-prototype-manipulation/server.js:34:10)
+    at deepMerge (/workspaces/nodejs-runtime-security/prevent-prototype-manipulation/server.js:31:34)
+    at Server.<anonymous> (/workspaces/nodejs-runtime-security/prevent-prototype-manipulation/server.js:75:31)
+    at Server.emit (node:events:518:28)
+    at parserOnIncoming (node:_http_server:1141:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:118:17)
+```

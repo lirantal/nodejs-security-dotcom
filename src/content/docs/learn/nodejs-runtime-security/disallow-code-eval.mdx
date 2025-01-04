@@ -1,0 +1,138 @@
+---
+title: Disallow Dynamic Code Evaluation
+description: ""
+sidebar:
+  label: Disallow Dynamic Code Evaluation
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Generating JavaScript code dynamically at runtime might seem like a good idea at first, but it will catch up to you in security vulnerabilities, performance issues, and maintainability in the long run.
+
+Granted, you might have some cases that require dynamic code evaluation. These days with LLMs and AI Agents it might even be more common than before. However, most of the times, you should seek an alternative architectural approach due to the catastrophic security implications of dynamic code evaluation.
+
+Following are some real-world use-case examples where you'd need to dynamically evaluate code from user-input:
+
+- **AI Agents**: In the age of LLMs, AI Agents and ChatGPT-like bots are becoming more commodities and are expected to be able to solve problems. For example, requesting the AI Agent or a chatbot interface to create a chart output based on some data points. Some AI systems would create a valid Python or JavaScript code that would be then executed on a server-side task to generate the chart, get the resulting image data, and share that with the user.
+- **Dynamic Automation**: The likes of the platform like `make.com` are allowing users to create automation scripts like an IFTTT (If This Then That) that would be executed on the server-side to automate tasks. These scripts are created by the user and are executed on the server-side to automate tasks. In fact, the team behind the `Make.com` company build the `vm2` npm package to do exactly that, released it as open-source. However, over time, this package was found to have security vulnerabilities and was deprecated.
+
+<Aside type="tip">
+You should know that Node.js is considered to be insecure for cases when programmatic and dynamic user input is involved to achieve code execution with the likes of `eval()` and `new Function()`. It is specifically called out as part of the Node.js Threat Model that any such cases are not considered a security vulnerability in Node.js itself but rather a misuse of the platform.
+</Aside>
+
+## How to Generate Dynamic Code in Node.js
+
+Prime examples of dynamic code generation in Node.js are the use of `eval()` and `new Function()`. Here's how you can use them (but you really shouldn't).
+
+### Using `eval()`
+
+Following is an example of using `eval()` in a Node.js application:
+
+```javascript
+const x = 10;
+const y = 20;
+
+const result = eval('x + y');
+
+console.log(result);
+// would print 30
+```
+
+### Using `new Function()`
+
+Similarly to `eval()`, the following is an example of using `new Function()` in a Node.js application. This might seem like a more secure way to evaluate code, because most developers are familiar with `eval()` and the `eval is evil` statement but `new Function()` is not considered to be any more secure than `eval()`.
+
+```javascript
+
+const x = 10;
+const y = 20;
+
+const add = new Function('x', 'y', 'return x + y');
+
+const result = add(x, y);
+console.log(result);
+// would print 30
+```
+
+## Example of Dynamic Code Evaluation in Node.js with Eval
+
+Consider the following Node.js server code that evaluates a math expression provided in the `expr` query parameter of the URL and returns the result by using `eval()` function:
+
+```js
+const http = require("http");
+const url = require("url");
+
+const hostname = "127.0.0.1";
+const port = 3000;
+
+const server = http.createServer((req, res) => {
+  const queryObject = url.parse(req.url, true).query;
+  let result =
+    'Please provide a valid math expression in the "expr" query parameter.';
+
+  if (queryObject.expr) {
+    try {
+      result = eval(queryObject.expr);
+    } catch (e) {
+      console.error(e);
+      result = "Error evaluating expression.";
+    }
+  }
+
+  res.statusCode = 200;
+  res.setHeader("Content-Type", "text/plain");
+  res.end(`Result: ${result}\n`);
+});
+
+server.listen(port, hostname, () => {
+  console.log(`Server running at http://${hostname}:${port}/`);
+});
+```
+
+If you then send an HTTP request to the server with the following URL:
+
+```sh
+curl "http://localhost:3000/?expr=2*2"
+```
+
+You'd get the following response:
+
+```
+Result: 4
+```
+
+However, what if an attacker would send the following Node.js code as the payload value for the `expr` query parameter that gets evaluated dynamically by the Node.js server?
+
+```sh
+curl "http://localhost:3000/?expr=process.exit(1)"
+```
+
+Such a malicious payload would cause the Node.js server to exit, effectively crashing the server, and potentially causing a Denial of Service (DoS) attack. More malicious payloads can be crafted to steal sensitive data, execute arbitrary code, or even take over the server. This is why dynamic code evaluation in Node.js is considered to be a security risk.
+
+## How to Prevent Dynamic Code Evaluation in Node.js
+
+A little known command-line flag that has existed in Node.js for a long time now, provides the ability to disable dynamic code evaluation in the Node.js runtime itself. The `--disallow-code-generation-from-strings` flag can be used to disable the use of `eval()` and `new Function()` in Node.js.
+
+To prevent dynamic code evaluation in Node.js, you can start your Node.js application with the following command:
+
+```sh
+node --disallow-code-generation-from-strings server.js
+```
+
+Which would then block any function calls to `eval()` and `new Function()` in your Node.js application. Using this flag in the above provided `server.js` example code would perform runtime prevention as follows:
+
+```sh
+> node --disallow-code-generation-from-strings server.js
+
+Server running at http://127.0.0.1:3000/
+EvalError: Code generation from strings disallowed for this context
+    at Server.<anonymous> (/workspaces/nodejs-runtime-security/disable-dynamic-eval/server.js:14:33)
+    at Server.emit (node:events:518:28)
+    at parserOnIncoming (node:_http_server:1141:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:118:17)
+```
+
+<Aside type="info">
+Keep in mind that this flag is not including the `node:vm` module, which is a built-in module in Node.js that provides a way to execute JavaScript code in a secure environment. If user input is allowed to get executed in some way using `node:vm` then it could still be a security risk that would create a code injection vulnerability.
+</Aside>
