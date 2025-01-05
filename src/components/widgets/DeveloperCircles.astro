@@ -25,14 +25,13 @@ const imageSources = [
 
 <div class="px-4 mx-auto text-center md:max-w-screen-md lg:max-w-screen-lg lg:px-12">
   <span class="font-semibold text-gray-400 uppercase"></span>
-
   <div class="mt-4">
-    <div class="flex mb-2 -space-x-3 justify-center flex-wrap">
-      {imageSources.map(({ src, alt }) => (
+    <div class="flex mb-2 -space-x-3 justify-center items-center flex-wrap [&_img]:!-m-1">
+      {imageSources.map((imageSource) => (
         <img
           class="w-8 h-8 border-2 border-white rounded-full dark:border-gray-800"
-          src={src}
-          alt={alt}
+          src={imageSource.src}
+          alt={imageSource.alt}
           loading="lazy"
         />
       ))}
