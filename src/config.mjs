@@ -75,10 +75,10 @@ export const STORE = {
 		},
 		// books bundle 
 		bundle: {
-			discountCode: 'GYMDI2MW',
-			discountPercentage: 65,
+			discountCode: 'GYNDQ0OQ',
+			discountPercentage: 30,
 			priceBeforeDiscount: '$172.80',
-			priceAfterDiscount: '$60.48',
+			priceAfterDiscount: '$120.96',
 		},
 		// 2 books bundle
 		AYMTUXMA: {
