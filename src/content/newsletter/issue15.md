@@ -3,8 +3,8 @@ title: "Is Node.js Secure? Also SQLite in Node.js, Supply Chain Security with La
 author: "Liran Tal"
 description: 
 pubDate: 2025-01-13
-slug: "nodejs-secure-sqlite-nodejs-supply-chain-security"
-draft: true
+slug: "is-nodejs-secure-sqlite-nodejs-supply-chain-security"
+draft: false
 image: ~/../public/images/newsletter/is-nodejs-secure.png
 ---
 
@@ -13,6 +13,8 @@ image: ~/../public/images/newsletter/is-nodejs-secure.png
 ![is node.js secure?](/images/newsletter/is-nodejs-secure.png)
 
 ## Headlines
+
+[Node.js will start issuing CVEs for EOL versions](https://nodejs.org/en/blog/vulnerability/upcoming-cve-for-eol-versions) - In attempt to raise awareness and encourage users to upgrade to supported versions, the Node.js project will start issuing CVEs for end-of-life (EOL) versions.
 
 [SQLite landed in Node.js 22.5.0](https://nodejs.org/api/sqlite.html) - SQLite in Node.js goes mainstream, just require the new `node:sqlite` module (no longer behind the previous command-line flag `--experimental-sqlite`). Shout out to [Colin Ihrig](https://github.com/cjihrig) for landing this pull request so you can now do this in native Node.js:
 
