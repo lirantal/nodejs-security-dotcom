@@ -1,5 +1,5 @@
 ---
-title: "Is Node.js Secure? Also SQLite in Node.js, Supply Chain Security with LavaDome, Docusaurus, Gotenberg XSS, and Hotjar Account Takeover"
+title: "Is Node.js Secure? CVEs for EOL runtime versions, Supply Chain Security with LavaDome, Gotenberg XSS, and Hotjar Account Takeover"
 author: "Liran Tal"
 description: 
 pubDate: 2025-01-13
