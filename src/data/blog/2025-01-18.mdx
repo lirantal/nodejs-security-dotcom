@@ -2,13 +2,13 @@
 title: "Command Injection in `git-bc`"
 description: >-
   A command injection vulnerability was found in the `git-bc` tool, a command-line tool that allows users to checkout a git branch while it prompts for the branch name on the command-line. This post details the vulnerability and how it can be exploited.
-pubDate: '2025-12-12'
+pubDate: '2025-01-18'
 categories: ['']
 keywords: []
 slug: 'disclosing-a-command-injection-vulnerability-in-git-checkout-tool'
-draft: true
+draft: false
 tags: ['nodejs', 'git', 'command injection', 'cve']
-image: ~/assets/images/blog/nodejs-vulnerability-scanner-eol.jpeg
+image: ~/assets/images/blog/command-injection-in-npm-package-git-bc.jpg
 ---
 
 `git-bc` is an interactive command-line tool that allows users to checkout a git branch while it prompts for the branch name on the command-line. It is available as an npm package and can be installed via `npm install -g git-bc`.
@@ -65,6 +65,8 @@ $ git bc
 $ ls -alh /tmp/pwn 
 -rw-r--rw- 1 guest guest 6.4K Dec 27 18:22 /tmp/pwn
 ```
+
+<BlogCallToAction client:load />
 
 ## Impact
 
