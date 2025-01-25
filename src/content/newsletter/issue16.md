@@ -2,9 +2,9 @@
 title: "Node.js Performance Benchmarks Impact Security? Bad RegEx, and the Era for TypeScript & ESM in 2025?"
 author: "Liran Tal"
 description: 
-pubDate: 2025-12-12
+pubDate: 2025-01-27
 slug: "nodejs-performance-benchmarks-impact-security-bad-regex"
-draft: true
+draft: false
 image: ~/../public/images/newsletter/nodejs-runtime-version-download-stats.png
 ---
 
