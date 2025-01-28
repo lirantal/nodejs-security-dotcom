@@ -104,7 +104,11 @@ It's a trade-off between security and functionality. My opinionated recommendati
 
 If the third-party package requires `postinstall` scripts to run and is a regular part of the project, you can use [LavaMoat's allow-script package](https://github.com/LavaMoat/LavaMoat/blob/main/packages/allow-scripts) to manage an allow-list of trusted packages.
 
-Another reason to consider disabling `postinstall` by default and prioritizing security is due to a prior academic research study that showed that less than 2% of the npm registry actually has `postinstall` scripts defined. This means that the majority of packages you install won't be affected by this change.
+Another reason to consider disabling `postinstall` by default and prioritizing security is due to a prior [academic research study that showed that about 2% of the npm registry actually has `postinstall` scripts](https://www.researchgate.net/publication/357201820_What_are_Weak_Links_in_the_npm_Supply_Chain) defined. This means that the majority of packages you install won't be affected by this change.
+
+> "we found 2.2% (33,249) of packages use install scripts, indicat-
+> ing that 97.8% of packages may follow npm recommendation
+> of not using the install script as best security practices."
 
 ## How to test for `postinstall` scripts
 
