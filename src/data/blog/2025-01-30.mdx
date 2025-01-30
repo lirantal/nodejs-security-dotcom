@@ -239,6 +239,13 @@ url = url.replace(/&#x([0-9a-f]+);?/gi, '')
          .replace(/&[a-z]+;?/gi, '')
 ```
 
+Another variation of the above that you may consider is the following all-in-one regex:
+
+```javascript
+url = url.replace(/&(#(?:\d+)|(?:#x[0-9A-Fa-f]+)|(?:\w+));?/g, '')
+```
+
+
 ### 6. Use the URL parser
 
 Finally, pass the URL to the `new URL()` function and handle error exceptions. 
