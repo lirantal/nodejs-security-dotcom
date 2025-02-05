@@ -2,11 +2,11 @@
 title: "Holes in the Safety Net: Bypassing SSRF Protection in safe-axios"
 description: >-
     Analyzing a vulnerability in safe-axios, an npm package designed to safeguard applications from SSRF attacks.
-pubDate: '2025-12-12'
+pubDate: '2025-02-06'
 categories: ['']
 keywords: []
 slug: 'bypassing-ssrf-protection-safe-axios'
-draft: true
+draft: false
 tags: ['nodejs', 'ssrf', 'vulnerability', 'cve']
 image: ~/assets/images/blog/bypassing-ssrf-protection-safe-axios.jpg
 ---
@@ -65,7 +65,10 @@ main();
 
 As you can see, `safe-axios` incorrectly validates a URL with a reserved IP address, potentially allowing an attacker to exploit this vulnerability.
 
+<BlogCallToActionBun client:load />
 
+## SSRF Proof of Concept Exploit Payload
 
+I disclosed this vulnerability to the `safe-axios` maintainers via [a GitHub issue](https://github.com/sijad/safe-axios/issues/8), and detailed this headers redirect bypass in a [full security vulnerability disclosure report](https://gist.github.com/lirantal/da6fdd1af48aa6c3f02cfd587854aa4f).
 
 
