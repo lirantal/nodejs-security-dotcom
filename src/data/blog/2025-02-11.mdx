@@ -88,7 +88,7 @@ And as you can see in the screenshot from the Stackblitz's hosted application (w
 
 ## Testing Nuxt MDC for XSS Vulnerabilities
 
-So this is how I discovered the XSS vulnerability in the Nuxt MDC library that is now identified as CVE-2025-24981.
+So this is how I discovered the XSS vulnerability in the Nuxt MDC library that is now identified as [CVE-2025-24981](https://security.snyk.io/vuln/SNYK-JS-NUXTJSMDC-8707742).
 
 An unsafe parsing logic of the URL text that is extracted from markdown content can lead to arbitrary JavaScript code due to a bypass to the existing guards around the `javascript:` protocol scheme in the URL.
 
