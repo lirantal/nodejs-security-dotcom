@@ -82,9 +82,11 @@ Consider the following example for such XSS payloads:
 <img src="javaSCRIPTmark:alert(1)" />
 ```
 
-And as you can see in the screenshot from the Stackblitz's hosted application (which you can access via this [Stackblitz share link](https://stackblitz.com/edit/github-z6qtqtrn?file=playground%2Fpages%2Fasync-components%2Findex.vue)) running Nuxt and the MDC package, they're rendered and properly escaped (a little harder to tell, but trust me, none of the above payloads would trigger an alert box in the browser):
+And as you can see in the screenshot from the Stackblitz's hosted application running Nuxt and the MDC package, they're rendered and properly escaped (a little harder to tell, but trust me, none of the above payloads would trigger an alert box in the browser):
 
 ![nuxt mdc example async markdown component test for XSS](/images/blog/nuxt-mdc-xss-example.png)
+
+You can access this [live example on Stackblitz](https://stackblitz.com/edit/github-z6qtqtrn?file=playground%2Fpages%2Fasync-components%2Findex.vue).
 
 ## Testing Nuxt MDC for XSS Vulnerabilities
 
@@ -92,7 +94,7 @@ So this is how I discovered the XSS vulnerability in the Nuxt MDC library that i
 
 An unsafe parsing logic of the URL text that is extracted from markdown content can lead to arbitrary JavaScript code due to a bypass to the existing guards around the `javascript:` protocol scheme in the URL.
 
-The parsing logic is implemented at [/src/runtime/parser/utils/props.ts]https://github.com/nuxt-modules/mdc/blob/main/src/runtime/parser/utils/props.ts#L16 and maintains a deny-list approach to filtering potential malicious payload. It does so by matching protocol schemes like `javascript:` and others. Specifically, this is the code from the mdc library's parser that is not secure enough:
+The parsing logic is implemented at [/src/runtime/parser/utils/props.ts](https://github.com/nuxt-modules/mdc/blob/main/src/runtime/parser/utils/props.ts#L16) and maintains a deny-list approach to filtering potential malicious payload. It does so by matching protocol schemes like `javascript:` and others. Specifically, this is the code from the mdc library's parser that is not secure enough:
 
 ```js
 export const unsafeLinkPrefix = [
