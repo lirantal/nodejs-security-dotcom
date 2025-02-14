@@ -1,0 +1,36 @@
+---
+title: Don't use non-explicit TypeScript Types
+description: ""
+sidebar:
+  label: Don't use non-explicit TypeScript Types
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+TypeScript allows you to define types in different ways and through a selection of primitives such as 'string', 'number', 'object' and others but it also allows you to opt-out and use non-explicit types such as `any`, `unknown`, and `never`. When you use these types you are essentially telling TypeScript to ignore any type checking and avoid forcing type safety.
+
+## Avoid using `any`
+
+The following shows an example declaration of the variable `filterQuery` with the type `any`. This is a bad practice as it allows the variable to be assigned any type of value:
+
+```ts
+import type { Request, RequestHandler, Response } from "express";
+
+import { userService } from "@/api/user/userService";
+import { handleServiceResponse } from "@/common/utils/httpHandlers";
+
+class UserController {
+  public getUsers: RequestHandler = async (_req: Request, res: Response) => {
+    const filterQuery: any = _req.query.filter || '';
+    const serviceResponse = await userService.findAll({ filter: filterQuery });
+    return handleServiceResponse(serviceResponse, res);
+  };
+}
+```
+
+Similarly, you should also avoid using `unknown` and `never` types as they are not explicit and can lead to development-time and to runtime errors.
+
+<Aside type="note">
+TypeScript also discourages the use of the `any` type and has specific rules and configuration that will break the compiler if you use it. You can enable the `noImplicitAny` rule in your `tsconfig.json` file to enforce the use of explicit types.
+</Aside>
