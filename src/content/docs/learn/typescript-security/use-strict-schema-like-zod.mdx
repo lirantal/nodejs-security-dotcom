@@ -93,6 +93,6 @@ $ curl -X POST -H 'Content-Type: application/json' http://localhost:8080/users/1
 
 And just like that, if the `isAdmin` field exists on the underlying database schema, the adversary would be successful in their attack that creates or saves a user's profile information with extra persistent fields that were not intended for, and were not strictly validated against as part of the schema.
 
-<Aside type="warning">
+<Aside type="caution">
 Specifically Zod is not hardened against such cases and because Zod by default doesn't apply strict schema matching and does allow for extra fields as part of the object it validates against, it is susceptible to Mass Assignment vulnerabilities if developers blindly depend on Zod and Zod alone as part of their security controls.
 </Aside>
