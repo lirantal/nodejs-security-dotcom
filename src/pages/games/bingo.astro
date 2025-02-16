@@ -1,0 +1,39 @@
+---
+import { getCanonical } from '~/utils/permalinks';
+import BingoCard from './components/BingoCard.vue';
+import SocialShare from '~/components/atoms/SocialShare.astro';
+
+import Layout from '~/layouts/BooksLayout.astro';
+
+import ogImage from '~/assets/images/security-training-og-v1.png';
+
+const meta = {
+	title: 'A NodeJS Security Game: Vulnerable or Not?',
+	description: `Play an interactive game to test your Node.js security knowledge by identifying and performing code review of vulnerable code in a fun and engaging way.`,
+	canonical: getCanonical(Astro.url.pathname),
+	image: ogImage,
+};
+
+---
+<Layout {meta}>
+	
+	<section>
+        
+		<div class="mx-auto">
+			<div class="mx-auto px-5 py-4 max-w-screen-2xl text-center mb-8 mt-2">
+				<h1 class="text-2xl tracking-tight font-bold mb-4">
+					A Node.js Game:
+					<span class="block">
+						How many modern runtime features are you using in 2025?
+					</span>
+				</h1>
+
+				<SocialShare title="Check out how many Node.js runtime features you can use in 2025" class="sm:mt-1 align-middle text-gray-400 dark:text-slate-600" />
+
+				<BingoCard client:idle />
+
+			</div>
+		</div>
+	</section>
+
+</Layout>
