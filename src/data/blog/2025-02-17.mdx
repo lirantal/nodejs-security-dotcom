@@ -136,6 +136,11 @@ This is happening because of several things, but more specifically, the `exec.ex
 
 So the finding is that `ggit` across all of its versions are known to be vulnerable. The latest version of `ggit` is `2.4.12` and hasn't been fixed nor issued a new security fix version.
 
+2 CVEs have been issued for `ggit` that you should be aware of, both are not fixed:
+
+- [CVE-2024-21533](https://security.snyk.io/vuln/SNYK-JS-GGIT-5731319): Arbitrary Argument Injection
+- [CVE-2024-21532](https://security.snyk.io/vuln/SNYK-JS-GGIT-5731320): Command Injection
+
 ## Command Injection Best Practices
 
 To avoid command injection vulnerabilities in Node.js code (and likely in other programming languages too), you should follow secure coding conventions, such as:
