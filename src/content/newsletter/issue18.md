@@ -1,9 +1,9 @@
 ---
-title: "Node.js Type Stripping Goes mainstream, Typosquatting npm Packages, Fastify 5 Null Prototype Security Control, NPM Provenance and more!"
+title: "Type Stripping in Node.js || String-width-cjs npm Package Security Risk || Secrets in npm Packages and JSFiddle"
 author: "Liran Tal"
 description: 
-pubDate: 2025-12-12
-slug: "typosquatting-npm-packages-fastify-5-null-prototype-security-control-npm-provenance"
+pubDate: 2025-03-03
+slug: "type-stripping-nodejs-string-width-cjs-npm-package-security-risk-secrets-npm-packages-jsfiddle"
 draft: true
 image: ~/../public/images/newsletter/string-width-cjs-npm-package-security-risk.png
 ---
@@ -16,7 +16,7 @@ image: ~/../public/images/newsletter/string-width-cjs-npm-package-security-risk.
 
 ![string-width-cjs npm package security risk](/images/newsletter/string-width-cjs-npm-package-security-risk.png)
 
-[What happens with secrets found in npm packages and JSFiddle?](https://cybenari.com/2024/08/whats-the-worst-place-to-leave-your-secrets/) - Mistakes and unsuspecting developers could lead them to leave credentials and secrets in places like npm packages published to the npmjs registry, or interactive JavaScript playgrounds like JSFiddle. This research, by Idan Ben Ari from Cybenari, shows how fast credentials are being harvested and exploited to actual use by adversaries, depending on where they are found and also goes to compare the country origin of attempts made:
+[What happens with secrets found in npm packages and JSFiddle?](https://cybenari.com/2024/08/whats-the-worst-place-to-leave-your-secrets/) - Mistakes and unsuspecting developers could lead them to leave credentials and secrets in places like npm packages published to the npmjs registry, or interactive JavaScript playgrounds like JSFiddle. This research, by Idan Ben Ari from Cybenari, shows how fast credentials are being harvested and exploited to actual use by adversaries, depending on where they are found and also goes to compare the country origin of attempts made.
 
 ---
 
@@ -46,18 +46,16 @@ Did you know that Fastify 5 sets the HTTP request's query parameters object to a
 
 npm packages:
 - [ExpressoTS 3.0](https://nodeweekly.com/link/163222/0138a31752) – TypeScript framework for server-side apps.
+- [@lavamoat/git-safe-dependencies](https://www.npmjs.com/package/@lavamoat/git-safe-dependencies) - Validate your package.json and lockfile (NPM, Yarn classic or Yarn Berry) and your GitHub Actions workflow files against an opinionated set of rules around using git dependencies that we at LavaMoat recommend.
 
 ## ❗ New Security Vulnerabilities
 
-- **dompurify** found vulnerable to CVE-2024-48910 [Prototype Pollution](https://security.snyk.io/vuln/SNYK-JS-DOMPURIFY-8318045), 31 Oct 2024
+- **parse-duration** found vulnerable to CVE-2025-25283 [Regular Expression Denial of Service (ReDoS)](https://security.snyk.io/vuln/SNYK-JS-PARSEDURATION-8715711), 12 Feb 2025
+- **@nuxtjs/mdc** found vulnerable to CVE-2025-24981 [Cross-site Scripting (XSS)](https://security.snyk.io/vuln/SNYK-JS-NUXTJSMDC-8707742), 6 Feb 2025
+
 
 ## 🧠 Can you find the security vulnerability here? 
 
 Intigriti (a bug bounty platform) shared this Node.js code snippet. Is it vulnerable? Any security concerns...?
 
 ![can you find the security vulnerability here](/images/newsletter/can-you-find-the-vulnerability-3.png)
-
-## 💼 Hiring
-
-- **Fireflies.ai** hiring for [Full stack Engineer](https://fireflies.freshteam.com/jobs/oDNw9BMEJec5/full-stack-engineer-integrations-team-remote) in India 🇮🇳, Turkey 🇹🇷, Singapore 🇸🇬
-
