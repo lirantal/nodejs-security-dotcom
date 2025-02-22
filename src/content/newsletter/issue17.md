@@ -1,5 +1,5 @@
 ---
-title: "NPM Supply Chain Security | Prisma ORM Security | Fun Node.js Security Challenges"
+title: "NPM Supply Chain Security || Prisma ORM Security || Fun Node.js Security Challenges"
 author: "Liran Tal"
 description: 
 pubDate: 2025-02-24
