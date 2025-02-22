@@ -29,6 +29,7 @@ To continue with more Node.js project news...
 [Comparing various server-side rendering frameworks including Fastify](https://blog.platformatic.dev/ssr-performance-showdown) - Platformatic published their benchmarks to test `fastify-html`, `vue`, `svelte`, `solid`, `preact`, and `react` for speed and performance on their server-side capabilities. Can you guess which performed best and worst?
 ​
 ![ssr performance benchmarking for fastify and other frameworks ](/images/newsletter/ssr-performance-showdown.png)
+
 Keeping with Node.js performance benchmarks, [why is spawning a new process in Node so... slow 🐢?](https://blog.val.town/blog/node-spawn-performance/) - A fun experiment that Max McDonnell created to benchmark how Node.js, Deno, Bun, Go and Rust compare when doing a `child_process.spawn()` task. This experiment has some security related implications too - for example, if you're aware of regular expressions creating a denial of service impact for the Node.js main thread (ReDoS) then you might have sought out a workaround to just spawn them in a new process and resolve there or kill the process on timeout, right? Well, not so fast because you've traded a DoS problem with a performance problem.
 
 [Did you hear about Civet?](https://civet.dev/) - Civet is a programming language that compiles to TypeScript or JavaScript, so you can use existing tooling. It's already 99% JS/TS compatible. Are we going into another era of hyper-drive JavaScript framework, runtime, and languages proliferation?
