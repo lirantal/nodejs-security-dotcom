@@ -4,7 +4,7 @@ author: "Liran Tal"
 description: 
 pubDate: 2025-02-24
 slug: "prototype-pollution-security-vulnerabilities-xss-bin-plating-attacks"
-draft: true
+draft: false
 image: ~/../public/images/newsletter/ghtml-xss-vulnerability.png
 ---
 
