@@ -14,7 +14,7 @@ image: ~/../public/images/newsletter/ghtml-xss-vulnerability.png
 
 [npm binary planting](https://www.alxndrsn.com/2024-08-01-npx-binary-confusion/) - A come back from a security issue reported to the npm team back at 2019, demonstrating how unsuspecting developers can be tricked to install malicious packages when trying to execute scripts with `npx <bin-script-name>` such as with popular cases citing Vue.js (`npx vue-cli-service`), pm2 (`npx pm2-runtime`) and others.
 
-[Breaking down the Node.js sandbox bypass CVE-2023-30587](https://blog.pixee.ai/breaking-down-the-nodejs-sandbox-bypass-cve-2023-30587) - A write-up that demonstrates long-time security researcher [Matt Austin](https://x.com/mattaustin) bypassing of Node.js own permission policies. Matt cleverly thinks outside of the (sand)box and reaches out to the Debuggr capabilities that Node.js ships it, in order to workaround the limitations set by the permission policy.
+[Breaking down the Node.js sandbox bypass CVE-2023-30587](https://blog.pixee.ai/breaking-down-the-nodejs-sandbox-bypass-cve-2023-30587) - A write-up that demonstrates long-time security researcher [Matt Austin](https://x.com/mattaustin) bypassing of Node.js own permission policies. Matt cleverly thinks outside of the (sand)box and reaches out to the Debugger capabilities that Node.js ships it, in order to workaround the limitations set by the permission policy.
 
 ![breaking down nodejs sandbox bypass CVE-2023-30587](/images/newsletter/breaking-down-nodejs-sandbox-bypass-cve-2023-30587.png)
 ---
