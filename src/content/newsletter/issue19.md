@@ -1,8 +1,8 @@
 ---
-title: "State of Node.js Performance 2024, Web Almanac 2024 report and a Command Injection security deep-dive"
+title: "State of Node.js Performance 2024 || Web Almanac 2024 report || Command Injection Security deep-dive"
 author: "Liran Tal"
 description: 
-pubDate: 2025-12-12
+pubDate: 2025-03-10
 slug: "state-of-nodejs-performance-2024-web-almanac-2024-report-and-a-command-injection-security-deep-dive"
 draft: true
 image: ~/../public/images/newsletter/argument-injection-git-shallow-clone.png
@@ -23,7 +23,7 @@ image: ~/../public/images/newsletter/argument-injection-git-shallow-clone.png
 
 ---
 
-### Command Injection security deep-dive
+### Command Injection Security deep-dive
 
 [Command Injection exploitation tool](https://github.com/commixproject/commix) - Commix is a tool aimed at automating command injection attacks. If you've heard about SQLMap before as automated SQL injection tool, this is the equivalent for OS command injection. Tip: [skill up on Node.js Secure Coding and Command Injection](https://www.nodejs-security.com/book/command-injection).
 
@@ -60,7 +60,4 @@ The following is a real example of insecure code from the `git-shallow-clone` np
 
 ![argument injection in git-shallow-clone npm package](/images/newsletter/argument-injection-git-shallow-clone.png)
 
-## 💼 Hiring
-
-- **Fireflies.ai** hiring for [Full stack Engineer](https://fireflies.freshteam.com/jobs/oDNw9BMEJec5/full-stack-engineer-integrations-team-remote) in India 🇮🇳, Turkey 🇹🇷, Singapore 🇸🇬
 
