@@ -12,6 +12,8 @@ image: ~/../public/images/newsletter/ghtml-xss-vulnerability.png
 
 [I found a vulnerability in ghtml](https://security.snyk.io/vuln/SNYK-JS-GHTML-7244619) - This finding is for an XSS attack vector for `ghtml` and `@gurgunday/html` which are npm packages proposing to be a fast JavaScript template engine. I recommend deep-diving into the vulnerability report if you want to learn about Cross-site Scripting in HTML templating engines 🕵️‍♀️
 
+![ghtml XSS vulnerability](/images/newsletter/ghtml-xss-vulnerability.png)
+
 [npm binary planting](https://www.alxndrsn.com/2024-08-01-npx-binary-confusion/) - A come back from a security issue reported to the npm team back at 2019, demonstrating how unsuspecting developers can be tricked to install malicious packages when trying to execute scripts with `npx <bin-script-name>` such as with popular cases citing Vue.js (`npx vue-cli-service`), pm2 (`npx pm2-runtime`) and others.
 
 [Breaking down the Node.js sandbox bypass CVE-2023-30587](https://blog.pixee.ai/breaking-down-the-nodejs-sandbox-bypass-cve-2023-30587) - A write-up that demonstrates long-time security researcher [Matt Austin](https://x.com/mattaustin) bypassing of Node.js own permission policies. Matt cleverly thinks outside of the (sand)box and reaches out to the Debugger capabilities that Node.js ships it, in order to workaround the limitations set by the permission policy.
