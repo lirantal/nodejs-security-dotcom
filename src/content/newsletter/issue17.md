@@ -3,7 +3,7 @@ title: "NPM Supply Chain Security || Prisma ORM Security || Fun Node.js Security
 author: "Liran Tal"
 description: 
 pubDate: 2025-02-24
-slug: "prototype-pollution-security-vulnerabilities-xss-bin-plating-attacks"
+slug: "npm-supply-chain-security-prisma-orm-security-fun-nodejs-security-challenges"
 draft: false
 image: ~/../public/images/newsletter/ghtml-xss-vulnerability.png
 ---
