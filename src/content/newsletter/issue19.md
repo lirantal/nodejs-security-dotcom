@@ -4,7 +4,7 @@ author: "Liran Tal"
 description: 
 pubDate: 2025-03-10
 slug: "state-of-nodejs-performance-2024-web-almanac-2024-report-and-a-command-injection-security-deep-dive"
-draft: true
+draft: false
 image: ~/../public/images/newsletter/argument-injection-git-shallow-clone.png
 ---
 

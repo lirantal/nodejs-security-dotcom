@@ -13,14 +13,16 @@ const meta = {
 
 
 import { getCollection } from 'astro:content';
+import.meta.env.PROD = true
+console.log(import.meta.env.PROD);
 const newsletterEntries = await getCollection('newsletter', ({data}) => {
 
 	if (!import.meta.env.PROD) {
 		return true
 	}
 
-	let dateDiff = new Date() - new Date(data.pubDate);
-	if (import.meta.env.PROD && data.draft === false && dateDiff <= 0) {
+	let dateDiff = (new Date() - (new Date(data.pubDate)) + 24*60*60*1000);
+	if (import.meta.env.PROD && data.draft === false && dateDiff >= 0) {
 		return true
 	}
 
