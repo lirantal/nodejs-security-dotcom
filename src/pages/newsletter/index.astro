@@ -13,8 +13,6 @@ const meta = {
 
 
 import { getCollection } from 'astro:content';
-import.meta.env.PROD = true
-console.log(import.meta.env.PROD);
 const newsletterEntries = await getCollection('newsletter', ({data}) => {
 
 	if (!import.meta.env.PROD) {
