@@ -68,6 +68,4 @@ The `deep-equal` package pulls more than 50 dependencies:
 
 ## 🔮 A Node.js Security Tip
 
-Please do not make the same mistake as this blogger in 2024 who thought the Node.js `vm` module is a security sandbox. It is not. The `vm` module is not a security sandbox, and it should not be used as such. The `vm` module is a tool for running JavaScript code in a controlled environment, but it is not a security sandbox.
-
-![nodejs vm module is not a security sandbox](images/newsletter/nodejs-vm-module-is-not-a-security-sandbox.png)
+Please do not make the same mistake I found a blogger in 2024 did, thinking the Node.js `vm` module is a security sandbox. It is not. The `vm` module is not a security sandbox, and it should not be used as such. The `vm` module is a tool for running JavaScript code in a controlled environment, but it is not a security sandbox.

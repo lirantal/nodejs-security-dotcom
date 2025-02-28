@@ -1,5 +1,5 @@
 ---
-title: "d"
+title: "Exploitation"
 author: "Liran Tal"
 description: 
 pubDate: 2025-03-17
@@ -39,6 +39,12 @@ Given URL: `https://www.google.com:x@fakesite.com:x`
 
 ![malicious vs code extension](/images/newsletter/malicious-vs-code-extension.png)
 
+## Supply Chain Security Risks on NPM
+
+[Cycode Finds Malicious Code Hidden in NPM Packages](https://cycode.com/blog/malicious-code-hidden-in-npm-packages/) - On 16th of February, 2025, Cycode published a write-up with their finding of packages that contained obfuscated code on npm that communicate with a remote server 
+
+![cycode finds malicious code hidden in npm packages](/images/newsletter/cycode-finds-malicious-code-hidden-in-npm-packages.png)
+
 ## Blind File Upload Payloads
 
 SQL Injection payloads:
@@ -67,10 +73,6 @@ Cross-site Scripting payloads:
 
 
 
----
-
-
----
 
 ## 📦 On npm
 
