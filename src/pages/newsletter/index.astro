@@ -14,7 +14,17 @@ const meta = {
 
 import { getCollection } from 'astro:content';
 const newsletterEntries = await getCollection('newsletter', ({data}) => {
-	return import.meta.env.PROD ? data.draft !== true : true;
+
+	if (!import.meta.env.PROD) {
+		return true
+	}
+
+	let dateDiff = new Date() - new Date(data.pubDate);
+	if (import.meta.env.PROD && data.draft === true && dateDiff <= 0) {
+		return true
+	}
+
+	return false;
 });
 
 const sortedByDateDescendingEntries = newsletterEntries.sort((a, b) => {
