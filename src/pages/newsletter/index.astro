@@ -20,7 +20,7 @@ const newsletterEntries = await getCollection('newsletter', ({data}) => {
 	}
 
 	let dateDiff = new Date() - new Date(data.pubDate);
-	if (import.meta.env.PROD && data.draft === true && dateDiff <= 0) {
+	if (import.meta.env.PROD && data.draft === false && dateDiff <= 0) {
 		return true
 	}
 
