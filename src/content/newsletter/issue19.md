@@ -37,6 +37,8 @@ The Altenergy Power Control Software, which you can imagine the critical nature 
 
 ![command injection vulnerability in Altenergy Power Control Software](/images/newsletter/command-injection-vulnerability-altenergy-power-control-software.png)
 
+[How to avoid Command Injection weak patterns in Node.js?](https://www.nodejs-security.com/blog/secure-javascript-coding-practices-against-command-injection-vulnerabilities) - Follow my concise write-up on secure JavaScript coding practices against Command Injection vulnerabilities.
+
 ---
 
 On the topic of injection attacks and secure coding on Node.js, I'm excited to share this kind note from Jim Manico, the founder of Manicode Security, who had received his copy of the [Node.js Secure Coding book](https://www.nodejs-security.com/) and shared his excitement about it. Jim is a well-known security expert and author of the OWASP Secure Coding Practices Quick Reference Guide.
@@ -52,7 +54,8 @@ npm packages:
 
 ## ❗ New Security Vulnerabilities
 
-- **dompurify** found vulnerable to CVE-2024-48910 [Prototype Pollution](https://security.snyk.io/vuln/SNYK-JS-DOMPURIFY-8318045), 31 Oct 2024
+- **better-auth** found vulnerable to [Open Redirect](https://security.snyk.io/vuln/SNYK-JS-BETTERAUTH-8746201), 24 Feb 2025
+- **@graphql-mesh/http** found vulnerable to CVE-2025-27098 [Directory Traversal](https://security.snyk.io/vuln/SNYK-JS-GRAPHQLMESHHTTP-8744682), 20 Feb 20225
 
 ## 🧠 Can you find the security vulnerability here? 
 

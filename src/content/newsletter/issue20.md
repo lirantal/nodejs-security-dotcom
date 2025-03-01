@@ -1,10 +1,10 @@
 ---
-title: "b"
+title: "Node.js Threat Model, CVEs and nodejs.json Config File || FREE RedHat's Node.js Architecture EBOOK"
 author: "Liran Tal"
-description: 
+description:
 pubDate: 2025-03-17
-slug: "b"
-draft: true
+slug: "nodejs-threat-model-cves-nodejs-json-config-file-free-redhat-nodejs-architecture-ebook"
+draft: false
 image: ~/../public/images/newsletter/support-for-nodejs-config-file.png
 ---
 
@@ -64,8 +64,11 @@ The `deep-equal` package pulls more than 50 dependencies:
 
 ## ❗ New Security Vulnerabilities
 
-- **dompurify** found vulnerable to CVE-2024-48910 [Prototype Pollution](https://security.snyk.io/vuln/SNYK-JS-DOMPURIFY-8318045), 31 Oct 2024
+- **solid-js** found vulnerable to CVE-2025-27109 [Cross-site Scripting](https://security.snyk.io/vuln/SNYK-JS-SOLIDJS-8743940), 21 Feb 2025
+- **docgpt** found vulnerable to CVE-2025-0868 [Command Injection](https://security.snyk.io/vuln/SNYK-JS-DOCSGPT-8740694), 20 Feb 2025
 
 ## 🔮 A Node.js Security Tip
 
 Please do not make the same mistake I found a blogger in 2024 did, thinking the Node.js `vm` module is a security sandbox. It is not. The `vm` module is not a security sandbox, and it should not be used as such. The `vm` module is a tool for running JavaScript code in a controlled environment, but it is not a security sandbox.
+
+![the vm module is not a security sandbox](/images/newsletter/the-vm-module-is-not-a-security-sandbox.png)
