@@ -46,6 +46,8 @@ Let's break down the problem:
 
 As a consequence, malicious actors can exploit this vulnerability by providing URLs or arbitrary strings. Since these won't match the private IP ranges, `isPrivateAddress` incorrectly classifies them as public addresses, potentially allowing for outbound SSRF attacks.
 
+<BlogCallToAction client:load />
+
 ## Practical SSRF Bypass Demonstration
 
 To illustrate the exploit, let's create a basic example:

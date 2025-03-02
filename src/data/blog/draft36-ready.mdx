@@ -32,6 +32,8 @@ The crux of the issue lies in how `safe-axios` handles redirects. While it valid
 
 This bypass hinges on the attacker's ability to control the redirect location. By crafting a response with a strategically placed Location header, they can manipulate `safe-axios` into fetching unauthorized data or executing unintended actions.
 
+<BlogCallToAction client:load />
+
 ## Crafting the SSRF Exploit
 
 To illustrate this vulnerability, let's set up a simple demonstration environment:

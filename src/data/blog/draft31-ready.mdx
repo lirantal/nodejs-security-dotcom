@@ -96,6 +96,8 @@ node app.js
 
 This PoC demonstrates how a seemingly harmless hostname (`localtest.me`) could be used to bypass the SSRF protection. In a real attack scenario, the attacker would craft a hostname resolving to a local IP address on your server, potentially leading to unauthorized actions.
 
+<BlogCallToAction client:load />
+
 ## Mitigating the Risk: Patching and Beyond
 
 The most immediate solution is to upgrade to the latest version of `nossrf` once a patched version is released. The maintainers will likely address the validation logic to ensure it properly identifies and rejects local or reserved IP addresses.

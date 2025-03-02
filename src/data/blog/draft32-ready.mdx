@@ -21,6 +21,8 @@ The `private-ip` package aims to mitigate this risk by identifying private IP ad
 
 However, a critical vulnerability renders this validation incomplete.
 
+<BlogCallToAction client:load />
+
 ## The Vulnerability: A Gap in the Private IP Net
 
 The crux of the issue lies in how `private-ip` defines private IP ranges. The package relies on a hardcoded list of IP ranges considered "private." Unfortunately, this list omits an important category: multicast IP addresses.
@@ -105,11 +107,13 @@ console.log(ipaddr.parse('169.254.0.1').range())
 console.log(ipaddr.parse('239.255.255.250').range())
 ```
 
-// would result in the following stdout:
-// loopback
-// private
-// linkLocal
-// multicast
+It would result in the following stdout:
+
+```sh
+loopback
+private
+linkLocal
+multicast
 ```
 
 

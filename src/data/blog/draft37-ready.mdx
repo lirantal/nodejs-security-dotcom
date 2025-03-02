@@ -33,6 +33,8 @@ Here's the crux of the issue:
 
 This approach creates a security risk because it fails to properly sanitize user input. An attacker could craft a malicious branch name containing additional commands separated by semicolons (`;`). When `fetchTags` executes the constructed string, these additional commands would also be executed by the shell, potentially leading to unintended consequences.
 
+<BlogCallToAction client:load />
+
 ## A Practical Command Injection Exploit
 
 To illustrate this vulnerability, let's consider a basic proof-of-concept (PoC) scenario:

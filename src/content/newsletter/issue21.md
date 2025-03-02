@@ -10,6 +10,9 @@ image: ~/../public/images/newsletter/support-for-nodejs-config-file.png
 
 ## Headlines
 
+(NPM Leaderboard](https://www.npmleaderboard.org/) - Seeks to be a developer's go-to leaderboard of npm packages most commonly used by the community, demonstrating trends and growth in the JavaScript ecosystem.
+
+
 
 
 ---

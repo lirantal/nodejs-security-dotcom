@@ -10,6 +10,15 @@ image: ~/../public/images/newsletter/support-for-nodejs-config-file.png
 
 ## Security Vulnerability Reports
 
+[Next.js part of the largest Bitcoin theft?](https://docsend.com/view/rmdi832mpt8u93s7/d/xc2rkprqm799pymq) - A security audit from Verichains.io, conducting investigative research on the $1.4 BILLION cryptocurrency hack from the Lazarus Group, shows Next.js as part of the Safe.Global infrastructure that was compromised. Also a cool use of how the Wayback Machine helped uncover insights about the JavaScript malware code.
+
+![nextjs-bitcoin-hack](/images/newsletter/nextjs-bitcoin-hack.png)
+
+[Postinstall Scripts and Firebase at the Core of ToDesktop Hack](https://kibty.town/blog/todesktop/) - Security researcher Eva (aka `xyzeva`) shares a detailed write-up on how she was able to exploit `postinstall` workflow as part of an infrastructure and pipeline attack to compromise the ToDesktop SDK that Cursor, Notion Calendar, and many other tech companies rely on.
+
+![eva postinstall todesktop hack](/images/newsletter/eva-postinstall-todesktop-hack.png)
+
+
 [Hostname Spoofing in ionicabizau/parse-url](https://huntr.com/bounties/3587a567-7fcd-4702-b7c9-d9ca565e3c62) - A security report demonstrates how `parse-url` parses http(s) URLs incorrectly, identifies its protocol as ssh, and its host name is also parsed incorrectly.
 
 Given URL: `https://www.google.com:x@fakesite.com:x`
