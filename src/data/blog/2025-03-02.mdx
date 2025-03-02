@@ -2,16 +2,18 @@
 title: "Disclosing a Command Injection Vulnerability in `git-checkout-tool`"
 description: >-
   Ever wondered how interactive CLI prompts can be a security disaster? Here's the case of git-checkout-tool and a command injection vulnerability.
-pubDate: '2025-12-12'
+pubDate: '2025-03-02'
 categories: ['']
 keywords: []
 slug: 'disclosing-a-command-injection-vulnerability-in-git-checkout-tool'
-draft: true
+draft: false
 tags: ['nodejs', 'git', 'command injection', 'cve']
-image: ~/assets/images/blog/nodejs-vulnerability-scanner-eol.jpeg
+image: ~/assets/images/blog/disclosing-command-injection-vulnerability-in-git-checkout-tool.jpg
 ---
 
-`git-checkout-tool` is a command-line tool that allows users to checkout git repositories based on a branch name that it prompts for interactively. It is available as an npm package and can be installed via `npm install -g git-checkout-tool`.
+Nowadays when everyone work around source control, it is quite trivial use-case for backend systems to clone a git repository, checkout a branch and do something with it - build, test, deploy, run stats, etc. What happens when your git clone workflow uses a third-party library that has a command injection vulnerability? This is the story of `git-checkout-tool` and a command injection vulnerability.
+
+So, `git-checkout-tool` is a command-line tool that allows users to checkout git repositories based on a branch name that it prompts for interactively. It is available as an npm package and can be installed via `npm install -g git-checkout-tool`.
 
 Resources: 
  * Project's GitHub code repository: https://github.com/jamespeach02/git-checkout-tool
@@ -46,6 +48,8 @@ inquirer.prompt(questions).then(answers => {
   );  
 });
 ```
+
+<BlogCallToAction client:load />
 
 ## Exploit Proof of Concept
 
