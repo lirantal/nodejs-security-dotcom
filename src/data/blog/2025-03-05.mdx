@@ -2,11 +2,11 @@
 title: 'An Introduction to SSRF Bypasses and Denylist Failures'
 description: >-
   Getting hands-on with SSRF bypasses and the pitfalls of denylists.  
-pubDate: '2025-12-12'
+pubDate: '2025-03-05'
 categories: ['']
 keywords: []
 slug: 'introduction-to-ssrf-bypasses-and-denylist-failures'
-draft: true
+draft: false
 tags: ['nodejs', 'security', 'ssrf']
 image: ~/assets/images/blog/ssrf-bypasses-and-denylist-learn.jpg
 ---
@@ -41,7 +41,7 @@ A common localhost reserved address space is `172.16.0.0`. Details matter though
 
 The actual address space for loopback IP address spaces is limited to the scope of the following subnet definition: `172.16.0.0/21` which yields addresses starting from `172.16.0.0` and all the way up to `172.31.255.255`. This makes it a bit more tricky to check for an IP address within the range as it involves a little bit more string parsing and manipulation if you want to keep things simple and not use binary conversions and other mathematical ways to approach the problem.
 
-<BlogCallToACtion client:load />
+<BlogCallToAction client:load />
 
 ## Common SSRF Bypasses
 
