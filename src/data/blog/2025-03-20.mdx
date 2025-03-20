@@ -6,7 +6,7 @@ pubDate: '2025-12-12'
 categories: ['']
 keywords: []
 slug: 'will-you-accept-these-gpt-4o-secure-coding-recommendations'
-draft: true
+draft: false
 tags: ['nodejs', 'secure coding', 'chatgpt', 'llm']
 image: ~/assets/images/blog/gpt-4o-secure-coding-recommendations.jpg
 ---
@@ -44,6 +44,8 @@ const ASSETS_DIRECTORY = "../assets/statements";
 This probably already hints the insecure code issue related to the `filename` variable that is received from user input and then passed to the `path.join` function to read the PDF statement file from disk.
 
 So, if we told an LLM about it maybe it can help us fix the security issue at hand.
+
+<BlogCallToAction client:load />
 
 ### GPT 4o Insecure Recommendation #1
 
