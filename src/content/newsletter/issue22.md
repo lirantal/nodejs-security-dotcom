@@ -1,14 +1,14 @@
 ---
-title: "Exploitation"
+title: "Hardcore Exploitation and JavaScript Supply Chain Security"
 author: "Liran Tal"
 description: 
-pubDate: 2025-03-17
-slug: "d"
+pubDate: 2025-04-07
+slug: "hardcore-exploitation-and-javascript-supply-chain-security"
 draft: true
 image: ~/../public/images/newsletter/support-for-nodejs-config-file.png
 ---
 
-## Security Vulnerability Reports
+## Security Vulnerability Reports Deep-Dives
 
 [Next.js part of the largest Bitcoin theft?](https://docsend.com/view/rmdi832mpt8u93s7/d/xc2rkprqm799pymq) - A security audit from Verichains.io, conducting investigative research on the $1.4 BILLION cryptocurrency hack from the Lazarus Group, shows Next.js as part of the Safe.Global infrastructure that was compromised. Also a cool use of how the Wayback Machine helped uncover insights about the JavaScript malware code.
 
@@ -17,7 +17,6 @@ image: ~/../public/images/newsletter/support-for-nodejs-config-file.png
 [Postinstall Scripts and Firebase at the Core of ToDesktop Hack](https://kibty.town/blog/todesktop/) - Security researcher Eva (aka `xyzeva`) shares a detailed write-up on how she was able to exploit `postinstall` workflow as part of an infrastructure and pipeline attack to compromise the ToDesktop SDK that Cursor, Notion Calendar, and many other tech companies rely on.
 
 ![eva postinstall todesktop hack](/images/newsletter/eva-postinstall-todesktop-hack.png)
-
 
 [Hostname Spoofing in ionicabizau/parse-url](https://huntr.com/bounties/3587a567-7fcd-4702-b7c9-d9ca565e3c62) - A security report demonstrates how `parse-url` parses http(s) URLs incorrectly, identifies its protocol as ssh, and its host name is also parsed incorrectly.
 
@@ -42,6 +41,12 @@ Given URL: `https://www.google.com:x@fakesite.com:x`
 }
 ```
 
+And even more:
+
+- [Command Injection Vulnerability in interactive-git-checkout npm package](https://www.nodejs-security.com/blog/command-injection-vulnerability-in-interactive-git-checkout)
+- [Disclosing a Command Injection Vulnerability in `git-checkout-tool`](https://www.nodejs-security.com/blog/disclosing-a-command-injection-vulnerability-in-git-checkout-tool)
+- [Flawed Git Promises Library on npm Leads to Command Injection Vulnerability](https://www.nodejs-security.com/blog/flawed-git-promises-library-on-npm-leads-to-command-injection-vulnerability)
+
 ## Malicious VS Code Extensions
 
 [Destroyed by a Malicious VS Code Extension](https://x.com/LehmannLorenz/status/1841545179825942991) - On October 2024, Lorenz Lehmann shared in a tweet how his PC was nearly compromised by a malicious VS Code extension. With just one click, he installed a malicious extension that could have compromised his PC. Luckily, his PC doesn't run on Windows.
@@ -53,6 +58,8 @@ Given URL: `https://www.google.com:x@fakesite.com:x`
 [Cycode Finds Malicious Code Hidden in NPM Packages](https://cycode.com/blog/malicious-code-hidden-in-npm-packages/) - On 16th of February, 2025, Cycode published a write-up with their finding of packages that contained obfuscated code on npm that communicate with a remote server 
 
 ![cycode finds malicious code hidden in npm packages](/images/newsletter/cycode-finds-malicious-code-hidden-in-npm-packages.png)
+
+[North Korean Lazarus group targets npm packages](https://socket.dev/blog/lazarus-strikes-npm-again-with-a-new-wave-of-malicious-packages) - Malware in package look-alikes include: `is-buffer-validator`, `yoojae-validator`, `event-handle-package`, `array-empty-validator`, `react-event-dependency`, and `auth-validator`.
 
 ## Blind File Upload Payloads
 
@@ -75,21 +82,4 @@ Cross-site Scripting payloads:
 ```
 -> Set file name filename="svg onload=alert(document.domain)>" , filename="58832_300x300.jpg<svg onload=confirm()>"
 ```
-
----
-
-# 
-
-
-
-
-## 📦 On npm
-
--
-
-## ❗ New Security Vulnerabilities
-
-- **@jmondi/url-to-png** found vulnerable to CVE-2024-37169 [Path Traversal](https://security.snyk.io/vuln/SNYK-JS-JMONDIURLTOPNG-7244621), 11 Jun 2024
-
-## 🔮 A Node.js Security Tip
 
