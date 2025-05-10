@@ -22,7 +22,7 @@ image: ~/../public/images/newsletter/friend-or-foe-typescript-security-fallacies
 
 [Friend or Foe? TypeScript Security Fallacies](https://www.youtube.com/watch?v=YbQhSgB5iMM&list=PLRsbF2sD7JVpD_q8SnK8MKWMcTEuPWt2D&index=18) - Check out the video recording of Liran Tal's talk on Voxxed Days Bucharest 2025.
 
-![Friend or Foe? TypeScript Security Fallacies - Liran Tal 2025 talk at Voxxed Days Bucharest](/images/newsletter/friend-or-foe-typescript-security-fallacies.png)
+[![Friend or Foe? TypeScript Security Fallacies - Liran Tal 2025 talk at Voxxed Days Bucharest](/images/newsletter/friend-or-foe-typescript-security-fallacies.png)](https://www.youtube.com/watch?v=YbQhSgB5iMM&list=PLRsbF2sD7JVpD_q8SnK8MKWMcTEuPWt2D&index=18)
 
 ---
 
