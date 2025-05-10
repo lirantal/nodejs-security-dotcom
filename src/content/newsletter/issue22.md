@@ -2,10 +2,10 @@
 title: "Hardcore Exploitation and JavaScript Supply Chain Security"
 author: "Liran Tal"
 description: 
-pubDate: 2025-04-07
+pubDate: 2025-05-12
 slug: "hardcore-exploitation-and-javascript-supply-chain-security"
-draft: true
-image: ~/../public/images/newsletter/support-for-nodejs-config-file.png
+draft: false
+image: ~/../public/images/newsletter/nextjs-bitcoin-hack.png
 ---
 
 ## Security Vulnerability Reports Deep-Dives
@@ -47,6 +47,10 @@ And even more:
 - [Disclosing a Command Injection Vulnerability in `git-checkout-tool`](https://www.nodejs-security.com/blog/disclosing-a-command-injection-vulnerability-in-git-checkout-tool)
 - [Flawed Git Promises Library on npm Leads to Command Injection Vulnerability](https://www.nodejs-security.com/blog/flawed-git-promises-library-on-npm-leads-to-command-injection-vulnerability)
 
+## GitHub Actions Compromised
+
+[tj-actions/changed-files compromised](https://unit42.paloaltonetworks.com/github-actions-supply-chain-attack/) - In a recent GitHub Actions compromise report by Palo Alto Networks, security researchers tell the story of a Coinbase targeted attack on open source repositories through third-party Actions.
+
 ## Malicious VS Code Extensions
 
 [Destroyed by a Malicious VS Code Extension](https://x.com/LehmannLorenz/status/1841545179825942991) - On October 2024, Lorenz Lehmann shared in a tweet how his PC was nearly compromised by a malicious VS Code extension. With just one click, he installed a malicious extension that could have compromised his PC. Luckily, his PC doesn't run on Windows.
@@ -60,6 +64,10 @@ And even more:
 ![cycode finds malicious code hidden in npm packages](/images/newsletter/cycode-finds-malicious-code-hidden-in-npm-packages.png)
 
 [North Korean Lazarus group targets npm packages](https://socket.dev/blog/lazarus-strikes-npm-again-with-a-new-wave-of-malicious-packages) - Malware in package look-alikes include: `is-buffer-validator`, `yoojae-validator`, `event-handle-package`, `array-empty-validator`, `react-event-dependency`, and `auth-validator`.
+
+[Russian hackers typosquat express-exp](https://www.getsafety.com/blog-posts/russian-hackers-manipulate-npm-to-make-realistic-packages)
+
+[pdf-to-office malicious npm package](https://www.reversinglabs.com/blog/atomic-and-exodus-crypto-wallets-targeted-in-malicious-npm-campaign)
 
 ## Blind File Upload Payloads
 
