@@ -91,3 +91,9 @@ Cross-site Scripting payloads:
 -> Set file name filename="svg onload=alert(document.domain)>" , filename="58832_300x300.jpg<svg onload=confirm()>"
 ```
 
+## ❗ New Security Vulnerabilities
+
+- **react-router** found vulnerable to CVE-2025-43864 [Improper Handling of Exception Condition](https://security.snyk.io/vuln/SNYK-JS-REACTROUTER-9804420), 24 Apr 2025
+- **@posthog/plugin-server** found vulnerable to CVE-2025-1520 [SQL Injection](https://security.snyk.io/vuln/SNYK-JS-POSTHOGPLUGINSERVER-10060221), 23 Apr 2025
+- **@react-router/express** found vulnerable to CVE-2025-31137 [HTTP Request Smuggling](https://security.snyk.io/vuln/SNYK-JS-REACTROUTEREXPRESS-9598036), 2 Apr 2025
+
