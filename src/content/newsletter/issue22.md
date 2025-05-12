@@ -10,7 +10,7 @@ image: ~/../public/images/newsletter/nextjs-bitcoin-hack.png
 
 ## Security Vulnerability Reports Deep-Dives
 
-[Next.js part of the largest Bitcoin theft?](https://docsend.com/view/rmdi832mpt8u93s7/d/xc2rkprqm799pymq) - A security audit from Verichains.io, conducting investigative research on the $1.4 BILLION cryptocurrency hack from the Lazarus Group, shows Next.js as part of the Safe.Global infrastructure that was compromised. Also a cool use of how the Wayback Machine helped uncover insights about the JavaScript malware code.
+[JavaScript code backdoor'ed as part of the largest Bitcoin theft](https://github.com/verichains/public-audit-reports/blob/main/Bybit%20Incident%20Investigation%20-%20Preliminary%20Report%20v1.0%20(for%20public%20release).pdf) - A security audit from Verichains.io ([in this X post](https://x.com/Verichains/status/1894876530335195363)), conducting investigative research on the $1.4 BILLION cryptocurrency hack from the Lazarus Group, with a malicious JavaScript file as part of the Safe.Global infrastructure that was compromised. Also a cool use of how the Wayback Machine helped uncover insights about the JavaScript malware code.
 
 ![nextjs-bitcoin-hack](/images/newsletter/nextjs-bitcoin-hack.png)
 
