@@ -2,10 +2,10 @@
 title: "Frontend Frameworks Vulnerabilities and Node.js Permission Model Update"
 author: "Liran Tal"
 description: 
-pubDate: 2025-06-16
+pubDate: 2025-07-21
 slug: "frontend-frameworks-vulnerabilities-and-nodejs-permission-model-update"
 draft: false
-image: ~/../public/images/newsletter/eclipse-on-nextjs.png
+image: ~/../public/images/newsletter/eclipse-on-nextjs-security.png
 ---
 
 ## Frontend frameworks vulnerabilities
@@ -14,9 +14,13 @@ Recent months have seen a surge in security vulnerabilities affecting popular fr
 
 [Eclipse on Next.js](https://zhero-web-sec.github.io/research-and-things/eclipse-on-nextjs-conditioned-exploitation-of-an-intended-race-condition) - Conditioned exploitation of an intended race-condition.
 
-[Next.js Authorization Bypass](https://zhero-web-sec.github.io/research-and-things/) - Next.js and the corrupt middleware: the authorizing artifact.
+![eclipse on nextjs](/images/newsletter/eclipse-on-nextjs-security.png)
+
+[Next.js Authorization Bypass](https://zhero-web-sec.github.io/research-and-things/nextjs-and-the-corrupt-middleware) - Next.js and the corrupt middleware: the authorizing artifact.
 
 Even more Next.js security vulnerabilities disclosed include the following two reports: [1](https://zhero-web-sec.github.io/research-and-things/nextjs-cache-and-chains-the-stale-elixir), [2](https://zhero-web-sec.github.io/research-and-things/nextjs-and-cache-poisoning-a-quest-for-the-black-hole), all by Rachid.A (zhero), security researcher.
+
+![nextjs authorization bypass](/images/newsletter/nextjs-authorization-bypass.png)
 
 [Nuxt, not immune of vulnerabilities, either](https://zhero-web-sec.github.io/research-and-things/nuxt-show-me-your-payload) - Nuxt, show me your payload - a basic CP DoS.
 
