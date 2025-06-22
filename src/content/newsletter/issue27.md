@@ -5,7 +5,7 @@ description:
 pubDate: 2025-08-04
 slug: "nodejs-issue-27"
 draft: false
-image: ~/../public/images/newsletter/
+image: ~/../public/images/newsletter/npx-run-with-nodejs-permission-model.png
 ---
 
 ## Headlines
