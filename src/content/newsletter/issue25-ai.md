@@ -36,7 +36,7 @@ Pieter Levels, a well known indie hacker and solopreneur, ventured into vibe cod
 
 ## AI Security Resources
 
-- Meta releases [LlamaFirewall]((https://meta-llama.github.io/PurpleLlama/LlamaFirewall/) - The framework to detect and mitigate AI centric security risks.
+- Meta releases [LlamaFirewall](https://meta-llama.github.io/PurpleLlama/LlamaFirewall/) - The framework to detect and mitigate AI centric security risks.
 
 ## 📦 On GitHub
 
