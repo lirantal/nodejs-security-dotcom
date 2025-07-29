@@ -1,0 +1,75 @@
+---
+title: 'Weak Security Defenses, from Command Injection Bypasses to Validation Flaws'
+description: >-
+    In this blog post, we will explore how weak security defenses can lead to command injection vulnerabilities and validation flaws in Node.js applications. We will discuss common bypass techniques and how to strengthen your security posture against these threats.
+pubDate: '2025-12-12'
+categories: ['']
+keywords: []
+slug: 'a'
+draft: true
+tags: ['nodejs', 'security', 'command injection']
+image: ~/assets/images/blog/nodejs-vulnerability-scanner-eol.jpeg
+---
+
+## Bypassing Your Weak Defenses
+
+Maybe you have a disallow list of commands that you want to prevent from being executed. Like, a closed blacklist of dangerous commands that you surely want to prevent because you know they will result in harmful actions.
+
+So let's say that you want to disallow the `cat` command to prevent users from exfiltrating sensitive files information. So that for example, they won't be able to read your environment variables in `.env.` or your `package.json` file. So you block the `cat` command in your disallow list:
+
+```sh
+cat .env
+```
+
+The above command won't work.
+
+But what if you could bypass that list by using a different syntax? For example, if you have a disallow list of `rm`, `cat`, and `echo`, you can still execute those commands by using different syntax variations.
+
+```sh
+c"a"t .env
+```
+
+This also work with the `echo` command:
+
+```sh
+e"c"h"o" hi
+```
+
+
+
+
+```sh
+ec''ho hi
+```
+
+
+
+```sh
+ping 2130706433
+
+PING 2130706433 (127.0.0.1): 56 data bytes
+64 bytes from 127.0.0.1: icmp_seq=0 ttl=64 time=0.181 ms
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.180 ms
+^C
+--- 2130706433 ping statistics ---
+2 packets transmitted, 2 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 0.180/0.180/0.181/0.001 ms
+```
+
+
+
+```sh
+wget https://0177.0.0.0x1
+```
+
+
+
+```sh
+
+```
+
+
+
+```sh
+
+```
