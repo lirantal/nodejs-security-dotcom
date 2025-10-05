@@ -1,9 +1,9 @@
 ---
-title: "Node.js"
+title: "Can npx run with Node.js permission model?"
 author: "Liran Tal"
 description: 
 pubDate: 2025-08-04
-slug: "nodejs-issue-27"
+slug: "can-npx-run-with-nodejs-permission-model"
 draft: false
 image: ~/../public/images/newsletter/npx-run-with-nodejs-permission-model.png
 ---
