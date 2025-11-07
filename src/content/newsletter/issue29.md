@@ -5,7 +5,7 @@ description:
 pubDate: 2025-11-10
 slug: "prominent-security-vulnerabilities-tools-best-practices-nodejs-ecosystem"
 draft: true
-image: ~/../public/images/newsletter/url-sheriff.heic
+image: ~/../public/images/newsletter/url-sheriff.png
 ---
 
 ## Security Vulnerabilities
