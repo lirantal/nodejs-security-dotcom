@@ -5,13 +5,13 @@ description:
 pubDate: 2025-12-02
 slug: "shai-hulud-attack-post-mortem-best-practices-security-tools"
 draft: false
-image: ~/../public/images/newsletter/hai-hulud-attack.jpg
+image: ~/../public/images/newsletter/shai-hulud-attack.jpg
 ---
 
 ## Shai Hulud Post-Mortems
 
 - **[Post-mortem of Shai-Hulud attack on November 24th, 2025 - PostHog](https://posthog.com/blog/nov-24-shai-hulud-attack-post-mortem)** - The Shai-Hulud attack on PostHog involved a malicious worm exploiting compromised GitHub credentials to publish harmful npm packages, highlighting the need for secure CI workflows and vigilant credential management; developers should check for malicious files, clean caches, and pin dependencies to safe versions.
-  sha
+
 - **[GitLab discovers widespread npm supply chain attack](https://about.gitlab.com/blog/gitlab-discovers-widespread-npm-supply-chain-attack/)** - GitLab's Vulnerability Research team uncovered a large-scale npm supply chain attack using evolved "Shai-Hulud" malware with a "dead man's switch" that threatens data destruction if disrupted, highlighting the need for robust security measures and dependency scanning in the Node.js ecosystem.
 
 ## Shai-Hulud Best Practices & Insights
@@ -22,8 +22,17 @@ image: ~/../public/images/newsletter/hai-hulud-attack.jpg
   
 - **[Do not use secrets in environment variables and here's how to do it better](https://www.nodejs-security.com/blog/do-not-use-secrets-in-environment-variables-and-here-is-how-to-do-it-better)** - Storing secrets in environment variables is risky due to poor management, potential leaks through SSR, logs, and process lists, and exposure in Docker images; instead, use secrets management services for better security and compliance.
 
-## Security Tools & Resources
+## Supply Chain Security Tools & Resources
 
-- **[GitHub - lirantal/npq: safely install npm packages by auditing them pre-install stage](https://github.com/lirantal/npq)** - npq is a tool that audits npm packages before installation by checking for vulnerabilities, typosquatting, and other risks, offering a safer alternative to npm install by requiring user confirmation on potential issues.
+- **[npq](https://github.com/lirantal/npq)** - npq is a tool that audits npm packages before installation by checking for vulnerabilities, typosquatting, and other risks, offering a safer alternative to npm install by requiring user confirmation on potential issues.
   
-- **[GitHub - lirantal/awesome-nodejs-security: Awesome Node.js Security resources](https://github.com/lirantal/awesome-nodejs-security)** - Liran Tal's curated list of Node.js security resources offers a comprehensive guide to secure coding practices, tools for static and dynamic analysis, input validation, and protection against common vulnerabilities like CSRF and ReDoS, making it an essential resource for developers aiming to enhance their security posture in the Node.js ecosystem.
+- **[GitHub's lirantal/awesome-nodejs-security: Awesome Node.js Security resources](https://github.com/lirantal/awesome-nodejs-security)** - Liran Tal's curated list of Node.js security resources offers a comprehensive guide to secure coding practices, tools for static and dynamic analysis, input validation, and protection against common vulnerabilities like CSRF and ReDoS, making it an essential resource for developers aiming to enhance their security posture in the Node.js ecosystem.
+
+## Notable Mentions
+
+[Cuenv](https://rawkode.academy/read/introducing-cuenv) - David Flanagan's is a Type-Safe environment variables management tool for application configuration that has a general executor to grab secrets at runtime.
+
+[Varlock](https://varlock.dev) - Varlock is another new secrets management tool aimed at teams, with type-safety built-in and support for multiple environments and secrets vaults.
+
+[Dotenvx](https://dotenvx.com) - Dotenvx marks the next generation of dotenv libraries, focusing on security and type safety for managing environment variables in Node.js applications across teams, based on secret encryption and GitHub repository storage.
+
