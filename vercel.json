@@ -1,4 +1,9 @@
 {
+  "build": {
+    "env": {
+      "NODE_VERSION": "24.x"
+    }
+  },
   "cleanUrls": true,
   "headers": [
     {

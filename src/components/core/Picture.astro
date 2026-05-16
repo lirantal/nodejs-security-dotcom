@@ -1,43 +1,40 @@
 ---
-import { getPicture } from '@astrojs/image';
+import { Picture } from 'astro:assets';
 
 const {
 	src,
 	alt,
 	sizes,
-	widths,
-	aspectRatio = 1,
+	widths = [400, 900, 1200],
 	formats = ['avif', 'webp'],
 	loading = 'lazy',
 	decoding = 'async',
 	class: className = '',
-	...attrs
+	...rest
 } = Astro.props;
 
-let picture = null;
-try {
-	picture =
-		src &&
-		(await getPicture({
-			src,
-			widths,
-			formats,
-			aspectRatio,
-		}));
-} catch (e) {
-	// continue regardless of error
-}
-
-const { image = {}, sources = [] } = picture || {};
+const imageAttrs = Object.fromEntries(
+	Object.entries(rest).filter(([key]) => !['aspectRatio', 'fit', 'position', 'background'].includes(key))
+);
 ---
 
 {
-	src && image?.src && (
-		<picture {...attrs}>
-			{sources.map((attrs) => (
-				<source {...attrs} sizes={sizes} />
-			))}
-			<img {...image} {loading} {decoding} {alt} class={className} />
-		</picture>
+	src && typeof src === 'string' && (
+		<img src={src} {alt} class={className} {loading} {decoding} {...imageAttrs} />
+	)
+}
+{
+	src && typeof src !== 'string' && (
+		<Picture
+			{src}
+			{widths}
+			{sizes}
+			{formats}
+			{alt}
+			class={className}
+			{loading}
+			{decoding}
+			{...imageAttrs}
+		/>
 	)
 }

@@ -17,6 +17,7 @@ const {
 ---
 
 <script is:inline>
+(() => {
     // randomly select a title out of 5 options in the array:
     const titles = [
         {
@@ -47,12 +48,13 @@ const {
     const titleContent = titles[Math.floor(Math.random() * titles.length)];
 
     document.addEventListener('DOMContentLoaded', function() {
-        const title = document.getElementById('title');
+        const title = document.getElementById('hero-bundle-title');
         title.textContent = titleContent.title;
 
-        const subtitle = document.getElementById('subtitle');
+        const subtitle = document.getElementById('hero-bundle-subtitle');
         subtitle.textContent = titleContent.subtitle;
     });
+})();
 </script>
 
 <section>
@@ -75,7 +77,7 @@ const {
                 </div> -->
 
                 <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl dark:text-white">
-                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-300 to-secondary-500" id="title">
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-300 to-secondary-500" id="hero-bundle-title">
                         Master Node.js Security
                     </span>
                 </h1>
@@ -100,7 +102,7 @@ const {
                         </p> -->
                     </p>
 
-                    <p class="mb-4 text-gray-600 lg:mb-4 md:text-xl dark:text-gray-300" id="subtitle">
+                    <p class="mb-4 text-gray-600 lg:mb-4 md:text-xl dark:text-gray-300" id="hero-bundle-subtitle">
                         Learn how to apply NodeJS Secure Coding techniques to prevent vulnerabilities in server-side JavaScript code such as Command Injection, Path Traversal, and Code Injection weaknesses that can be exploited against your Node.js applications
                     </p>
 

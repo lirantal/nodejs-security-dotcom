@@ -45,46 +45,6 @@ const {
 
 ---
 
-<script is:inline>
-    // randomly select a title out of 5 options in the array:
-    const titles = [
-    {
-        title: 'Master Node.js Secure Coding',
-        subtitle: 'Gain comprehensive 100% practical hands-on secure coding techniques'
-    },
-      {
-        title: 'Ship Secure JavaScript Apps',
-        subtitle: 'Master secure coding practices you can apply at work'
-      },
-      {
-        title: 'Become a Node.js Security Wizard',
-        subtitle: 'Learn secure coding techniques and build unbreakable Node.js apps'
-      },
-      {
-        title: 'Secure your Node.js core',
-        subtitle: 'Level up your server-side JavaScript skills to find & fix security issues'
-      },
-      {
-        title: 'Master the Art of Node.js Security',
-        subtitle: 'Become the Node.js Security Wizard at your company by training on backend security techniques and fixing security issues'
-      },
-      {
-        title: 'Master Node.js Security',
-        subtitle: 'Learn how to apply NodeJS Secure Coding techniques to prevent vulnerabilities in server-side JavaScript code such as Command Injection, Path Traversal, and Code Injection weaknesses that can be exploited against your Node.js applications'
-      }
-    ];
-    const titleContent = titles[Math.floor(Math.random() * titles.length)];
-
-    document.addEventListener('DOMContentLoaded', function() {
-        const title = document.getElementById('title');
-        title.textContent = titleContent.title;
-
-        const subtitle = document.getElementById('subtitle');
-        subtitle.textContent = titleContent.subtitle;
-    });
-</script>
-
-
 <section>
     <div class="max-w-6xl mx-auto px-4 py-12 md:py-16">
       <div class="grid md:grid-cols-2 gap-10 items-center">
