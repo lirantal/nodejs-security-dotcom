@@ -1,7 +1,7 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import partytown from '@astrojs/partytown';
 import { SITE } from './src/config.mjs';
@@ -9,11 +9,11 @@ import mdx from '@astrojs/mdx';
 import solid from '@astrojs/solid-js';
 import remarkToc from 'remark-toc';
 import { remarkReadingTime } from './src/utils/remark-frontmatter-extensions.mjs';
-import compress from 'astro-compress';
 import vercel from '@astrojs/vercel';
 import vue from '@astrojs/vue';
 import AutoImport from 'astro-auto-import';
 import icon from 'astro-icon';
+import embed from 'astro-embed/integration';
 
 import { CopyFilesPlugin } from './copy-files.ts';
 
@@ -34,11 +34,6 @@ export default defineConfig({
 		'/enterprise': '/security-training',
 	},
 	integrations: [
-		tailwind({
-			config: {
-				applyBaseStyles: false,
-			},
-		}),
 		sitemap({
 			changefreq: 'daily',
 			lastmod: new Date(),
@@ -65,10 +60,10 @@ export default defineConfig({
 				// 	autogenerate: { directory: 'learn/supply-chain-security' },
 				// },
 			],
-			social: {
-				github: 'https://github.com/lirantal',
-				twitter: 'https://twitter.com/liran_tal',
-			},
+			social: [
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/lirantal' },
+				{ icon: 'twitter', label: 'Twitter', href: 'https://twitter.com/liran_tal' },
+			],
 			disable404Route: true,
 			customCss: ['src/assets/styles/starlight.css'],
 			// sidebar: [
@@ -82,11 +77,11 @@ export default defineConfig({
 			// ],
 		}),
 		solid(),
-		compress(),
 		vue(),
 		AutoImport({
 			imports: ['./src/components/widgets/BlogCallToAction.vue', './src/components/widgets/BlogCallToActionBun.vue'],
 		}),
+		embed(),
 		mdx(),
 		icon({
 			include: {
@@ -108,10 +103,16 @@ export default defineConfig({
 	],
 
 	vite: {
+		plugins: [tailwindcss()],
 		resolve: {
 			alias: {
 				'~': path.resolve(__dirname, './src'),
 			},
+		},
+	},
+	image: {
+		service: {
+			entrypoint: 'astro/assets/services/sharp',
 		},
 	},
 	markdown: {

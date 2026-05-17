@@ -1,17 +1,28 @@
 ---
 import { SITE } from '~/config.mjs';
+
+const productionHostnames = [new URL(SITE.origin).hostname, new URL(SITE.origin).hostname.replace(/^www\./, '')];
 ---
 
 <link rel="shortcut icon" href={`${SITE.basePathname}favicon.ico`} />
 
-<script type="text/partytown" src="https://cdn.paritydeals.com/banner.js"></script>
 <!-- <link rel="icon" type="image/svg+xml" href={`${SITE.basePathname}favicon.svg`} /> -->
 <!-- <link rel="mask-icon" href={`${SITE.basePathname}favicon.svg`} color="#8D46E7" /> -->
 
-<script client:idle>
-	window.lemonSqueezyAffiliateConfig = { store: 'nodejs-security' };
+<script is:inline define:vars={{ productionHostnames }}>
+	if (productionHostnames.includes(location.hostname)) {
+		const parityDealsScript = document.createElement('script');
+		parityDealsScript.type = 'text/partytown';
+		parityDealsScript.src = 'https://cdn.paritydeals.com/banner.js';
+		document.head.appendChild(parityDealsScript);
+
+		window.lemonSqueezyAffiliateConfig = { store: 'nodejs-security' };
+		const lemonSqueezyScript = document.createElement('script');
+		lemonSqueezyScript.src = 'https://lmsqueezy.com/affiliate.js';
+		lemonSqueezyScript.defer = true;
+		document.head.appendChild(lemonSqueezyScript);
+	}
 </script>
-<script client:idle src="https://lmsqueezy.com/affiliate.js" defer></script>
 
 <!-- Twitter conversion tracking base code -->
 <!-- <script type="text/partytown">
