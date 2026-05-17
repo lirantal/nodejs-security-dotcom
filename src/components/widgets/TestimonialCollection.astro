@@ -240,9 +240,9 @@ const starsFillColor = 'gold'
 
 					  <div class="flex items-center">
 						{picture && (
-						  <div class="h-10 w-10 rounded-full border border-slate-200 dark:border-slate-600">
+						  <div class="h-10 w-10 shrink-0 overflow-hidden rounded-full border border-slate-200 dark:border-slate-600">
 							  <img
-								class="h-10 w-10 rounded-full border border-slate-200 dark:border-slate-600 min-w-full min-h-full"
+								class="h-full w-full object-cover"
 								src={picture}
 								alt={name}
 							  />
