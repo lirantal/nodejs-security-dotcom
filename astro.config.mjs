@@ -49,7 +49,7 @@ export default defineConfig({
 				{ label: 'Home', link: '/learn' },
 				{
 					label: 'Node.js Runtime Security',
-					items: [{ autogenerate: { directory: 'learn/nodejs-runtime-security' } }],
+					autogenerate: { directory: 'learn/nodejs-runtime-security' },
 				},
 				// {
 				// 	label: 'Docker Node.js Security',
