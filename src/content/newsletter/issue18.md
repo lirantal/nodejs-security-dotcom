@@ -28,7 +28,7 @@ Did you know that Fastify 5 sets the HTTP request's query parameters object to a
 
 [NPM Provenance: The missing security layer in popular JavaScript libraries](https://exaforce.com/blog/npm-provenance-the-missing-security-layer-in-popular-javascript-libraries/) - Nice work by the Exaforce team here about the importance of NPM Provenance and how it can be used to verify the authenticity of packages and their origins. This is a crucial security layer that is missing in the NPM ecosystem and can be used to prevent supply chain attacks.
 
-[shell.how](shell.how) is a cool website to explain shell commands but I hope you're not using it to validate if certain user input will result in OS Command Injection because it totally misses out on this simple payload 👇☠️
+[shell.how](https://shell.how) is a cool website to explain shell commands but I hope you're not using it to validate if certain user input will result in OS Command Injection because it totally misses out on this simple payload 👇☠️
 
 ![shell how command injection](/images/newsletter/shell-how-command-injection.png)
 
