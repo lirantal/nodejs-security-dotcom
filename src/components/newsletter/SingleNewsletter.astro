@@ -1,14 +1,14 @@
 ---
 import PostTags from '~/components/atoms/Tags.astro';
-import { getEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 
 import { getFormattedDate } from '~/utils/utils';
 import NewsletterForm from '~/components/widgets/newsletter/NewsletterForm.astro';
 
 const { post } = Astro.props;
 
-const entry = await getEntry('newsletter', post.slug);
-const { Content } = await entry.render();
+const entry = await getEntry('newsletter', post.id);
+const { Content } = await render(entry);
 
 ---
 

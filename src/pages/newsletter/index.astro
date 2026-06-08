@@ -31,6 +31,8 @@ const sortedByDateDescendingEntries = newsletterEntries.sort((a, b) => {
 	return new Date(b.data.pubDate) - new Date(a.data.pubDate);
 });
 
+const getNewsletterSlug = (item) => item.data.slug || item.id;
+
 ---
 
 <Layout {meta}>
@@ -64,7 +66,7 @@ const sortedByDateDescendingEntries = newsletterEntries.sort((a, b) => {
 										></path>
 									</svg>
 
-									<a href={`/newsletter/${item.slug}`}>
+									<a href={`/newsletter/${getNewsletterSlug(item)}`}>
 										<span class="text-sm">
 											Issue #{sortedByDateDescendingEntries.length - index}:
 										</span>
@@ -81,7 +83,7 @@ const sortedByDateDescendingEntries = newsletterEntries.sort((a, b) => {
 
 								
 								<h2 class="mt-2 text-xl">
-									<a href={`/newsletter/${item.slug}`}>{item.data.title}
+									<a href={`/newsletter/${getNewsletterSlug(item)}`}>{item.data.title}
 										<div class="text-indigo-500 inline-flex items-center">
 											<svg class="w-3 h-3 ml-2" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
 											<path d="M5 12h14"></path>

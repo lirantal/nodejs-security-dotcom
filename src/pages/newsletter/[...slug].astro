@@ -12,10 +12,12 @@ export async function getStaticPaths() {
         return import.meta.env.PROD ? data.draft !== true : true;
     });
 
-  return pages.map(({ slug, body, data }) => {
+  return pages.map(({ id, body, data }) => {
+    const slug = data.slug || id;
+
     return {
       params: { slug },
-      props: { slug, title: data.title, description: data.description, pubDate: data.pubDate, image: data.image, text: body },
+      props: { id, slug, title: data.title, description: data.description, pubDate: data.pubDate, image: data.image, text: body },
     };
   });
 }
