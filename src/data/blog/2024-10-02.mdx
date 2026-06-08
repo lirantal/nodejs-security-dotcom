@@ -1,5 +1,7 @@
 ---
 title: "How to use npm audit"
+metadata:
+  title: "How to use npm audit - Node.js Secure Coding"
 description: >-
   Getting started with the npm audit command and learn why it's not enough and how to advance your project's security posture with more robust security tools like Snyk.
 pubDate: '2024-10-02'
@@ -15,7 +17,7 @@ The npm package manager has a built-in flag called `audit` to scan for vulnerabi
 
 The `npm audit` command was initially added with npm@6 and allowed developers to run a security scan of their direct and transitive dependencies for public and known vulnerabilities in the npm ecosystem. Back then, npm was self-directed and the audit command was a wrapper around npm's own vulnerability database. With the GitHub acquisition, npm audit now uses the GitHub Advisory Database, which is a superset of the npm database and includes vulnerabilities from other ecosystems like RubyGems, PyPI, and others.
 
-# How to use npm audit
+## How to use npm audit
 
 To run an audit, you can simply run `npm audit` in your project's root directory. This will scan your project's dependencies and print out a summary of the vulnerabilities found.
 
