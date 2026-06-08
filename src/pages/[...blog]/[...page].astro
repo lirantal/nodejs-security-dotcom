@@ -21,6 +21,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { page } = Astro.props as Props;
 const currentPage = page.currentPage ?? 1;
+const paginationBaseUrl = currentPage > 1 ? page.url.current.replace(new RegExp(`/${currentPage}/?$`), '') : page.url.current;
 
 // const allCategories = await findCategories();
 // const allTags = await findTags();
@@ -49,7 +50,13 @@ const metadata = {
 
   <section class="px-6 sm:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
     <BlogList posts={page.data} />
-    <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+    <Pagination
+      prevUrl={page.url.prev}
+      nextUrl={page.url.next}
+      currentPage={currentPage}
+      lastPage={page.lastPage}
+      baseUrl={paginationBaseUrl}
+    />
     <!--
       <PostTags tags={allCategories} class="mb-2" title="Search by Categories:" isCategory />
       <PostTags tags={allTags}  title="Search by Tags:" />

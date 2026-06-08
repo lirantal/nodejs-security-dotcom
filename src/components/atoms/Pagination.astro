@@ -1,11 +1,24 @@
 ---
 import { Icon } from 'astro-icon/components';
-const { prevUrl, nextUrl, prevText = 'Newer posts', nextText = 'Older posts' } = Astro.props;
+const {
+	prevUrl,
+	nextUrl,
+	prevText = 'Newer posts',
+	nextText = 'Older posts',
+	currentPage,
+	lastPage,
+	baseUrl,
+} = Astro.props;
+
+const hasNumberedPages = baseUrl && currentPage && lastPage && lastPage > 1;
+const normalizedBaseUrl = baseUrl && baseUrl !== '/' ? baseUrl.replace(/\/$/, '') : baseUrl;
+const pageNumbers = hasNumberedPages ? Array.from({ length: lastPage }, (_, index) => index + 1) : [];
+const getPageUrl = (pageNumber) => (pageNumber === 1 ? normalizedBaseUrl : `${normalizedBaseUrl}/${pageNumber}`);
 ---
 
 {
 	(prevUrl || nextUrl) && (
-		<div class="container flex">
+		<nav class="container" aria-label="Pagination">
 			<div class="flex flex-row mx-auto container justify-between">
 				<a
 					href={prevUrl}
@@ -29,6 +42,27 @@ const { prevUrl, nextUrl, prevText = 'Newer posts', nextText = 'Older posts' } =
 					</div>
 				</a>
 			</div>
-		</div>
+			{
+				hasNumberedPages && (
+					<ol class="mt-6 flex flex-wrap justify-center gap-2">
+						{pageNumbers.map((pageNumber) => (
+							<li>
+								<a
+									href={getPageUrl(pageNumber)}
+									aria-current={pageNumber === currentPage ? 'page' : undefined}
+									class={`inline-flex min-w-9 justify-center rounded-md px-3 py-2 text-sm font-medium ${
+										pageNumber === currentPage
+											? 'bg-gray-200 text-gray-900 dark:bg-slate-700 dark:text-white'
+											: 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
+									}`}
+								>
+									{pageNumber}
+								</a>
+							</li>
+						))}
+					</ol>
+				)
+			}
+		</nav>
 	)
 }
