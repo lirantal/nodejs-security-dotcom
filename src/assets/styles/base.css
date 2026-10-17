@@ -8,11 +8,6 @@
 
 @config '../../../tailwind.config.mjs';
 
-/* Flowbite's theme sets --leading-none to 1px, which collapses `leading-none` headings */
-@theme {
-	--leading-none: 1;
-}
-
 @plugin '@tailwindcss/typography';
 @plugin 'flowbite/plugin';
 @source '../../../node_modules/flowbite';
