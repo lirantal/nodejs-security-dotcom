@@ -27,7 +27,7 @@ const {
 			{
 				title && (
 					<div class="mb-4">
-						<h1 class="text-5xl md:text-6xl font-extrabold leading-none tracking-tighter mb-4 font-heading dark:text-gray-200">
+						<h1 class="text-5xl md:text-6xl font-extrabold leading-tight tracking-tighter mb-4 font-heading dark:text-gray-200">
 							<span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-300 to-secondary-500">
 								{title}
 							</span>
@@ -38,30 +38,16 @@ const {
 			}
 
 			<div class="p-6">
-				<code
-					class="w-full text-sm sm:text-base inline-flex text-left items-center space-x-4 bg-gray-800 text-white p-4 pl-6"
-				>
-					<span class="flex gap-4">
-						<span class="shrink-0 text-gray-500"> $</span>
-
-						<span class="flex-1">
-							<span> npm install</span>
-
-							<span class="text-yellow-500"> url-parse serve @node-red/runtime</span>
-						</span>
-					</span>
-				</code>
-
-				<code>
-					<div class="w-full text-sm sm:text-base text-left items-center space-x-4 bg-gray-800 text-white -p-4 pl-6">
-						<span class="text-gray-300">added 176 packages, and audited 177 packages in 16s</span>
+				<div class="w-full overflow-hidden rounded-md font-mono text-sm sm:text-base text-left">
+					<div class="flex gap-4 bg-black text-white p-4 pl-6">
+						<span class="shrink-0 text-gray-500">$</span>
+						<span>npm install <span class="text-yellow-500">url-parse serve @node-red/runtime</span></span>
 					</div>
-					<div
-						class="w-full text-sm sm:text-base text-left items-center space-x-4 bg-gray-800 text-white -p-4 pb-4 pl-6"
-					>
-						<span class="text-red-700">12 high<span class="text-gray-300"> severity vulnerabilities</span></span>
+					<div class="bg-gray-800 text-gray-300 p-4 pl-6">
+						<p>added 176 packages, and audited 177 packages in 16s</p>
+						<p><span class="text-red-700">12 high</span> severity vulnerabilities</p>
 					</div>
-				</code>
+				</div>
 
 				<p class="mt-2 text-lg font-normal text-gray-500 lg:text-xl sm:px-16 xl:px-32 dark:text-gray-400">
 					Don't take security vulnerabilities for granted.
