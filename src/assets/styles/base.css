@@ -1,6 +1,11 @@
 @import 'tailwindcss';
 @import 'flowbite/src/themes/default';
 
+/* Flowbite's theme sets --leading-none to 1px, which collapses every `leading-none` heading */
+@theme {
+	--leading-none: 1;
+}
+
 @config '../../../tailwind.config.mjs';
 
 @plugin '@tailwindcss/typography';
