@@ -18,6 +18,8 @@ const {
 
 	ogTitle = title,
 	ogType = 'website',
+
+	jsonLd,
 } = Astro.props;
 
 let { image } = Astro.props;
@@ -147,6 +149,8 @@ if (post && post.pubDate) {
 		]
 	}}
 />
+
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
 <Fonts />
 

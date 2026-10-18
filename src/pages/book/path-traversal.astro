@@ -2,6 +2,8 @@
 import { STORE, buildBookPricing} from '~/config.mjs';
 
 import { getCanonical } from '~/utils/permalinks';
+import { bookJsonLd } from '~/utils/structured-data';
+import Breadcrumbs from '~/components/atoms/Breadcrumbs.astro';
 import Layout from '~/layouts/BooksLayout.astro';
 import Hero from '~/components/widgets/PathTraversal/BooksHero.astro';
 import BookAuthor from '~/components/widgets/CommandInjection/BookAuthor.astro';
@@ -19,8 +21,8 @@ import BookModules from '~/components/widgets/PathTraversal/BookModules.astro';
 import ogImage from '~/assets/images/path-traversal-book-og-v1.png';
 
 const meta = {
-	title: 'Node.js Secure Coding: Prevention and Exploitation of Path Traversal Vulnerabilities',
-	description: `Discover the best practices for Node.js security and secure coding. Learn how to identify and prevent path traversal and directory traversal vulnerabilities with expert Liran Tal.`,
+	title: 'Node.js Secure Coding: Path Traversal Vulnerabilities',
+	description: `Learn how to identify, exploit, and prevent path traversal and directory traversal vulnerabilities in Node.js with secure coding expert Liran Tal.`,
 	canonical: getCanonical(Astro.url.pathname),
 	image: ogImage,
 };
@@ -29,11 +31,27 @@ const discountCode = Astro.url.searchParams.get('discount_code') || 'default';
 const bundlePricing = buildBookPricing({discountCode: '', bookId: 'bundle'});
 const PathTraversalPricing = buildBookPricing({discountCode, bookId: 'PathTraversal'});
 
+const jsonLd = bookJsonLd({
+	name: 'Node.js Secure Coding: Prevention and Exploitation of Path Traversal Vulnerabilities',
+	description: meta.description,
+	url: meta.canonical,
+	image: '/images/book/book-path-traversal-cover-light.png',
+	price: PathTraversalPricing.priceAfterDiscount,
+});
+
+const breadcrumbs = [
+	{ name: 'Home', href: '/' },
+	{ name: 'Books', href: '/books' },
+	{ name: 'Path Traversal', href: Astro.url.pathname },
+];
+
 // This page route is rendered on-demand on the server
 export const prerender = false
 ---
 
-<Layout {meta}>
+<Layout meta={{ ...meta, jsonLd }}>
+	<Breadcrumbs items={breadcrumbs} />
+
 	<Hero
 		title="Node.js Secure Coding:"
 		subtitle="Prevention and Exploitation of Path Traversal Vulnerabilities"

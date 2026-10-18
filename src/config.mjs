@@ -280,7 +280,7 @@ export const SITE = {
 
 	title: 'Node.js Security starts with Node.js Secure Coding',
 	description:
-		'Master hands-on Node.js security with Node.js Secure Coding education and learn how to defend against JavaScript Command Injection vulnerabilities and gain backend development skills to exploit and prevent Path Traversal attacks by reviewing real-world vulnerable npm packages and insecure code.',
+		'Hands-on Node.js security books: learn to find, exploit, and fix command injection, path traversal, and code injection in real-world vulnerable npm packages.',
 };
 
 export const BLOG = {

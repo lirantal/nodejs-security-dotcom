@@ -6,6 +6,6 @@ import Error404 from '~/components/widgets/Error404.astro';
 const title = `Error 404 — ${SITE.name}`;
 ---
 
-<Layout meta={{ title }}>
+<Layout meta={{ title, noindex: true }}>
 	<Error404 />
 </Layout>
