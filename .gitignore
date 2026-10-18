@@ -25,3 +25,6 @@ pnpm-debug.log*
 # Ignore Vercel directory
 .vercel
 .qodo
+
+# Amp orb generated portal links
+.amp/portals/*

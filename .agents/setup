@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Amp orb setup: runs once per fresh orb (and again on stale snapshots).
+# Must stay non-interactive, idempotent, and fast on a warm filesystem.
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+# package.json requires npm >= 11.10.0 and .npmrc sets engine-strict=true
+# (and uses min-release-age, an npm 11.10+ setting).
+NPM_VERSION="11.21.1"
+
+step() {
+	local name="$1"
+	shift
+	echo "==> ${name}"
+	local start=$SECONDS
+	"$@"
+	echo "<== ${name} ($((SECONDS - start))s)"
+}
+
+ensure_npm() {
+	if [[ "$(npm --version)" == "${NPM_VERSION}" ]]; then
+		echo "npm ${NPM_VERSION} already installed"
+		return
+	fi
+	# Run outside the repo so its .npmrc (engine-strict) does not block the upgrade.
+	(cd "$HOME" && npm install --global --no-fund --no-audit "npm@${NPM_VERSION}")
+	hash -r
+}
+
+install_deps() {
+	# npm ci always wipes node_modules (~30s even with a warm cache), so skip it when
+	# a restored snapshot already installed this exact lockfile with this toolchain.
+	local stamp_file=node_modules/.orb-setup-stamp stamp
+	stamp="$(node --version) npm-$(npm --version) $(sha256sum package-lock.json | cut -d' ' -f1)"
+	if [[ -f "${stamp_file}" && "$(cat "${stamp_file}")" == "${stamp}" ]]; then
+		echo "node_modules already matches package-lock.json"
+		return
+	fi
+	npm ci --no-fund --no-audit --prefer-offline
+	echo "${stamp}" >"${stamp_file}"
+}
+
+step "node $(node --version)" true
+step "ensure npm ${NPM_VERSION}" ensure_npm
+step "install dependencies" install_deps
