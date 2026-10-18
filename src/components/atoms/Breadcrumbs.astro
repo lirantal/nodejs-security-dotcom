@@ -1,0 +1,42 @@
+---
+import { toAbsoluteUrl } from '~/utils/structured-data';
+
+export interface Props {
+	items: { name: string; href: string }[];
+}
+
+const { items } = Astro.props;
+
+const breadcrumbJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: items.map((item, index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		name: item.name,
+		item: toAbsoluteUrl(item.href),
+	})),
+};
+---
+
+<nav aria-label="Breadcrumb" class="max-w-6xl mx-auto px-3 md:px-4 pt-4 text-sm text-gray-500 dark:text-gray-400">
+	<ol class="flex flex-wrap items-center gap-2">
+		{
+			items.map((item, index) => (
+				<li class="flex items-center gap-2">
+					{index > 0 && <span aria-hidden="true">/</span>}
+					{index < items.length - 1 ? (
+						<a href={item.href} class="hover:text-gray-900 hover:underline dark:hover:text-white">
+							{item.name}
+						</a>
+					) : (
+						<span aria-current="page" class="text-gray-700 dark:text-gray-200">
+							{item.name}
+						</span>
+					)}
+				</li>
+			))
+		}
+	</ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />

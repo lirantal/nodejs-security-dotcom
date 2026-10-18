@@ -2,6 +2,8 @@
 import { STORE, buildBookPricing} from '~/config.mjs';
 
 import { getCanonical } from '~/utils/permalinks';
+import { bookJsonLd } from '~/utils/structured-data';
+import Breadcrumbs from '~/components/atoms/Breadcrumbs.astro';
 import Layout from '~/layouts/BooksLayout.astro';
 import Hero from '~/components/widgets/EssentialNodejsSecurity/Hero.astro';
 import BookAuthor from '~/components/widgets/CommandInjection/BookAuthor.astro';
@@ -33,11 +35,27 @@ discountCode = Astro.url.searchParams.get('discount_code') || 'default';
 const CommandInjectionPricing = buildBookPricing({discountCode, bookId: 'CommandInjection'});
 const PathTraversalPricing = buildBookPricing({discountCode, bookId: 'PathTraversal'});
 
+const jsonLd = bookJsonLd({
+	name: 'Essential Node.js Security for Express Web Applications',
+	description: meta.description,
+	url: meta.canonical,
+	image: '/images/book/essential-nodejs-security-2020-book-cover.png',
+	price: bookPricing.priceAfterDiscount,
+});
+
+const breadcrumbs = [
+	{ name: 'Home', href: '/' },
+	{ name: 'Books', href: '/books' },
+	{ name: 'Essential Node.js Security', href: Astro.url.pathname },
+];
+
 // This page route is rendered on-demand on the server
 export const prerender = false
 ---
 
-<Layout {meta}>
+<Layout meta={{ ...meta, jsonLd }}>
+	<Breadcrumbs items={breadcrumbs} />
+
 	<Hero
 		title="Essential Node.js Security"
 		subtitle="for Express Web Applications"

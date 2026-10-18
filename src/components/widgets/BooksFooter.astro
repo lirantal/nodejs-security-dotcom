@@ -84,7 +84,8 @@ const currentYear = new Date().getFullYear();
 
 <footer class:list={['border-t border-gray-200 dark:border-slate-800', bg]}>
 	<div class="max-w-6xl mx-auto px-4 sm:px-6">
-		<div class="grid grid-cols-4 gap-4 gap-y-8 sm:gap-8 py-8 md:py-12 mb-2">
+		<!-- Below sm the link groups stack and each link gets a 44px touch target -->
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 gap-y-8 sm:gap-8 py-8 md:py-12 mb-2 max-sm:[&_li]:mb-0 max-sm:[&_li_a]:inline-flex max-sm:[&_li_a]:min-h-11 max-sm:[&_li_a]:items-center">
 			<div>
 				<a class="inline-block font-bold text-xl" href={getHomePermalink()}>Liran Tal</a>
 

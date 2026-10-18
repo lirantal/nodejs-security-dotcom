@@ -27,8 +27,8 @@ import Value from '~/components/widgets/Value.astro';
 import ogImage from '~/assets/images/security-training-og-v1.png';
 
 const meta = {
-	title: 'Node.js Secure Coding: Defending Against Command Injection Vulnerabilities',
-	description: `Discover the best practices for Node.js security and secure coding. Learn how to identify and prevent command injection vulnerabilities with expert Liran Tal.`,
+	title: 'Node.js Security Training for Development Teams',
+	description: `Node.js secure coding training for engineering teams: book licenses, an expert session with Liran Tal, and quizzes to level up your developers' security skills.`,
 	canonical: getCanonical(Astro.url.pathname),
 	image: ogImage,
 };
@@ -132,10 +132,32 @@ const meta = {
 					Note that many of the book chapters and headlines were removed or redacted in this freely available public
 					book preview version.
 				</p>
-				<div class="flex flex-col items-center mr-4 mt-8">
-					<object data="/nodejs-secure-coding-book-preview.pdf" type="application/pdf" width="600" height="800">
+				<div class="flex flex-col items-center mt-8">
+					<!-- #view=FitH asks the browser's PDF viewer to fit the page to the frame width -->
+					<object
+						data="/nodejs-secure-coding-book-preview.pdf#view=FitH"
+						type="application/pdf"
+						class="w-full max-w-[600px] h-[70vh] md:h-[800px]"
+					>
 						<a href="/nodejs-secure-coding-book-preview.pdf">Node.js Secure Coding book preview PDF</a>
 					</object>
+					<div class="mt-4 flex flex-wrap justify-center gap-3">
+						<a
+							href="/nodejs-secure-coding-book-preview.pdf"
+							target="_blank"
+							rel="noopener"
+							class="inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700"
+						>
+							Open full screen
+						</a>
+						<a
+							href="/nodejs-secure-coding-book-preview.pdf"
+							download
+							class="inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-medium text-gray-900 bg-gray-100 hover:bg-gray-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-300 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600"
+						>
+							Download PDF
+						</a>
+					</div>
 				</div>
 			</div>
 		</div>
