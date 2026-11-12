@@ -7,7 +7,7 @@
 - No earlier migration branch, PR, handoff, AGENTS.md, or Cloudflare configuration was found.
 - Authorized target: account **named `default`**. Verified account ID: `72bac654168b15b354744bf1e8b6762f`; verified zone ID: `0f51b3ad1a944775176101bc121c1762`. OAuth and exact account listing succeeded on 2026-11-12. The CLI auth profile also being named default does not identify that account.
 - Migrate website apex and www, subject to fresh DNS/provider inventory. Retain every other hostname, mail record, TXT record, and external service. No production domains are configured in the Worker.
-- Gate: show the exact deployed Git/PR preview and results for user acceptance before production DNS or domain binding changes. No preview acceptance has occurred.
+- Preview accepted by the user on 2026-11-12, with authorization to deploy after their merge. PR #30 merged as `f95d40876a2fb3ae30ecd7fb61df3de0155f9f37`. Apex/www now serve the verified main Worker; final source persistence is the cutover follow-up PR. Historical pre-acceptance observations below are retained as history, not current blockers.
 
 ## Runtime and architecture
 
@@ -86,8 +86,8 @@ Remaining checklist (earlier prerequisites now partly completed):
 | Video range/playback | Passed on immutable preview: R2 full/HEAD/ranges/validators and actual decoded MP4 playback/seek |
 | Native Git/PR preview deployment | Passed: exact app SHA, build/deployment and immutable URL recorded below |
 | Deployed HTTP/browser/video checks | Passed for the enumerated checks below; external-provider limits remain explicit |
-| User preview acceptance | Pending; no cutover authorized yet |
-| Production DNS/cutover | Not performed; acceptance gate pending |
+| User preview acceptance | Accepted; user merged PR #30 and authorized deployment |
+| Production DNS/cutover | Applied for exact apex/www names; scoped audit passed with no unexpected changes |
 
 Update this table with exact source SHA/build/version/immutable URL after verification. Do not present local checks as deployed evidence.
 
@@ -134,3 +134,18 @@ OAuth and SCM connection completed. No further setup action is currently needed 
 - Cloudflare zone now reports **active**, assigned nameservers izabella/nolan. Fresh six-record comparison at `/workspace/work/dns-after-preview.json` matched the before-preview snapshot for IDs, names, types, content, TTL, proxy flags, priorities, settings, comments and tags. No website/mail/verification DNS changes. Scoped Worker custom-domain listing returned no domains.
 - Fresh apex/www responses at 19:47 UTC remain Vercel 402 DEPLOYMENT_DISABLED (now through the existing Cloudflare DNS proxy). Vercel is **not** usable rollback. Main Cloudflare deployment, production domain bindings, known-good production Worker version, and scoped cutover snapshot remain future work after user acceptance.
 - The user has not accepted the preview. Next manual action: review the immutable URL and explicitly accept it (or report issues). No further OAuth or SCM setup is needed. Documentation-only follow-up builds do not change the tested application/media; inspect their source/build result before main merge and smoke-test the exact main deployment before domains.
+
+## Production cutover — 2026-11-12
+
+- User accepted the tested preview and instructed deployment after merging PR #30. Main source `f95d40876a2fb3ae30ecd7fb61df3de0155f9f37` triggered native push build `b4a4512b-f56d-4975-83a9-e4eeff9fdf98`, which passed.
+- Initial verified production Worker version: `923ad09f-2392-4b43-9a10-8b3a6b773fe2`; deployment `b46708ce-c697-4fcd-9a15-f6001ffd9fb8`. Keep this real production version as a recovery point. It uses the app's existing private R2 bucket and has no preview-only state.
+- Main workers.dev smoke passed HTML, SSR discount, cache, learning page, legacy redirect/query, true 404 and video range before custom domains were attached. Vercel was freshly rechecked at 20:33 UTC and still returned 402 DEPLOYMENT_DISABLED. The user's deployment instruction followed disclosure that Vercel rollback is unavailable.
+- Fresh private snapshots: `/workspace/work/cutover/` contains full DNS, domain bindings, routes, relevant zone settings, Page Rules, rulesets, production deployments, exact scoped website restoration JSON, and each attachment response. This directory is disposable operational evidence; retain it privately before ending the environment if long-term access is needed.
+- Zone routes and Page Rules were empty; no non-managed zone rulesets were present. Existing SSL, cache, browser TTL, HTTPS rewrite, email obfuscation and security-header settings were read and preserved.
+- The domain API reported 100117 for each existing website record. Immediately re-read and compared the exact reviewed record, removed only apex A `76.76.21.21` and www CNAME `cname.vercel-dns.com`, then attached each hostname to this Worker, production enabled and custom-domain previews disabled. Apex was verified healthy before replacing www.
+- Binding IDs: apex `19cd15423bf79d32a43fa1454ca97e49045b1378`; www `c184def7da4ca96a45527ab0bf7fbbba3df92b51`. Cloudflare replaced the website records with managed proxied AAAA `100::` records. No mail or TXT records were removed or changed.
+- The skill's offline DNS auditor passed, permitting only apex A/AAAA and www CNAME/AAAA pairs; no unexpected differences. All four TXT verification records remain unchanged. No wildcard routes/domains or registrar changes.
+- Both website hosts serve the original app with canonical URLs pointing to **https://www.nodejs-security.com**, as configured in `SITE.origin`. Do not invert this canonical preference or invent a new hostname redirect during rollback. Existing `/business` and `/enterprise` redirects retain path/query behavior.
+- Source follow-up declares exactly both production domains, keeps preview URLs enabled, and disables the temporary parent workers.dev endpoint after checks. It preserves Vercel's observed HSTS `max-age=63072000` only on these two website hosts, through static headers and the routing Worker; shared zone settings and unrelated subdomains stay untouched.
+- Source follow-up must pass its normal CI/preview checks and merge without bypassing repository protections. Verify its ordinary Git-triggered main deployment retains both domains, disables the temporary endpoint, preserves preview access and passes the relevant production smoke/DNS audit before reporting the workflow complete.
+- Full rollback instructions: `docs/CLOUDFLARE_ROLLBACK.md`. Retain Vercel project/source during observation, but do not route users to the disabled Vercel origin. The separately hosted embedded game remains a provider outage outside this migration.
