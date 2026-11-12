@@ -148,36 +148,37 @@ export const STORE = {
 		// },
 	},
 
+	// Native store URLs avoid the custom-domain flow resuming a previous product checkout.
 	bundle: {
-		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/81459955-5d6f-4f83-a863-02591d4ca182',
+		linkBuy: 'https://nodejs-security.lemonsqueezy.com/buy/81459955-5d6f-4f83-a863-02591d4ca182',
 	},
 
 	bunSecurityGuide: {
-		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/dba4ee4f-7087-4fe0-a44b-f617d24464e7',
+		linkBuy: 'https://nodejs-security.lemonsqueezy.com/buy/dba4ee4f-7087-4fe0-a44b-f617d24464e7',
 		// linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/b17bc918-b65c-42c1-ac4a-7f8b407a028d?checkout%5Bdiscount_code%5D=UXMZY3MA',
 	},
 
 	CommandInjection: {
 		// buyLink:
 		// 	'https://nodejs-secure-coding.lirantal.com/checkout/buy/6ee5f646-a6fc-4d6e-bda4-7ebbe26aea41?checkout%5Bdiscount_code%5D=E3MZY0OA',
-		sampleBookLink: 'https://nodejs-secure-coding.lirantal.com/buy/a327f061-56fe-48c7-96cd-eb6728b48f2a',
-		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/eb07c29f-8b67-42b7-a604-4289026c7265',
+		sampleBookLink: 'https://nodejs-security.lemonsqueezy.com/buy/a327f061-56fe-48c7-96cd-eb6728b48f2a',
+		linkBuy: 'https://nodejs-security.lemonsqueezy.com/buy/eb07c29f-8b67-42b7-a604-4289026c7265',
 	},
 
 	PathTraversal: {
-		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/4e558207-a427-4a64-ac23-f67a2cdce5d0',
+		linkBuy: 'https://nodejs-security.lemonsqueezy.com/buy/4e558207-a427-4a64-ac23-f67a2cdce5d0',
 	},
 
 	CodeInjection: {
-		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/6d360ff1-dd31-492c-82e6-b6c169208126',
+		linkBuy: 'https://nodejs-security.lemonsqueezy.com/buy/6d360ff1-dd31-492c-82e6-b6c169208126',
 	},
 
 	EssentialNodejsSecurity: {
-		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/5d5975e1-4481-40a5-b180-de154cc865b0',
+		linkBuy: 'https://nodejs-security.lemonsqueezy.com/buy/5d5975e1-4481-40a5-b180-de154cc865b0',
 	},
 
 	WebSecurityHeaders: {
-		linkBuy: 'https://nodejs-secure-coding.lirantal.com/buy/3e91088f-cbb8-41a0-9c3a-5d60233f6f7b',
+		linkBuy: 'https://nodejs-security.lemonsqueezy.com/buy/3e91088f-cbb8-41a0-9c3a-5d60233f6f7b',
 	},
 
 	plan1BuyLink: 'https://nodejs-security.lemonsqueezy.com/checkout/buy/c8e9b3ec-c540-4723-bb18-5514a2c9f53f',
