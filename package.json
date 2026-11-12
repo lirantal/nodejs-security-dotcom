@@ -11,9 +11,16 @@
     "astro": "astro",
     "format": "prettier -w .",
     "lint:eslint": "eslint .",
-    "subfont": "subfont -ir --no-fallbacks --silent --root dist"
+    "subfont": "subfont -ir --no-fallbacks --silent --root dist",
+    "build:cloudflare": "ASTRO_DEPLOY_TARGET=cloudflare astro build",
+    "cf:install": "npm ci --prefix cloudflare",
+    "cf:build": "cd cloudflare && ./node_modules/.bin/cf build",
+    "cf:preview": "node scripts/require-cloudflare-account.mjs && cd cloudflare && ./node_modules/.bin/cf previews deploy",
+    "cf:deploy": "node scripts/require-cloudflare-account.mjs && cd cloudflare && ./node_modules/.bin/cf deploy",
+    "check:cloudflare": "node scripts/check-cloudflare.mjs"
   },
   "devDependencies": {
+    "@astrojs/cloudflare": "13.1.2",
     "@astrojs/mdx": "5.0.3",
     "@astrojs/partytown": "^2.1.7",
     "@astrojs/rss": "^4.0.18",

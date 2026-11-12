@@ -1,0 +1,98 @@
+# nodejs-security.com: Vercel to Cloudflare
+
+## Current state — 2026-11-12
+
+- Repository: https://github.com/lirantal/nodejs-security-dotcom (private).
+- Starting main: `dd3c864d8e9292c9b566e81eafc0ed44f9e9aaeb`; migration branch: `migration/cloudflare`.
+- No earlier migration branch, PR, handoff, AGENTS.md, or Cloudflare configuration was found.
+- Authorized target: account **named `default`**. Account ID and zone ID remain **unverified** pending OAuth login. The CLI auth profile also being named default does not identify that account.
+- Migrate website apex and www, subject to fresh DNS/provider inventory. Retain every other hostname, mail record, TXT record, and external service. No production domains are configured in the Worker.
+- Gate: show the exact deployed Git/PR preview and results for user acceptance before production DNS or domain binding changes. No preview acceptance has occurred.
+
+## Runtime and architecture
+
+Astro 6.1.0 has static output plus five on-demand pages: `/books`, `/book/code-injection`, `/book/command-injection`, `/book/path-traversal`, `/book/essential-nodejs-security`. These read `discount_code` at request time and render checkout links/prices. A static export would change behavior.
+
+Use Astro's Cloudflare Workers adapter 13.1.2, prerender static content in Node, build images at compile time, preserve SSR for those five pages, and serve assets through ASSETS. Adapter 13.4.0 advertised Astro 6 compatibility but required an Astro export absent from 6.1.0; it was rejected after an actual build failure. Compatibility date 2026-10-01 is supported by the installed workerd binary. No database, authentication, session use, queue, cron, webhook, or production background consumer was found. An explicit unused memory session driver prevents the adapter from provisioning an unnecessary KV namespace; adding sessions later requires a durable session design.
+
+Preserve existing PostHog analytics and checkout destinations. The separately hosted embedded game `vulnerable-or-not.vercel.app` is retained and excluded from this migration; its fresh origin response on 2026-11-12 18:57 UTC was also HTTP 402 DEPLOYMENT_DISABLED. Website migration alone cannot repair that external app. No replacement tracking beacon, vendor changes, or purchases are authorized. Existing public `.mov` media remains within asset limits. Local cf asset serving returned full HTTP 200 to a middle-byte Range request and Chromium did not decode metadata from the video/quicktime source (readyState 0). Playback/seeking is not verified. Check actual deployed behavior; if ranges fail remotely, provision only an app-specific media bucket and implement streaming/ranges before acceptance. Do not mark this passed or silently remove the media.
+
+The path-traversal page uses server-side syntax highlighting. Local runtime tests discovered that a string theme name was unavailable in the Worker. Explicitly importing the identical Shiki theme keeps the design while registering it in the SSR bundle. Retest actual bodies, not just statuses.
+
+## Reproducible commands
+
+Use Node >=24 and npm >=11.10; validated environment Node 24.22.1 and npm 11.21.1 (task tooling). Preserve the committed root and cloudflare lockfiles and `.npmrc`: lifecycle scripts disabled, Git dependencies disabled, 30-day minimum package age, strict engines.
+
+```sh
+npm ci --no-audit --no-fund
+npm run cf:install
+npm run build:cloudflare
+npm run cf:build
+(cd cloudflare && ./node_modules/.bin/cf dev)
+npm run check:cloudflare
+```
+
+`build:cloudflare` includes Astro, MDX, social images, image optimization, sitemap, Starlight/Pagefind, and assets. `cf:build` bundles the resulting server and static files from an isolated tooling directory, avoiding cf framework autodetection changing the Astro project. The cf CLI is pinned to beta.16 because beta.30 is younger than the repository's minimum package age. Wrangler is pinned to 4.150.0 in that tooling directory. Root `npm run build` retains the Vercel adapter, configuration and copy plugin for rollback.
+
+Cloudflare commands which contact remote endpoints may need `NODE_USE_ENV_PROXY=1` with inherited proxy/CA settings. Never disable TLS verification or bypass a denied destination.
+
+## HTTP contract and checks
+
+- Preserve configured COEP credentialless, COOP same-origin, CORP cross-origin on static and SSR responses.
+- Preserve `/business` and `/enterprise` redirects to `/security-training`; verify query strings.
+- Preserve no-trailing-slash URLs, canonical domain metadata, RSS, sitemaps, generated social cards, true 404, game hydration, newsletter and Starlight search.
+- Discount-sensitive responses use private/no-store. Alternate ordinary and discounted requests and verify bodies, prices/links, HEAD and cache isolation.
+- Workers preview endpoints must be noindex; production must remain indexable.
+- HTTP regression command: `npm run check:cloudflare -- https://EXACT-PREVIEW`.
+- Browser checks: responsive navigation/theme, book hint toggle, games, real Starlight search, image/checkout links, media metadata/play/seek. Never make purchases or submit third-party forms.
+- `.github/workflows/cloudflare-checks.yml` builds and runs the local HTTP suite on PRs and main/migration pushes. This workflow alone does **not** deploy previews.
+
+## Environment and access
+
+Selected environment `ccarenv_b64_Y2NhcmVudl8wODVkN2YwMzdkYTg4MTkxYWE0OTBkNTI5ZjJiM2U3ZQ`, observed revision 1, current readiness running/connected, network policy enforced. Cloudflare, GitHub, apex/www, workers.dev, Vercel and api.fontsource.org are permitted. Fresh GitHub authentication and repository read succeeded. Cloudflare CLI initially reported unauthenticated; device OAuth requires user completion. No API tokens are requested in chat or committed.
+
+At 2026-11-12 18:46 UTC, both apex and www returned origin HTTP 402 with `x-vercel-error: DEPLOYMENT_DISABLED`. Proxy CONNECT succeeded. This prevents production behavior comparison and makes Vercel DNS rollback unusable until provider availability is restored. The Vercel project ID/aliases still need provider-side verification.
+
+## Asset evidence
+
+First complete build produced 1,010 static assets and Pagefind indexed 274 HTML documents. Largest asset: `images/blog/mastra-cve-information-exposure1.mov`, 11,738,882 bytes. No file exceeded 25 MiB; count is below the free-plan 20,000 limit. Limits retrieved 2026-11-12 from https://developers.cloudflare.com/workers/platform/limits/ (the old static-assets/platform/limits URL returned 404). Actual account plan remains unverified.
+
+## Scoped resources and Git/PR previews — pending
+
+No resources have been provisioned. After OAuth:
+
+1. List accounts by the exact name default; record the verified ID and explicitly pin it for every account command/deployment. Do not borrow the account ID from the personal-site case study.
+2. Inventory this zone's current records and Vercel project, aliases and branches. Preserve mail and unrelated origins. The user is independently changing registrar nameservers; that does not authorize website DNS cutover.
+3. Verify the generated Worker and cf build locally, create only this app's parent Worker, resolve its actual primary tag, and inspect existing GitHub installation/repository grants.
+4. Configure native Cloudflare Workers Builds against this repository, main as production branch, previews enabled for migration and PR events, root `/`, full build command `npm ci --no-audit --no-fund && npm run cf:install && npm run build:cloudflare`, production deploy `npm run cf:deploy`, preview deploy `npm run cf:preview`. Confirm exact current command schemas and managed build-token mechanism before applying. Set Node 24 and npm 11.21.1, plus the verified account ID, in both environments.
+5. Trigger a real branch/PR push, inspect build/check logs, match the source SHA, collect the immutable preview URL and verify fresh access. A manual upload or local CI pass does not prove Git integration.
+6. Verify whether any bot/schedule refresh exists provider-side; none was found in repository workflows. Record native event behavior rather than assuming GitHub token recursion rules.
+
+## Acceptance evidence
+
+| Check | Result |
+| --- | --- |
+| Fresh source/main/PR inventory | Passed; main matched checkout, no prior migration PR |
+| Full Astro Cloudflare build | Passed after explicit theme registration; static/SSR bundles and all generation stages completed |
+| cf delegated build | Passed for final server and assets, no remote deployment |
+| Static asset count/size audit | Passed |
+| Local SSR HTTP suite | Passed after theme fix: all five SSR routes with default/unknown/known discount sequences and HEAD, redirects/query, headers, true 404, feeds, sitemap, learning pages and games |
+| Local Chromium | Passed: homepage/title, book hint interaction, Starlight search returned five results, bingo hydrated; mobile homepage width 390/390, no page errors |
+| Preview indexing header | Passed locally for both static HTML and SSR with a workers.dev Host; requires deployed recheck |
+| MOV media range/playback | Unresolved: local asset response ignored Range (200); Chromium metadata did not load; remote verification and potentially app-specific object storage remain |
+| Deployed preview, browser acceptance, Git event-to-preview | Blocked pending Cloudflare authentication/setup |
+| Production DNS/cutover | Not performed; acceptance gate pending |
+
+Update this table with exact source SHA/build/version/immutable URL after verification. Do not present local checks as deployed evidence.
+
+## Cutover and realistic rollback
+
+Before any mutation, read the migration skill's cutover-and-rollback reference. Capture a fresh private full DNS/domain/route/rule snapshot, re-read exact website A/AAAA/CNAME records, record only approved name/type pairs, and apply bindings only after user preview acceptance and main deployment smoke tests. Preserve MX/TXT and all unrelated records, including records sharing the apex. No wildcard routes. Audit before/after snapshots with the skill's offline DNS auditor.
+
+Recheck Vercel availability immediately before cutover. Retained source/project is not working rollback while DEPLOYMENT_DISABLED remains. Resolve provider restrictions or obtain informed authorization for a Cloudflare-only recovery path; keep a verified known-good Worker version once available. Save an exact scoped restoration record, never restore the whole zone or intentionally retired records.
+
+After cutover, persist approved bindings in Git, verify a normal Git-triggered production build retains them, test apex/www HTTPS and redirects/query, indexing, headers, search, errors, SSR discounts, and media; compare all DNS records. Leave Vercel and known-good Worker versions during observation.
+
+## Current user action
+
+Complete a fresh Cloudflare device OAuth request when supplied. Once a real deployed preview passes, review that URL and explicitly accept it before production cutover. No migration DNS action has been taken by the agent.
