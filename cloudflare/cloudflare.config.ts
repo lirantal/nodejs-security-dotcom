@@ -14,7 +14,8 @@ export default defineConfig(({ isPreview }) => ({
     env: { ASSETS: bindings.assets(), MEDIA: bindings.r2({ name: 'nodejs-security-dotcom-media' }) },
     assets: {
       htmlHandling: 'drop-trailing-slash', notFoundHandling: 'none',
-      runWorkerFirst: ['/images/blog/mastra-cve-information-exposure1.mov', '/images/blog/mastra-cve-information-exposure1.mp4'],
+      // Upgrade HTTP before either static assets or SSR; ASSETS fetches do not recurse.
+      runWorkerFirst: true,
     },
     // Production hosts are explicit; branch previews stay on workers.dev.
   },

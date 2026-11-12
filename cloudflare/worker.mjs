@@ -1,9 +1,12 @@
 import astro from '../dist/server/entry.mjs';
 import media from './media-manifest.json' with { type: 'json' };
 import { serveMedia } from './media.mjs';
+import { upgradeWebsiteHttps } from './https-policy.mjs';
 
 export default {
   async fetch(request, env, context) {
+    const redirect = upgradeWebsiteHttps(request);
+    if (redirect) return redirect;
     const url = new URL(request.url);
     const entry = media[url.pathname];
     const response = entry
