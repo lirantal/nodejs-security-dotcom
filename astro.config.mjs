@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import partytown from '@astrojs/partytown';
 import { SITE } from './src/config.mjs';
+import redirects from './data/redirects.json' with { type: 'json' };
 import mdx from '@astrojs/mdx';
 import solid from '@astrojs/solid-js';
 import remarkToc from 'remark-toc';
@@ -36,10 +37,7 @@ export default defineConfig({
 	// No routes use sessions. Avoid provisioning an unused KV namespace.
 	...(isCloudflare ? { session: { driver: { entrypoint: 'unstorage/drivers/memory' } } } : {}),
 	trailingSlash: 'never',
-	redirects: {
-		'/business': '/security-training',
-		'/enterprise': '/security-training',
-	},
+	redirects,
 	integrations: [
 		sitemap({
 			changefreq: 'daily',

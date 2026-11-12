@@ -37,6 +37,12 @@ for (const path of ['/business?test=1', '/enterprise?test=1']) {
   assert.equal(new URL(response.headers.get('location'), base).search, '?test=1');
   console.log(`301 ${path}`);
 }
+for (const [path, target] of [['/index.html?x=1', '/?x=1'], ['/learn/index.html?x=1', '/learn?x=1'], ['/learn/?x=1', '/learn?x=1']]) {
+  const response = await fetch(new URL(path, base), { redirect: 'manual' });
+  assert.equal(response.status, 307, path);
+  const location = new URL(response.headers.get('location'), base);
+  assert.equal(location.pathname + location.search, target);
+}
 await check('/migration-route-that-does-not-exist', 404);
 for (const path of ['/rss.xml', '/sitemap-index.xml', '/learn', '/games/bingo', '/games/vulnerable-or-not', '/newsletter']) await check(path);
 console.log('HTTP contract checks passed. Browser interactions require separate verification.');
