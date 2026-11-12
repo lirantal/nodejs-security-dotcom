@@ -83,8 +83,10 @@ Remaining checklist (earlier prerequisites now partly completed):
 | Local SSR HTTP suite | Passed after theme fix: all five SSR routes with default/unknown/known discount sequences and HEAD, redirects/query, headers, true 404, feeds, sitemap, learning pages and games |
 | Local Chromium | Passed: homepage/title, book hint interaction, Starlight search returned five results, bingo hydrated; mobile homepage width 390/390, no page errors |
 | Preview indexing header | Passed locally for both static HTML and SSR with a workers.dev Host; requires deployed recheck |
-| Video range/playback | Native/deployed static limitation confirmed; R2 streaming and lossless MP4 implemented, targeted range/validator tests pass; deployed recheck pending |
-| Deployed preview, browser acceptance, Git event-to-preview | Blocked pending Cloudflare authentication/setup |
+| Video range/playback | Passed on immutable preview: R2 full/HEAD/ranges/validators and actual decoded MP4 playback/seek |
+| Native Git/PR preview deployment | Passed: exact app SHA, build/deployment and immutable URL recorded below |
+| Deployed HTTP/browser/video checks | Passed for the enumerated checks below; external-provider limits remain explicit |
+| User preview acceptance | Pending; no cutover authorized yet |
 | Production DNS/cutover | Not performed; acceptance gate pending |
 
 Update this table with exact source SHA/build/version/immutable URL after verification. Do not present local checks as deployed evidence.
@@ -117,3 +119,18 @@ OAuth and SCM connection completed. No further setup action is currently needed 
 - Handler streams full or single byte ranges, supports HEAD, ETag/Last-Modified, conditional requests and If-Range, returns 416 for unsupported multipart/invalid/unsatisfiable ranges, and preserves security/noindex policies. `node --test tests/media.test.mjs` exercises body/range/validator behavior; CI runs it.
 - Article now references a committed H.264 MP4 (42.566667 seconds, 1654×1026), generated without re-encoding: `ffmpeg -nostdin -v error -i public/images/blog/mastra-cve-information-exposure1.mov -map 0:v:0 -c copy -movflags +faststart public/images/blog/mastra-cve-information-exposure1.mp4`. Normal builds do not require ffmpeg. The compressed video packet SHA-256 was identical for both containers: `f9fd2bf127551deb1d2795b746c6035796e18024bb8b2ce3dc318afaab681028`.
 - Original MOV object: 11,738,882 bytes; MP4: 11,735,890 bytes. R2 remains read-only during builds/deployments. Regenerating media requires new object keys and manifest hashes, with prior keys retained for rollback.
+
+## Deployed acceptance evidence — 2026-11-12
+
+- Verified app source: `f8b8eb2d94cd9c78123f582bf15a5b79bed65b1a`.
+- Native Cloudflare build: `aea4137c-38f0-4fa9-8b14-d4594bd3bf94`, `push_event`, branch `migration/cloudflare`, successful. Both GitHub push/PR validation runs passed; provider Vercel check remains account-blocked.
+- Preview deployment: `6ae45a2d-b9b2-4288-b186-94bd9f45a715`.
+- Immutable reviewed/tested URL: https://6ae45a2d-nodejs-security-dotcom.liran-72b.workers.dev
+- Mutable branch URL: https://migration-cloudflare-nodejs-security-dotcom.liran-72b.workers.dev
+- Full deployed HTTP suite passed: all five book SSR routes with ordinary/unknown/known discount requests interleaved, expected checkout codes and canonical URLs, private/no-store, HEAD; homepage, configured security headers, redirects preserving queries, true 404, RSS, sitemap, learn, newsletter and game pages.
+- Chromium passed: homepage/book rendering, path-traversal hint toggle, Pagefind search yielding five results, mobile menu, saved theme after reload, hydrated bingo tile selection/counter, 390px homepage with no horizontal overflow, no page errors during the standard page checks.
+- Both original MOV and new MP4 passed actual R2 HEAD/type/length, initial/middle/suffix ranges (body bytes compared with repository files), 416 unsatisfiable range, ETag 304 and matching If-Range 206. Chromium decoded MP4 metadata (42.566667 seconds, width 1654), played frames and sought to a later point from the article parent page.
+- Separate `vulnerable-or-not.vercel.app` iframe could not load from its parent; direct origin returns 402 DEPLOYMENT_DISABLED. It is a retained, separate app, not a failed migration route. Do not claim that embedded game passes. Third-party analytics/YouTube/provider behavior is not fully attested by these checks; preserve their source and existing privacy behavior, and include them in manual review as relevant.
+- Cloudflare zone now reports **active**, assigned nameservers izabella/nolan. Fresh six-record comparison at `/workspace/work/dns-after-preview.json` matched the before-preview snapshot for IDs, names, types, content, TTL, proxy flags, priorities, settings, comments and tags. No website/mail/verification DNS changes. Scoped Worker custom-domain listing returned no domains.
+- Fresh apex/www responses at 19:47 UTC remain Vercel 402 DEPLOYMENT_DISABLED (now through the existing Cloudflare DNS proxy). Vercel is **not** usable rollback. Main Cloudflare deployment, production domain bindings, known-good production Worker version, and scoped cutover snapshot remain future work after user acceptance.
+- The user has not accepted the preview. Next manual action: review the immutable URL and explicitly accept it (or report issues). No further OAuth or SCM setup is needed. Documentation-only follow-up builds do not change the tested application/media; inspect their source/build result before main merge and smoke-test the exact main deployment before domains.
