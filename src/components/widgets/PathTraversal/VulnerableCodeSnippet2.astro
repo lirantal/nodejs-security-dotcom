@@ -1,5 +1,7 @@
 ---
 import { Code } from 'astro:components';
+// Explicit registration keeps this theme available in the Workers SSR bundle.
+import palenight from 'shiki/themes/material-theme-palenight.mjs';
 ---
 
 <section class="items-center md:w-3/5 px-4 mx-auto flex-col justify-center my-24">
@@ -63,7 +65,7 @@ import { Code } from 'astro:components';
         }
     })
     `}
-            theme="material-theme-palenight"
+            theme={palenight}
             lang="js"
         />
     </div>

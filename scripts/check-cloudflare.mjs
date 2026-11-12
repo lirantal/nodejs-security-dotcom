@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+
+const base = process.argv[2] || 'http://127.0.0.1:8787';
+const policies = {
+  'cross-origin-embedder-policy': 'credentialless',
+  'cross-origin-opener-policy': 'same-origin',
+  'cross-origin-resource-policy': 'cross-origin',
+};
+async function check(path, status = 200, options = {}) {
+  const response = await fetch(new URL(path, base), { redirect: 'manual', signal: AbortSignal.timeout(20000), ...options });
+  assert.equal(response.status, status, `${path}: status`);
+  for (const [key, value] of Object.entries(policies)) {
+    assert.equal(response.headers.get(key), value, `${path}: ${key}`);
+  }
+  console.log(`${response.status} ${options.method || 'GET'} ${path}`);
+  return response;
+}
+const home = await check('/');
+assert.match(await home.text(), /Node\.js/);
+for (const path of ['/books', '/book/code-injection', '/book/command-injection', '/book/path-traversal', '/book/essential-nodejs-security']) {
+  for (const suffix of ['', '?discount_code=MIGRATION_TEST', '?discount_code=A0MZIZMQ', '']) {
+    const response = await check(path + suffix);
+    assert.match(response.headers.get('cache-control'), /no-store/);
+    const html = await response.text();
+    assert.match(html, /checkout/);
+    if (path === '/books' && suffix) assert.ok(html.includes(new URLSearchParams(suffix).get('discount_code')));
+    if (path !== '/books' && suffix.includes('A0MZIZMQ')) assert.match(html, /checkout%5Bdiscount_code%5D=A0MZIZMQ/);
+    assert.match(html, /canonical[^>]+nodejs-security\.com/);
+  }
+  const head = await check(path, 200, { method: 'HEAD' });
+  assert.equal(await head.text(), '');
+}
+for (const path of ['/business?test=1', '/enterprise?test=1']) {
+  const response = await fetch(new URL(path, base), { redirect: 'manual' });
+  assert.equal(response.status, 301);
+  assert.equal(new URL(response.headers.get('location'), base).pathname, '/security-training');
+  assert.equal(new URL(response.headers.get('location'), base).search, '?test=1');
+  console.log(`301 ${path}`);
+}
+await check('/migration-route-that-does-not-exist', 404);
+for (const path of ['/rss.xml', '/sitemap-index.xml', '/learn', '/games/bingo', '/games/vulnerable-or-not', '/newsletter']) await check(path);
+console.log('HTTP contract checks passed. Browser interactions require separate verification.');

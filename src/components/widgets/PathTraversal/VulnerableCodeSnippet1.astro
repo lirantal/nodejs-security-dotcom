@@ -1,5 +1,7 @@
 ---
 import { Code } from 'astro:components';
+// Explicit registration keeps this theme available in the Workers SSR bundle.
+import palenight from 'shiki/themes/material-theme-palenight.mjs';
 
 const codeVulnerable = `    import fs from "node:fs"
     import path from "node:path"
@@ -78,14 +80,14 @@ const codeVulnerableHint = `    import fs from "node:fs"
         <div style="display: block" id="code-snippet-1-vuln">
             <Code
                 code={codeVulnerable}
-                theme="material-theme-palenight"
+                theme={palenight}
                 lang="js"
             />
         </div>
         <div style="display: none" id="code-snippet-1-hint">
             <Code
                 code={codeVulnerableHint}
-                theme="material-theme-palenight"
+                theme={palenight}
                 lang="js"
             />
         </div>

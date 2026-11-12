@@ -10,6 +10,9 @@ import solid from '@astrojs/solid-js';
 import remarkToc from 'remark-toc';
 import { remarkReadingTime } from './src/utils/remark-frontmatter-extensions.mjs';
 import vercel from '@astrojs/vercel';
+import cloudflare from '@astrojs/cloudflare';
+
+const isCloudflare = process.env.ASTRO_DEPLOY_TARGET === 'cloudflare';
 import vue from '@astrojs/vue';
 import AutoImport from 'astro-auto-import';
 import icon from 'astro-icon';
@@ -27,7 +30,11 @@ export default defineConfig({
 	site: SITE.origin,
 	base: SITE.basePathname,
 	output: 'static',
-	adapter: vercel(),
+	adapter: isCloudflare
+		? cloudflare({ imageService: 'compile', prerenderEnvironment: 'node' })
+		: vercel(),
+	// No routes use sessions. Avoid provisioning an unused KV namespace.
+	...(isCloudflare ? { session: { driver: { entrypoint: 'unstorage/drivers/memory' } } } : {}),
 	trailingSlash: 'never',
 	redirects: {
 		'/business': '/security-training',
@@ -99,7 +106,7 @@ export default defineConfig({
 				],
 			},
 		}),
-		CopyFilesPlugin(),
+		...(!isCloudflare ? [CopyFilesPlugin()] : []),
 	],
 
 	vite: {
