@@ -5,3 +5,10 @@
 
 https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex, nofollow
+
+# Preserve the Vercel HTTPS policy only on the migrated website hosts.
+https://nodejs-security.com/*
+  Strict-Transport-Security: max-age=63072000
+
+https://www.nodejs-security.com/*
+  Strict-Transport-Security: max-age=63072000
