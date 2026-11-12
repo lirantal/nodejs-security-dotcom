@@ -17,6 +17,7 @@ jobs:
           cache: npm
       - run: npm install --global npm@11.21.1
       - run: npm ci --no-audit --no-fund
+      - run: node --test tests/media.test.mjs
       - run: npm run cf:install
       - run: npm run build:cloudflare
       - run: npm run cf:build

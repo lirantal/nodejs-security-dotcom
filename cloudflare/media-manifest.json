@@ -1,0 +1,14 @@
+{
+  "/images/blog/mastra-cve-information-exposure1.mov": {
+    "key": "mastra/94feb805b97a88a30ac3669e4b3691970e366edfc72098bc03b12ffa0ca1a0a6.mov",
+    "type": "video/quicktime",
+    "size": 11738882,
+    "sha256": "94feb805b97a88a30ac3669e4b3691970e366edfc72098bc03b12ffa0ca1a0a6"
+  },
+  "/images/blog/mastra-cve-information-exposure1.mp4": {
+    "key": "mastra/e7f71480c37d2b49f593a84838e597f1f45c5613780b3cb64c4a2ef01bf0f87f.mp4",
+    "type": "video/mp4",
+    "size": 11735890,
+    "sha256": "e7f71480c37d2b49f593a84838e597f1f45c5613780b3cb64c4a2ef01bf0f87f"
+  }
+}
