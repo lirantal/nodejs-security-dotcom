@@ -85,5 +85,6 @@
     "flowbite": "4.0.1",
     "rollup": "4.60.1",
     "tailwindcss": "4.2.2"
-  }
+  },
+  "packageManager": "npm@11.21.1"
 }

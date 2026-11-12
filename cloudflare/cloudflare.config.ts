@@ -1,8 +1,8 @@
 import { bindings, defineConfig } from 'cf/config';
 
-// Supply only the freshly verified ID of the Cloudflare account named "default".
+// Account name and ID verified by authenticated account listing on 2026-11-12.
 export default defineConfig({
-  accountId: process.env.CLOUDFLARE_ACCOUNT_ID,
+  accountId: '72bac654168b15b354744bf1e8b6762f', // default
   worker: {
     name: 'nodejs-security-dotcom',
     entrypoint: '../dist/server/entry.mjs',

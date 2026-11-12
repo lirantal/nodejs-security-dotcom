@@ -1,5 +1,5 @@
-// Intentionally no CLI-default fallback. Set this only after verifying the account
-// named "default" with a fresh authenticated account listing.
-if (!/^[a-f0-9]{32}$/.test(process.env.CLOUDFLARE_ACCOUNT_ID || '')) {
-  throw new Error('Set CLOUDFLARE_ACCOUNT_ID to the verified ID of the Cloudflare account named default before deploying.');
+// Fail closed if a CI/provider environment targets any other account.
+const verifiedAccountId = '72bac654168b15b354744bf1e8b6762f'; // default
+if (process.env.CLOUDFLARE_ACCOUNT_ID !== verifiedAccountId) {
+  throw new Error('CLOUDFLARE_ACCOUNT_ID must match the verified Cloudflare account named default.');
 }

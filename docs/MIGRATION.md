@@ -5,7 +5,7 @@
 - Repository: https://github.com/lirantal/nodejs-security-dotcom (private).
 - Starting main: `dd3c864d8e9292c9b566e81eafc0ed44f9e9aaeb`; migration branch: `migration/cloudflare`.
 - No earlier migration branch, PR, handoff, AGENTS.md, or Cloudflare configuration was found.
-- Authorized target: account **named `default`**. Account ID and zone ID remain **unverified** pending OAuth login. The CLI auth profile also being named default does not identify that account.
+- Authorized target: account **named `default`**. Verified account ID: `72bac654168b15b354744bf1e8b6762f`; verified zone ID: `0f51b3ad1a944775176101bc121c1762`. OAuth and exact account listing succeeded on 2026-11-12. The CLI auth profile also being named default does not identify that account.
 - Migrate website apex and www, subject to fresh DNS/provider inventory. Retain every other hostname, mail record, TXT record, and external service. No production domains are configured in the Worker.
 - Gate: show the exact deployed Git/PR preview and results for user acceptance before production DNS or domain binding changes. No preview acceptance has occurred.
 
@@ -59,7 +59,11 @@ First complete build produced 1,010 static assets and Pagefind indexed 274 HTML 
 
 ## Scoped resources and Git/PR previews — pending
 
-No resources have been provisioned. After OAuth:
+The user connected SCM and created parent Worker `nodejs-security-dotcom`, primary script tag `744de87cb43a4ee0bfd8241ef62cae66`. Repository connection `6275e9f5-e18a-416f-9f8a-3f791e2f06b8` matches GitHub repository ID `623701896`, owner ID `316371`, main production branch. Managed build token is app-named; credentials remain provider-managed. Both production and preview build settings have been updated to the complete pipeline and pinned Node/npm/account ID. Preview deployment command is `npm run cf:preview`, production is `npm run cf:deploy`. No domains are attached by migration configuration.
+
+Cloudflare zone was pending at inspection; observed nameservers still Porkbun. Private DNS snapshot `/workspace/work/dns-before-preview.json` has six records: website apex A/www CNAME plus four TXT verification records; no records mutated.
+
+Remaining checklist (earlier prerequisites now partly completed):
 
 1. List accounts by the exact name default; record the verified ID and explicitly pin it for every account command/deployment. Do not borrow the account ID from the personal-site case study.
 2. Inventory this zone's current records and Vercel project, aliases and branches. Preserve mail and unrelated origins. The user is independently changing registrar nameservers; that does not authorize website DNS cutover.
@@ -95,4 +99,4 @@ After cutover, persist approved bindings in Git, verify a normal Git-triggered p
 
 ## Current user action
 
-Complete a fresh Cloudflare device OAuth request when supplied. Once a real deployed preview passes, review that URL and explicitly accept it before production cutover. No migration DNS action has been taken by the agent.
+OAuth and SCM connection completed. No further setup action is currently needed while automatic preview deployment is verified. Once a real deployed preview passes, review that URL and explicitly accept it before production cutover. No migration DNS action has been taken by the agent.
