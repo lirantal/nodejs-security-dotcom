@@ -100,3 +100,12 @@ After cutover, persist approved bindings in Git, verify a normal Git-triggered p
 ## Current user action
 
 OAuth and SCM connection completed. No further setup action is currently needed while automatic preview deployment is verified. Once a real deployed preview passes, review that URL and explicitly accept it before production cutover. No migration DNS action has been taken by the agent.
+
+## Authenticated preview setup follow-up
+
+- Verified exact account and SCM connection on 2026-11-12; source commit `c5c4a4f3d2d572df2c3cfe6a80edbbc4697f0796` triggered native Cloudflare `push_event` build `646a7754-9239-4281-ab37-5e02f7abbfa4`.
+- Branch Preview ID `c5e7491a59564ecba7a91855bdd7b051`, branch `migration/cloudflare`, auto_build and auto_delete enabled; primary Worker tag remains `744de87cb43a4ee0bfd8241ef62cae66`.
+- That native build completed generation, cf bundling and preview upload (deployment `ca04d9ca-daac-4f0e-a74c-0bfaeb1de5be`) but returned empty URL arrays. This is successful automation/upload, not deployed acceptance.
+- Parent Worker subdomain API showed both production workers.dev and preview URLs disabled. The installed cf admin catalog lacked this setting; used documented `GET`/`POST /accounts/{account_id}/workers/scripts/{script_name}/subdomain` with existing local OAuth credential, preserving `enabled: false` and setting only `previews_enabled: true`. Account subdomain is `liran-72b`. No custom domains or DNS mutations.
+- Hosting intent is already persisted as `previewUrls: true` in Cloudflare config; preview-only deploys do not apply parent hosting settings. Fresh Git deployment must now emit an immutable URL and pass remote checks.
+- Both GitHub validation runs for `c5c4a4f` passed. Vercel status remains provider-account-blocked, separate from application CI.
