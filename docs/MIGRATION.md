@@ -151,3 +151,5 @@ OAuth and SCM connection completed. No further setup action is currently needed 
 - Full rollback instructions: `docs/CLOUDFLARE_ROLLBACK.md`. Retain Vercel project/source during observation, but do not route users to the disabled Vercel origin. The separately hosted embedded game remains a provider outage outside this migration.
 
 - Production HTTP probe found Cloudflare serving plaintext 200 with the zone-wide HTTPS toggle off. Preserve provider HTTPS behavior through an exact-host Worker 308 upgrade for apex/www, keeping paths/queries/methods. Run the Worker before static assets and SSR; Astro excludes prerendered routes from runtime matching and delegates static files to ASSETS without recursion. Keep unrelated hostnames and shared HTTPS/security settings intact. Targeted HTTPS policy tests accompany the fix.
+
+- Local Wrangler explicitly uses host localhost, so declaring production domains does not make local HTTP validation simulate the production hostname and redirect before tests run. The HTTPS policy is separately exercised for both real website hosts.
