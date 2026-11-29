@@ -1,5 +1,5 @@
 ---
-import { STORE } from 'src/config.mjs';
+import { PROFILE } from '~/config.mjs';
 
 const pricingPlans = [
 	{
@@ -16,7 +16,6 @@ const pricingPlans = [
 			},
 		],
 		price: 1510,
-		buyLink: STORE.plan1BuyLink,
 	},
 	// {
 	// 	title: 'Engage in Secure Coding',
@@ -36,7 +35,6 @@ const pricingPlans = [
 	// 		},
 	// 	],
 	// 	price: 2150,
-	// 	buyLink: STORE.plan2BuyLink,
 	// },
 	{
 		title: 'Practice Secure Coding',
@@ -57,7 +55,6 @@ const pricingPlans = [
 			
 		],
 		price: 3850,
-		buyLink: STORE.plan3BuyLink,
 	},
 ]
 
@@ -118,9 +115,9 @@ const pricingPlans = [
 							<span class="text-gray-500 dark:text-gray-400"></span>
 						</div>
 						<a
-							href={plan.buyLink}
+							href={`mailto:${PROFILE.supportEmail}?subject=${encodeURIComponent(`Node.js Security training — ${plan.title}`)}`}
 							class="btn text-white border border-pink-500 bg-pink-500 hover:bg-pink-700 hover:border-pink-700 sm:mb-0 w-full"
-							>Buy</a
+							>Ask about training</a
 						>
 					</div>
 					)

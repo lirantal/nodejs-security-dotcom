@@ -15,16 +15,32 @@ async function check(path, status = 200, options = {}) {
   console.log(`${response.status} ${options.method || 'GET'} ${path}`);
   return response;
 }
+function checkoutLinks(html) {
+  return Array.from(html.matchAll(/href="(https:\/\/(?:www\.)?creem\.io\/(?:product|payment)\/prod_[^"]+)"/g),
+    ([, href]) => new URL(href.replaceAll('&amp;', '&')));
+}
 const home = await check('/');
-assert.match(await home.text(), /Node\.js/);
+const homeHtml = await home.text();
+assert.match(homeHtml, /Node\.js/);
+assert.ok(checkoutLinks(homeHtml).length);
 for (const path of ['/books', '/book/code-injection', '/book/command-injection', '/book/path-traversal', '/book/essential-nodejs-security']) {
-  for (const suffix of ['', '?discount_code=MIGRATION_TEST', '?discount_code=A0MZIZMQ', '']) {
+  for (const suffix of ['', '?discount_code=MIGRATION_TEST', '?discount_code=U5NZI3MW']) {
     const response = await check(path + suffix);
     assert.match(response.headers.get('cache-control'), /no-store/);
     const html = await response.text();
-    assert.match(html, /checkout/);
-    if (path === '/books' && suffix) assert.ok(html.includes(new URLSearchParams(suffix).get('discount_code')));
-    if (path !== '/books' && suffix.includes('A0MZIZMQ')) assert.match(html, /checkout%5Bdiscount_code%5D=A0MZIZMQ/);
+    const links = checkoutLinks(html);
+    assert.ok(links.length, `${path}: Creem purchase links`);
+    assert.doesNotMatch(html, /nodejs-security\.lemonsqueezy\.com\/(?:checkout\/)?buy\//);
+    if (path === '/books' && suffix) {
+      const discountCode = new URLSearchParams(suffix).get('discount_code');
+      assert.ok(links.some(link => link.searchParams.get('discount_code') === discountCode));
+    }
+    if (path === '/book/code-injection' && suffix.includes('U5NZI3MW')) {
+      assert.ok(links.some(link => link.searchParams.get('discount_code') === 'U5NZI3MW'));
+    }
+    if (path === '/book/path-traversal' && suffix.includes('U5NZI3MW')) {
+      assert.ok(links.every(link => link.searchParams.get('discount_code') !== 'U5NZI3MW'));
+    }
     assert.match(html, /canonical[^>]+nodejs-security\.com/);
   }
   const head = await check(path, 200, { method: 'HEAD' });

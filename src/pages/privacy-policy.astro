@@ -1,0 +1,31 @@
+---
+import { PROFILE } from '~/config.mjs';
+import Layout from '~/layouts/BooksLayout.astro';
+import { getCanonical } from '~/utils/permalinks';
+
+const meta = {
+	title: 'Privacy Policy | Node.js Secure Coding',
+	description: 'How Node.js Secure Coding handles website, newsletter, and order information.',
+	canonical: getCanonical(Astro.url.pathname),
+};
+---
+
+<Layout {meta}>
+	<article class="prose prose-slate dark:prose-invert max-w-3xl mx-auto px-6 py-12">
+		<h1>Privacy Policy</h1>
+		<p>This policy explains how Liran Tal handles personal information for nodejs-security.com, the Node.js Security Newsletter, and related digital purchases.</p>
+
+		<h2>Purchases and order support</h2>
+		<p>Creem processes checkout and payments for orders placed through Creem. Lemon Squeezy handles orders placed through its checkout. Each provider collects payment and billing information under its own privacy policy. We use order information such as your name, email address, purchase, and order number to deliver products, respond to support requests, and maintain business records.</p>
+		<p>When we change checkout providers, we may transfer contact information and account identifiers to the new provider to continue supporting customers. We keep historical order records for accounting and customer support.</p>
+
+		<h2>Newsletter and correspondence</h2>
+		<p>When you sign up using the newsletter form, Kit (formerly ConvertKit) handles the email address you submit and your subscription preferences. You can unsubscribe using the link in a newsletter email. If you contact us about support, training, or sponsorship, we use the information you provide to respond and follow up.</p>
+
+		<h2>Website delivery and analytics</h2>
+		<p>Cloudflare serves the website. We use PostHog to understand how visitors use the site and ParityDeals to display promotional offers. These services can receive technical information such as your IP address, browser or device information, and page activity.</p>
+
+		<h2>Retention and privacy requests</h2>
+		<p>We keep information as needed for the purposes above, including order support, accounting, and legal obligations. To ask about your personal information or request access, correction, or deletion, email <a href={`mailto:${PROFILE.supportEmail}`}>{PROFILE.supportEmail}</a>.</p>
+	</article>
+</Layout>
