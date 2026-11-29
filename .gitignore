@@ -26,9 +26,6 @@ pnpm-debug.log*
 .vercel
 .qodo
 
-# Amp orb generated portal links
-.amp/portals/*
-
 # Cloudflare local runtime and generated deployment state
 .wrangler/
 .cloudflare/
