@@ -1,6 +1,6 @@
 # Cloudflare recovery for nodejs-security.com
 
-Account **default**: `72bac654168b15b354744bf1e8b6762f`. Zone `0f51b3ad1a944775176101bc121c1762`. Worker `nodejs-security-dotcom`. Only `nodejs-security.com` and `www.nodejs-security.com` belong to this cutover.
+Account **lirantal-web**: `72bac654168b15b354744bf1e8b6762f`. Zone `0f51b3ad1a944775176101bc121c1762`. Worker `nodejs-security-dotcom`. Only `nodejs-security.com` and `www.nodejs-security.com` belong to this cutover.
 
 ## Preferred: keep domains and restore a known-good Worker version
 
