@@ -15,12 +15,6 @@ const productionHostnames = [new URL(SITE.origin).hostname, new URL(SITE.origin)
 		parityDealsScript.type = 'text/partytown';
 		parityDealsScript.src = 'https://cdn.paritydeals.com/banner.js';
 		document.head.appendChild(parityDealsScript);
-
-		window.lemonSqueezyAffiliateConfig = { store: 'nodejs-security' };
-		const lemonSqueezyScript = document.createElement('script');
-		lemonSqueezyScript.src = 'https://lmsqueezy.com/affiliate.js';
-		lemonSqueezyScript.defer = true;
-		document.head.appendChild(lemonSqueezyScript);
 	}
 </script>
 

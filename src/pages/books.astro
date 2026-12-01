@@ -1,5 +1,5 @@
 ---
-import { STORE, buildBookPricing } from '~/config.mjs';
+import { STORE, buildCheckoutLink, formatBookPrice } from '~/config.mjs';
 
 import { getCanonical } from '~/utils/permalinks';
 import Layout from '~/layouts/BooksLayout.astro';
@@ -28,10 +28,6 @@ const meta = {
 };
 
 const discountCode = Astro.url.searchParams.get('discount_code');
-let discountURLSuffix = '';
-if (discountCode) {
-    discountURLSuffix = `checkout%5Bdiscount_code%5D=${discountCode}`
-}
 
 
 // This page route is rendered on-demand on the server
@@ -43,40 +39,40 @@ const bookProducts = [
 		description: `Learn how code injection vulnerabilities happen in Node.js and JavaScript, then practice secure coding techniques to prevent, exploit, and mitigate them safely.`,
 		coverPicture: '/images/book/book-code-injection-cover-light.png',
         linkLearnMore: '/book/code-injection',
-		linkBuy: `${STORE.CodeInjection.linkBuy}?${discountURLSuffix}`,
-        price: '$57.60'
+		linkBuy: buildCheckoutLink(STORE.CodeInjection.linkBuy, discountCode),
+        price: formatBookPrice(STORE.CodeInjection.price)
 	},
 	{
         title: 'Node.js Secure Coding: Defending Against Command Injection Vulnerabilities',
     	description: `Discover the best practices for Node.js security and secure coding. Learn how to identify and prevent command injection vulnerabilities with expert Liran Tal.`,
 		coverPicture: '/images/book/book-command-injection-cover-light.png',
         linkLearnMore: '/book/command-injection',
-        linkBuy: `${STORE.CommandInjection.linkBuy}?${discountURLSuffix}`,
-        price: '$57.60'
+        linkBuy: buildCheckoutLink(STORE.CommandInjection.linkBuy, discountCode),
+        price: formatBookPrice(STORE.CommandInjection.price)
 	},
     {
         title: 'Node.js Secure Coding: Prevention and Exploitation of Path Traversal Vulnerabilities',
     	description: `Discover the best practices for Node.js security and secure coding. Learn how to identify and prevent path traversal and directory traversal vulnerabilities with expert Liran Tal.`,
 		coverPicture: '/images/book/book-path-traversal-cover-light.png',
         linkLearnMore: '/book/path-traversal',
-        linkBuy: `${STORE.PathTraversal.linkBuy}?${discountURLSuffix}`,
-        price: '$57.60'
+        linkBuy: buildCheckoutLink(STORE.PathTraversal.linkBuy, discountCode),
+        price: formatBookPrice(STORE.PathTraversal.price)
 	},
     {
         title: 'Essential Node.js Security for Express Web Applications',
     	description: ``,
 		coverPicture: '/images/book/essential-nodejs-security-2020-book-cover.png',
         linkLearnMore: '/book/essential-nodejs-security',
-        linkBuy: `${STORE.EssentialNodejsSecurity.linkBuy}?${discountURLSuffix}`,
-        price: '$29.99'
+        linkBuy: buildCheckoutLink(STORE.EssentialNodejsSecurity.linkBuy, discountCode),
+        price: formatBookPrice(STORE.EssentialNodejsSecurity.price)
 	},
     {
         title: 'Web Security: Learning HTTP Security Headers',
     	description: ``,
 		coverPicture: '/images/book/book-web-security-headers-cover-dark.png',
         linkLearnMore: STORE.WebSecurityHeaders.linkBuy,
-        linkBuy: `${STORE.WebSecurityHeaders.linkBuy}?${discountURLSuffix}`,
-        price: '$29.99'
+        linkBuy: buildCheckoutLink(STORE.WebSecurityHeaders.linkBuy, discountCode),
+        price: formatBookPrice(STORE.WebSecurityHeaders.price)
 	},
     {
         title: 'Bun Security Essentials',
@@ -84,7 +80,7 @@ const bookProducts = [
 		coverPicture: '/images/book/bun-security-essentials.png',
         linkLearnMore: STORE.bunSecurityGuide.linkBuy,
         linkBuy: STORE.bunSecurityGuide.linkBuy,
-        price: '$37.75'
+        price: formatBookPrice(STORE.bunSecurityGuide.price)
 	},
 ];
 

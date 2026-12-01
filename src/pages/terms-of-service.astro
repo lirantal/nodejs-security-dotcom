@@ -1,0 +1,31 @@
+---
+import { PROFILE } from '~/config.mjs';
+import Layout from '~/layouts/BooksLayout.astro';
+import { getCanonical } from '~/utils/permalinks';
+
+const meta = {
+	title: 'Terms of Service | Node.js Secure Coding',
+	description: 'Terms for using Node.js Secure Coding and buying its digital publications.',
+	canonical: getCanonical(Astro.url.pathname),
+};
+---
+
+<Layout {meta}>
+	<article class="prose prose-slate dark:prose-invert max-w-3xl mx-auto px-6 py-12">
+		<h1>Terms of Service</h1>
+		<p>These terms cover nodejs-security.com, run by Liran Tal, and the digital publications offered on the site.</p>
+
+		<h2>Orders and access</h2>
+		<p>The product listing describes what is included. The checkout shows the price, currency, applicable taxes, and final total before you place an order. The checkout provider handles payment and sends your receipt. Creem is the merchant of record for orders placed through Creem. Lemon Squeezy handles orders placed through its checkout.</p>
+		<p>Keep your receipt and order number. If a download or order confirmation is missing, email support with the email address you used to order and your order number, if available.</p>
+
+		<h2>Using the publications</h2>
+		<p>Use the publications under the terms of the product listing or your team purchase. Contact us if you need to reuse or redistribute the material beyond the permissions granted with your purchase or under applicable law.</p>
+
+		<h2>Refunds and order questions</h2>
+		<p>For refunds, duplicate charges, or other order questions, use the support details in your receipt or email <a href={`mailto:${PROFILE.supportEmail}`}>{PROFILE.supportEmail}</a>. Refunds are handled through the provider that processed the order, subject to its terms and your rights under applicable law.</p>
+
+		<h2>Training and newsletter sponsorship</h2>
+		<p>Contact us to discuss availability, scope, and pricing for training or sponsorship.</p>
+	</article>
+</Layout>
