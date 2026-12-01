@@ -5,7 +5,7 @@
 - Repository: https://github.com/lirantal/nodejs-security-dotcom (private).
 - Starting main: `dd3c864d8e9292c9b566e81eafc0ed44f9e9aaeb`; migration branch: `migration/cloudflare`.
 - No earlier migration branch, PR, handoff, AGENTS.md, or Cloudflare configuration was found.
-- Authorized target: account **named `default`**. Verified account ID: `72bac654168b15b354744bf1e8b6762f`; verified zone ID: `0f51b3ad1a944775176101bc121c1762`. OAuth and exact account listing succeeded on 2026-11-12. The CLI auth profile also being named default does not identify that account.
+- Authorized target: account **named `lirantal-web`**. Verified account ID: `72bac654168b15b354744bf1e8b6762f`; verified zone ID: `0f51b3ad1a944775176101bc121c1762`. OAuth and an exact account listing verified the ID on 2026-11-12, when the account was named `default`. The CLI auth profile name `default` is independent of the account name.
 - Migrate website apex and www, subject to fresh DNS/provider inventory. Retain every other hostname, mail record, TXT record, and external service. No production domains are configured in the Worker.
 - Preview accepted by the user on 2026-11-12, with authorization to deploy after their merge. PR #30 merged as `f95d40876a2fb3ae30ecd7fb61df3de0155f9f37`. Apex/www now serve the verified main Worker; final source persistence is the cutover follow-up PR. Historical pre-acceptance observations below are retained as history, not current blockers.
 
@@ -65,7 +65,7 @@ Cloudflare zone was pending at inspection; observed nameservers still Porkbun. P
 
 Remaining checklist (earlier prerequisites now partly completed):
 
-1. List accounts by the exact name default; record the verified ID and explicitly pin it for every account command/deployment. Do not borrow the account ID from the personal-site case study.
+1. List accounts by the exact name `lirantal-web`; record the verified ID and explicitly pin it for every account command/deployment. Do not borrow the account ID from the personal-site case study.
 2. Inventory this zone's current records and Vercel project, aliases and branches. Preserve mail and unrelated origins. The user is independently changing registrar nameservers; that does not authorize website DNS cutover.
 3. Verify the generated Worker and cf build locally, create only this app's parent Worker, resolve its actual primary tag, and inspect existing GitHub installation/repository grants.
 4. Configure native Cloudflare Workers Builds against this repository, main as production branch, previews enabled for migration and PR events, root `/`, full build command `npm ci --no-audit --no-fund && npm run cf:install && npm run build:cloudflare`, production deploy `npm run cf:deploy`, preview deploy `npm run cf:preview`. Confirm exact current command schemas and managed build-token mechanism before applying. Set Node 24 and npm 11.21.1, plus the verified account ID, in both environments.

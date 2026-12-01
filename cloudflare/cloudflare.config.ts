@@ -2,7 +2,7 @@ import { bindings, defineConfig } from 'cf/config';
 
 // Account name and ID verified by authenticated account listing on 2026-11-12.
 export default defineConfig(({ isPreview }) => ({
-  accountId: '72bac654168b15b354744bf1e8b6762f', // default
+  accountId: '72bac654168b15b354744bf1e8b6762f', // Account: lirantal-web
   worker: {
     name: 'nodejs-security-dotcom',
     entrypoint: './worker.mjs',
