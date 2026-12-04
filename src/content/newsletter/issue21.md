@@ -6,7 +6,7 @@ pubDate: 2025-03-17
 slug: "supply-chain-attacks-ssrf-vulnerabilities-and-a-fastify-mini-course"
 tags: ["supply chain security", "SSRF", "npm", "fastify"]
 categories: ['supply chain security newsletter']
-draft: true
+draft: false
 image: ~/../public/images/newsletter/support-for-nodejs-config-file.png
 ---
 
