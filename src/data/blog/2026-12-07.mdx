@@ -1,0 +1,53 @@
+---
+title: 'What CISA’s command injection guidance leaves out'
+description: >-
+  CISA recommends separating commands from their arguments. Here’s why that still leaves room for argument injection and how to handle untrusted input in Node.js.
+date: '2026-12-07'
+pubDate: '2026-12-07'
+keywords: ['OS command injection', 'argument injection', 'Node.js secure coding']
+slug: 'secure-coding-hard-even-cisa-gets-wrong'
+draft: false
+tags: ['nodejs', 'command injection', 'argument injection']
+image: ~/assets/images/blog/cisa-command-injection-guidance.jpg
+---
+
+If you launch a program directly and pass it an array of arguments, have you fixed command injection? You’ve taken the shell out of the picture. The program you launch still gets a say in what those arguments mean.
+
+That distinction stood out to me in a July 2024 Secure by Design alert from CISA and the FBI. The alert is right to highlight OS command injection. It can lead to remote code execution, and the alert was prompted by cases where attackers had already exploited it. I’ve run into this class of bug in npm packages and written a book about avoiding it in Node.js. The short Python example in the alert is a good starting point for a lesson that applies just as well to JavaScript. [Read the CISA and FBI alert](https://www.cisa.gov/resources-tools/resources/secure-design-alert-eliminating-os-command-injection-vulnerabilities).
+
+## What CISA recommends
+
+The alert’s first recommendation for creating a directory is to call Python’s `os.mkdir()` directly. That’s the approach I’d take. If there’s no suitable library function, the alert recommends validating the input and passing the program and its arguments separately. Its fallback example is `subprocess.run(["mkdir", user_input])`, which uses no shell by default.
+
+![Excerpt from the CISA alert recommending Python’s os.mkdir first and a subprocess with separate arguments as a fallback](/images/blog/cisa-os-command-injection-mitigation-instructions-are-wrong.png)
+
+In Node.js, `child_process.exec()` runs a command string through a shell. `execFile()` and `spawn()` can launch an executable directly and take an array of arguments. Keep `shell` disabled when you use them for that purpose and keep the executable under application control. [See the Node.js child process documentation](https://nodejs.org/api/child_process.html).
+
+## The program still interprets its arguments
+
+An argument array lets you supply each value separately. The receiving program decides which arguments are options and which are operands, such as directory names. If you pass an untrusted value where you expect a directory name, a utility can read that value as an option and change what it does. That’s argument injection, and it can happen with the shell disabled.
+
+The alert tells readers to sanitize the input. What its example leaves unstated is what the input must satisfy for that specific call. Start with what the application actually accepts. A workspace name, for example, might consist of up to 64 ASCII letters, digits, underscores, and hyphens. That gives you a rule to enforce at the boundary where the name enters the application. Removing a few shell metacharacters leaves the utility’s own argument rules in play.
+
+## How I’d create a directory in Node.js
+
+Use `mkdir()` from `node:fs/promises` to avoid launching a process at all. Give the function a base directory from trusted application configuration and accept a single name that matches your product’s naming rules. Here’s an example for an app that treats workspace names as individual path segments. [See the Node.js filesystem documentation](https://nodejs.org/api/fs.html#fspromisesmkdirpath-options).
+
+```js
+import { mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+
+async function createWorkspace(workspaceRoot, name) {
+	if (typeof name !== 'string' || name.length < 1 || name.length > 64 || /[^a-zA-Z0-9_-]/.test(name)) {
+		throw new TypeError('Workspace names must be 1–64 letters, digits, underscores, or hyphens.');
+	}
+
+	await mkdir(join(workspaceRoot, name));
+}
+```
+
+The name check rejects path separators and dot segments. The base directory and its ancestors should be under trusted control, and the caller should be authorized to create a workspace there.
+
+If you do need an external program, fix the executable and options in code, validate each user-controlled value for the position it occupies, and check the program’s documentation. Where the program supports `--` as an end-of-options marker, place it before untrusted operands. Keep validating those operands because the program still interprets them as paths, patterns, or other application-specific inputs.
+
+When I review a child process call, I ask what interprets each value after it leaves JavaScript. That question catches bugs an argument array alone can miss. I go into more detail in my [Node.js Secure Coding book on command injection](/book/command-injection).
