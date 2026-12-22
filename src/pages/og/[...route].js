@@ -37,6 +37,7 @@ export const { getStaticPaths, GET } = await OGImageRoute({
 	// For each page, this callback will be used to customize the OG image.
 	getImageOptions: async (_, page) => {
 		return {
+			cacheDir: './node_modules/.astro/og-canvas',
 			title: page.frontmatter.title,
 			// description: page.frontmatter.description,
 			logo: {
