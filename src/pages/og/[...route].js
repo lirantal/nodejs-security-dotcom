@@ -4,7 +4,7 @@ const bgFile = './src/assets/images/og-background.jpg';
 
 async function getPages() {
 	const rawPages = await import.meta.glob(['../../data/blog/**/*.md*', '../../content/newsletter/**/*.md*'], { eager: true });
-	const pages = Object.entries(rawPages).reduce((acc, [path, page]) => {
+	const pages = Object.values(rawPages).reduce((acc, page) => {
 		// @TBD we're consuming the frontmatter like this:
 		// console.log(page.frontmatter);
 
@@ -37,6 +37,7 @@ export const { getStaticPaths, GET } = await OGImageRoute({
 	// For each page, this callback will be used to customize the OG image.
 	getImageOptions: async (_, page) => {
 		return {
+			cacheDir: './node_modules/.astro/og-canvas',
 			title: page.frontmatter.title,
 			// description: page.frontmatter.description,
 			logo: {

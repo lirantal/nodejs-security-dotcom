@@ -3,6 +3,9 @@ on:
   pull_request:
   push:
     branches: [main, migration/cloudflare]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -10,15 +13,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            cloudflare/package-lock.json
       - run: npm install --global npm@11.21.1
       - run: npm ci --no-audit --no-fund
       - run: node --test tests/*.test.mjs
       - run: npm run cf:install
+      - name: Cache generated images and Open Graph cards
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            node_modules/.astro/assets
+            node_modules/.astro/og-canvas
+          key: images-${{ runner.os }}-${{ hashFiles('package-lock.json', 'astro.config.mjs') }}-${{ hashFiles('src/**') }}
+          restore-keys: |
+            images-${{ runner.os }}-${{ hashFiles('package-lock.json', 'astro.config.mjs') }}-
       - run: npm run build:cloudflare
       - run: npm run cf:build
       - name: Verify Workers HTTP contract

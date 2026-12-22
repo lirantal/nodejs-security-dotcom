@@ -32,6 +32,8 @@ npm run cf:build
 npm run check:cloudflare
 ```
 
+Workers Builds restores `node_modules/.astro` before invoking the build command. The build script moves the image and Open Graph caches aside while `npm ci` clears dependencies, then restores them. Keep automatic dependency installation disabled to avoid an extra clean install. During rollout, the dashboard falls back to the previous explicit install and build commands on revisions without the script. Check the next unchanged build for restored caches, one root install and one tooling install.
+
 `build:cloudflare` includes Astro, MDX, social images, image optimization, sitemap, Starlight/Pagefind, and assets. `cf:build` bundles the resulting server and static files from an isolated tooling directory, avoiding cf framework autodetection changing the Astro project. The cf CLI is pinned to beta.16 because beta.30 is younger than the repository's minimum package age. Wrangler is pinned to 4.150.0 in that tooling directory. Root `npm run build` retains the Vercel adapter, configuration and copy plugin for rollback.
 
 Cloudflare commands which contact remote endpoints may need `NODE_USE_ENV_PROXY=1` with inherited proxy/CA settings. Never disable TLS verification or bypass a denied destination.
@@ -68,7 +70,7 @@ Remaining checklist (earlier prerequisites now partly completed):
 1. List accounts by the exact name `lirantal-web`; record the verified ID and explicitly pin it for every account command/deployment. Do not borrow the account ID from the personal-site case study.
 2. Inventory this zone's current records and Vercel project, aliases and branches. Preserve mail and unrelated origins. The user is independently changing registrar nameservers; that does not authorize website DNS cutover.
 3. Verify the generated Worker and cf build locally, create only this app's parent Worker, resolve its actual primary tag, and inspect existing GitHub installation/repository grants.
-4. Configure native Cloudflare Workers Builds against this repository, main as production branch, previews enabled for migration and PR events, root `/`, full build command `npm ci --no-audit --no-fund && npm run cf:install && npm run build:cloudflare`, production deploy `npm run cf:deploy`, preview deploy `npm run cf:preview`. Confirm exact current command schemas and managed build-token mechanism before applying. Set Node 24 and npm 11.21.1, plus the verified account ID, in both environments.
+4. Configure native Cloudflare Workers Builds against this repository, main as production branch, previews enabled for migration and PR events, root `/`, build command `bash scripts/cloudflare-build.sh` and `SKIP_DEPENDENCY_INSTALL=true`, production deploy `npm run cf:deploy`, preview deploy `npm run cf:preview`. Confirm exact current command schemas and managed build-token mechanism before applying. Set Node 24 and npm 11.21.1, plus the verified account ID, in both environments.
 5. Trigger a real branch/PR push, inspect build/check logs, match the source SHA, collect the immutable preview URL and verify fresh access. A manual upload or local CI pass does not prove Git integration.
 6. Verify whether any bot/schedule refresh exists provider-side; none was found in repository workflows. Record native event behavior rather than assuming GitHub token recursion rules.
 
