@@ -1,0 +1,213 @@
+---
+title: 'Node.js security best practices by example with Express'
+description: >-
+  Build and test an Express 5 invoice export route. Learn where to check authorization, limit request size and keep one customer’s invoices out of another’s download.
+date: '2026-12-25'
+pubDate: '2026-12-25'
+keywords: ['Node.js security best practices', 'Express security', 'broken object level authorization']
+slug: 'nodejs-security-best-practices-express-tutorial'
+draft: false
+tags: ['nodejs', 'security', 'express']
+image: ~/assets/images/blog/nodejs-security-express-invoices.jpg
+---
+
+I have two invoices in my account. I select both of them, click **Export** and my browser sends the following HTTP request to a Node.js application.
+
+```http
+POST /invoices/export HTTP/1.1
+Host: billing.example.com
+Content-Type: application/json
+Content-Length: 17
+
+{"ids":[101,102]}
+```
+
+Now, here's a question for you. If I change `102` to `103`, whose invoice am I going to download?
+
+I'm logged in. Both invoice IDs are positive integers. You can use a schema validation library, parameterize the SQL query and still end up sending me someone else's invoice.
+
+I've written about [Node.js security best practices](/blog/nodejs-security-best-practices) before. This time around, let's write some code. We'll build the export feature with Express, write a regression test for it and look at what happens to the request before we even get to execute our SQL query.
+
+## Where do you check authorization in an Express application?
+
+If you're using an ORM, you might already have a `findByIds(ids)` method. I'd be curious to know where in that method you can tell **who** is requesting the invoices.
+
+For this application the business rule is simple. Only the owner of an invoice can export it. We'll use the user ID from an authenticated session and the invoice IDs from the request body. Notice how these two pieces of information come from different places.
+
+Let's try it out. Use a [supported LTS release of Node.js](https://nodejs.org/en/about/previous-releases) with the built-in `node:sqlite` module, such as Node.js 24. In an empty directory run the following commands.
+
+```sh
+npm init -y
+npm install express@5 helmet express-rate-limit
+npm install --save-dev supertest
+```
+
+Create an `app.mjs` file. We'll pass in the database connection and the middleware that authenticates the user. That way we can test the actual Express route without having to sign up for an account.
+
+```js
+import express from 'express';
+import helmet from 'helmet';
+import { rateLimit } from 'express-rate-limit';
+
+export function createApp(db, authenticate) {
+	const app = express();
+	app.use(helmet());
+
+	const exportLimit = rateLimit({
+		windowMs: 60_000,
+		limit: 10,
+		keyGenerator: (req) => String(req.user.id),
+	});
+
+	app.post(
+		'/invoices/export',
+		authenticate,
+		exportLimit,
+		express.json({ limit: '2kb' }),
+		(req, res) => {
+			const ids = req.body?.ids;
+			if (!validInvoiceIds(ids)) return res.sendStatus(400);
+
+			const placeholders = ids.map(() => '?').join(', ');
+			const invoices = db.prepare(`
+				SELECT id, total_cents FROM invoices
+				WHERE owner_id = ? AND id IN (${placeholders})
+				ORDER BY id
+			`).all(req.user.id, ...ids);
+
+			if (invoices.length !== ids.length) return res.sendStatus(404);
+
+			res.set('Cache-Control', 'no-store');
+			res.attachment('invoices.json').json(invoices);
+		},
+	);
+
+	return app;
+}
+
+function validInvoiceIds(ids) {
+	return Array.isArray(ids)
+		&& ids.length > 0
+		&& ids.length <= 50
+		&& ids.every((id) => Number.isSafeInteger(id) && id > 0)
+		&& new Set(ids).size === ids.length;
+}
+```
+
+Did you spot the string interpolation in the SQL statement? The only string we're building from the array is a comma-separated list of question marks. For two invoices, SQLite gets `WHERE owner_id = ? AND id IN (?, ?)`. We bind all three values separately.
+
+It's quite easy to fix SQL injection here and miss [broken object level authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/). Remove `owner_id = ?` and the corresponding parameter and you still have a perfectly good parameterized query. It'll happily retrieve invoices for any customer.
+
+What about that `Set`? If I submit `[101, 101]`, SQL's `IN` returns the matching row once. Without a check for duplicates we'd tell the user an invoice was missing. We reject duplicates up front so we can compare the number of distinct IDs requested with the number of rows we got back. If any invoice is missing or belongs to somebody else, we fail the entire export with the same HTTP 404 response.
+
+## Write a security regression test with two users
+
+One of the easiest ways to miss an authorization bug is to populate your test database with a single user. Let's give Alice two invoices and Bob one. Save the following as `app.test.mjs`.
+
+```js
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import request from 'supertest';
+import { createApp } from './app.mjs';
+
+test('Alice can only export her own invoices', async (t) => {
+	const db = new DatabaseSync(':memory:');
+	t.after(() => db.close());
+	db.exec(`
+		CREATE TABLE invoices (
+			id INTEGER PRIMARY KEY,
+			owner_id INTEGER NOT NULL,
+			total_cents INTEGER NOT NULL
+		);
+		INSERT INTO invoices VALUES (101, 1, 500), (102, 1, 900), (103, 2, 700);
+	`);
+
+	// Test fixture only. Every request is authenticated as Alice.
+	const app = createApp(db, (req, res, next) => {
+		req.user = { id: 1 };
+		next();
+	});
+
+	const exportIds = (ids) => request(app).post('/invoices/export').send({ ids });
+
+	const response = await exportIds([101, 102]).expect(200);
+	assert.deepEqual(response.body, [
+		{ id: 101, total_cents: 500 },
+		{ id: 102, total_cents: 900 },
+	]);
+
+	await exportIds([101, 103]).expect(404);
+	await exportIds([103]).expect(404);
+	await exportIds([999]).expect(404);
+	await exportIds([101, 101]).expect(400);
+	await exportIds(['101']).expect(400);
+	await exportIds(Array(3000).fill(1)).expect(413);
+});
+```
+
+Run `node --test app.test.mjs`. You may see Express log a `PayloadTooLargeError` for the last request. That’s the rejection we’re testing for.
+
+My favorite test here is the one for `[101, 103]`. Imagine a developer checks ownership of the first invoice and then passes the entire array to that handy `findByIds()` method. The test for Bob's invoice alone would still pass.
+
+## How much work can one HTTP request cause?
+
+Here's a subtle Express middleware ordering issue. Do you have the following line somewhere at the top of your `app.js` file?
+
+```js
+app.use(express.json());
+```
+
+If you do, the global middleware may have already read and parsed the request body by the time your route's 2 KB limit comes into play. Try adding that line right after `app.use(helmet())` and run the test again. The last assertion now gets a 400 instead of a 413. Why? The default [Express JSON parser](https://expressjs.com/en/5x/api.html#express.json) accepts up to 100 KB. Our array made it all the way to `validInvoiceIds()`.
+
+That's why I like the last test. Both responses are client errors. Only one of them tells us the body parser enforced our limit.
+
+The 50 invoice limit serves a different purpose. It bounds the number of SQL parameters and rows we can return. We're also selecting two integer columns. If you're exporting PDF documents, 50 invoices could easily amount to hundreds of megabytes. Limit the total output size too. And keep in mind that the synchronous SQLite calls in this example block the Node.js event loop. For slow queries, move the work off the main thread or use an asynchronous database driver.
+
+### Rate limit the operation
+
+Our example allows ten export requests per minute per authenticated user. That's a product decision. If you use the client's IP address as the only key, how many people in the same office get to export their invoices before somebody gets an HTTP 429?
+
+The default in-memory store in `express-rate-limit` is local to the Node.js process. If you're running multiple replicas, use a [shared store](https://express-rate-limit.mintlify.app/reference/stores). Apply limits at your reverse proxy too. An unauthenticated request still costs you a connection and potentially a session lookup.
+
+### Avoid eval and regular expression denial of service
+
+Let's say the next feature request is to export all paid invoices. Would you accept a JavaScript expression from the frontend and call `eval()` to filter the results? I hope you wouldn't. I've [disclosed code injection vulnerabilities in an npm package called safe-eval-2](/blog/disclosing-code-injection-vulnerabilities-in-safe-eval-2-npm-package).
+
+I'd accept a status such as `paid` or `pending`, check it against a fixed list and bind it as another SQL parameter. You don't need a regular expression for that either.
+
+If you add a free text search, be careful with `new RegExp(req.body.search)`. You're letting the user program the regular expression engine. Even a developer-supplied pattern with nested repetitions can spend an awfully long time backtracking on a string that almost matches. That's [regular expression denial of service (ReDoS)](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop). While JavaScript is busy matching that one string, other requests on the same event loop have to wait. For a literal substring search on a bounded string, use `includes()`.
+
+## What does the authentication middleware actually do?
+
+The test middleware signs everyone in as Alice. In your application, verify the session, reject missing or expired sessions with a 401 and populate `req.user.id` from the verified identity. Never copy it from the JSON payload. Use a maintained [authentication library](/blog/nodejs-authentication-migration-from-lucia-to-better-auth), offer passkeys or multi-factor authentication and invalidate the session on logout.
+
+If you're using `express-session` over HTTPS, here's how I'd scope the session cookie for a billing application running on its own host.
+
+```js
+const sessionOptions = {
+	name: '__Host-session',
+	cookie: {
+		httpOnly: true,
+		secure: true,
+		sameSite: 'lax',
+		path: '/',
+	},
+};
+```
+
+These are just the cookie settings. Supply a strong session secret and a production session store separately. The [`__Host-` prefix](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#cookie_prefixes) requires `Secure`, a path of `/` and no `Domain` attribute. A sibling subdomain can't set this cookie for the parent domain. `HttpOnly` keeps the cookie out of `document.cookie`. JavaScript running on the billing site can still make authenticated requests. Use CSRF protection for state-changing operations.
+
+[Helmet](https://helmetjs.github.io/) sets several HTTP response headers, including `X-Content-Type-Options: nosniff`. One header I added explicitly is `Cache-Control: no-store`. Check the response for the actual download. If you later redirect to an object storage URL, the headers you set in Express apply to the redirect. Who sets the headers on the file?
+
+## What runs alongside your Node.js application?
+
+We installed four npm packages for this tutorial. One of them, Supertest, is a development dependency. Would you give it access to your production database password when you run `npm ci` in CI?
+
+Keep production secrets out of the build job. Inject them at runtime from your secret manager, redact cookies and authorization headers from logs and rotate exposed credentials. Run the service as an unprivileged user. For example, in the official Node.js Docker image you can switch to `USER node` before the `CMD` instruction. Give that user write access only where the application needs it.
+
+Commit the lockfile, review changes to transitive dependencies and use `npm ci` for reproducible installs. Check `npm outdated` for available updates and `npm audit` for known advisories. Test upgrades and keep the runtime on the latest patch of a supported LTS line. Updating the version in your local development environment won't update the base image you've already deployed.
+
+A malicious npm release can execute code during installation, well before an advisory exists. If your dependencies allow it, try `npm ci --ignore-scripts` and run your tests. This skips install scripts. The JavaScript you import when the application starts still runs. I go into more detail in [how I harden npm and pnpm configuration](/blog/hardening-your-npm-pnpm-config-for-shai-hulud).
+
+One last exercise. Open your application's routes and look for a feature that accepts an array of IDs. Bulk delete, share selected files, download attachments. Pick two users and write the test for `[101, 103]`. If the operation changes data, query the database afterwards too. Did anything happen to Bob's record?
