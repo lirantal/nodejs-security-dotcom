@@ -1,0 +1,115 @@
+---
+title: 'Why blocking cat and 127.0.0.1 fails in Node.js'
+description: >-
+  What do shell quotes have to do with SSRF? See how a shell and the Node.js URL parser interpret input, and how to prevent command injection and unwanted requests.
+date: '2026-12-25'
+pubDate: '2026-12-25'
+keywords: ['Node.js input validation', 'OS command injection', 'Server-Side Request Forgery']
+slug: 'nodejs-input-validation-command-injection-ssrf'
+draft: false
+tags: ['nodejs', 'security', 'command injection', 'ssrf']
+image: ~/assets/images/blog/nodejs-input-validation.jpg
+---
+
+Can you spot the typo in the following shell command?
+
+```sh
+ec''ho hi
+```
+
+Go ahead and try it in Bash. You’ll get `hi`.
+
+So much for my typo :-)
+
+Now, say you’re building a feature that lets developers run diagnostics on a Node.js application. You’d like them to be able to check which version of the application is deployed. You’d also like to keep the contents of your `.env` file to yourself.
+
+Someone on the team suggests blocking `cat`. After all, what business does anyone have running `cat .env` from a diagnostics page?
+
+I have a question. How do you know they ran `cat`?
+
+## Which command did you just run?
+
+Let’s stick with our friendly `echo` for a minute. What would the following JavaScript code print?
+
+```js
+const command = "ec''ho hi";
+console.log(command.includes('echo')); // false
+```
+
+JavaScript got it right. There’s no `echo` substring in there. Bash got it right too. The two single quotes enclose an empty string. The shell joins the unquoted `ec`, the empty string and the unquoted `ho` into one word. By the time Bash looks up the command, that word is `echo`.
+
+This is where [child_process.exec()](https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback) comes into play. If you pass it a command string, Node.js hands it off to a shell. On Unix, that’s `/bin/sh` by default. You’ve checked the spelling of a command before the shell has even figured out what the command is.
+
+And let’s say you did manage to block every possible spelling of `cat`. How many other programs on your computer can read a file?
+
+## What version is deployed?
+
+Here’s how I’d implement that diagnostics feature in a Node.js ES module at the root of the project.
+
+```js
+import { readFile } from 'node:fs/promises';
+
+const manifest = new URL('./package.json', import.meta.url);
+const { version } = JSON.parse(await readFile(manifest, 'utf8'));
+
+export function getDiagnostics() {
+	return { version };
+}
+```
+
+That’s it. We know which file to read, we know which field to return and we can read it once when the module loads. The developer clicking the button doesn’t get to choose a command. Come to think of it, they don’t even get to choose a filename.
+
+If you actually need to launch a program, I’ve written about [what can go wrong even when you pass arguments separately](/blog/secure-coding-hard-even-cisa-gets-wrong).
+
+## What does 2130706433 have to do with Node.js security?
+
+Let’s add another diagnostic. Is the service we depend on up and running?
+
+Before you reach for `fetch()`, try this little exercise in a Node.js ES module. No network access required.
+
+```js
+import { isIP } from 'node:net';
+
+const host = '2130706433';
+console.log(isIP(host)); // 0
+console.log(new URL(`https://${host}/`).hostname); // 127.0.0.1
+```
+
+Wait a minute. Didn’t Node.js just tell us this wasn’t an IP address?
+
+[net.isIP()](https://nodejs.org/api/net.html#netisipinput) expects an IPv4 address in dotted decimal notation or a valid IPv6 address. The [WHATWG URL parser](https://url.spec.whatwg.org/#concept-ipv4-parser) also accepts a single number for an IPv4 address. Write out `2130706433` in hexadecimal and you get `7f 00 00 01`. Convert each byte back to decimal and there you have it. Good old `127.0.0.1`.
+
+Why should you care? If your code treats a return value of `0` as permission to go ahead and fetch the URL, you’ve just allowed a request to the loopback interface. And whose loopback interface is that? The server running your Node.js application. That’s where Server-Side Request Forgery (SSRF) comes in.
+
+## Who gets to pick the URL?
+
+Our diagnostics page already knows which services the application depends on. I’d put their health check URLs in the application and let the developer pick a service by name.
+
+```js
+const healthChecks = new Map([
+	['catalog', 'https://catalog.example.com/health'],
+	['billing', 'https://billing.example.com/health'],
+]);
+
+export async function isHealthy(service) {
+	const url = healthChecks.get(service);
+	if (!url) throw new TypeError('Unknown service');
+
+	const response = await fetch(url, {
+		redirect: 'error',
+		signal: AbortSignal.timeout(3000),
+	});
+	await response.body?.cancel();
+	return response.ok;
+}
+```
+
+Why bother with `redirect: 'error'` if I’m the one who hardcoded the URLs? Because by default `fetch()` follows redirects. I chose the destination for the first request. Who chose the destination for the second one?
+
+In this example a 2xx response means the service is healthy. A timeout, a redirect or a connection failure rejects the promise, so handle those errors in the route that calls `isHealthy()`.
+
+If you’re building a webhook platform, you probably have a very good reason to let users supply a URL. That’s a different problem. You’ll need to account for DNS resolution, enforce which addresses the client can actually connect to and apply the same policy on every redirect you allow. I’ve shared [an example of how tricky IP address classification can get in the private-ip npm package](/blog/dont-be-fooled-multicast-ssrf-bypass-private-ip).
+
+Here’s a test I like for our diagnostics page. Pass `https://catalog.example.com/health` to `isHealthy()`. Should it work?
+
+It’s the exact URL we trust. And I’d expect the test to fail if we made a single HTTP request. The only input we agreed to accept for that check was `catalog`.
