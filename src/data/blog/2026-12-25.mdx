@@ -1,0 +1,124 @@
+---
+title: "How I'd fix command injection in interactive-git-checkout"
+description: >-
+  What happens when a Git branch name contains an apostrophe? A Node.js fix for CVE-2025-59046 in interactive-git-checkout, with a regression test using Git.
+date: '2026-12-25'
+pubDate: '2026-12-25'
+keywords: ['interactive-git-checkout', 'CVE-2025-59046', 'Node.js command injection', 'child_process.execFile']
+slug: 'command-injection-in-interactive-git-checkout'
+draft: false
+tags: ['nodejs', 'git', 'command injection', 'cve']
+image: ~/assets/images/blog/interactive-git-checkout-branch.jpg
+---
+
+Would you approve a pull request that fixes a command injection vulnerability by checking if the Git branch name is valid?
+
+Before you answer that, try this out in your terminal.
+
+```sh
+git check-ref-format --branch "fix/what's-new"
+```
+
+Here's what Git has to say about it.
+
+```text
+fix/what's-new
+```
+
+Perfectly valid Git branch name. Now, what do you suppose happens to that single quote when you concatenate the branch name to a string and pass it on to a shell?
+
+## But the user selects a branch from a list!
+
+Back in March 2025 I [disclosed a command injection vulnerability in the interactive-git-checkout npm package](/blog/command-injection-vulnerability-in-interactive-git-checkout). It's one of those handy developer tools that saves you the trouble of typing out the entire branch name. You scroll through a list of branches, hit Enter and off you go.
+
+So, where's the user input here?
+
+You picked the branch. **Who named it?**
+
+If I fetch a branch that a fellow developer pushed to our shared repository, I now have a string on my laptop that someone else got to choose. Having Git populate the list of choices in a command-line prompt doesn't change that.
+
+Here's the line of JavaScript from `interactive-git-checkout` that I'm interested in.
+
+```js
+const { stdout, stderr } = await exec(`git checkout ${targetBranch}`);
+```
+
+The package promisifies the Node.js `child_process.exec()` function. On a typical Linux machine, by the time Git gets a chance to do anything, `/bin/sh` has to make sense of the following string.
+
+```text
+git checkout fix/what's-new
+```
+
+The shell sees an opening single quote. Where's the closing one? There isn't one. You get a syntax error and Git never runs.
+
+That's a pretty annoying bug for a developer trying to switch branches. The security issue is that the very same shell also understands syntax for executing commands. And we just let whoever named the branch write part of the shell command.
+
+The [GitHub security advisory for CVE-2025-59046](https://github.com/advisories/GHSA-4wcm-7hjf-6xw5) lists versions up to and including `1.1.4` as vulnerable and lists no patched version. If you installed the tool globally, I'd remove it with `npm uninstall -g interactive-git-checkout` and use Git directly.
+
+## How would you fix this in Node.js?
+
+I'd start by deciding what I want the CLI to do. For this example I'll limit the prompt to existing local branches. I want to switch to the branch I selected. I don't want to create a branch, check out a file or have Git guess which remote branch I meant.
+
+There's a subtlety here if you've read my article on [argument injection and CISA's secure coding guidance](/blog/secure-coding-hard-even-cisa-gets-wrong). You might be tempted to put `--` right after `checkout` to signal the end of the command-line options.
+
+`git checkout -- README.md` restores a file from the index. Imagine having uncommitted changes to that file and finding this out the hard way.
+
+I'd use [git switch](https://git-scm.com/docs/git-switch) instead. Here's my take on the fix. Save this as `switch-branch.mjs` if you want to follow along.
+
+```js
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+const run = promisify(execFile);
+
+export async function switchBranch(branch, cwd) {
+  const { stdout } = await run('git', ['for-each-ref', '--format=%(refname:strip=2)', 'refs/heads/'], { cwd });
+  const branches = stdout.split('\n').filter(Boolean);
+
+  if (!branches.includes(branch)) {
+    throw new Error('Select an existing local branch');
+  }
+
+  await run('git', ['switch', '--no-guess', '--', branch], { cwd });
+}
+```
+
+[Node.js execFile()](https://nodejs.org/api/child_process.html#child_processexecfilefile-args-options-callback) launches Git directly by default. The entire branch name is one argument. That apostrophe? It's just another character in the name. There's nothing to escape.
+
+Why bother looking up the local branches then? Well, `git switch -` takes you back to the previous branch. That's a useful shortcut when I'm typing commands in a terminal. I'd be pretty surprised if the branch picker let me select a value that wasn't even on the menu.
+
+The [for-each-ref](https://git-scm.com/docs/git-for-each-ref) call strips the first two components of `refs/heads/fix/what's-new`. That leaves us with the full local branch name, slash and all. In the CLI I'd use that same list to populate the prompt.
+
+## Did we actually switch branches?
+
+Here's the regression test I'd add. Run it with `node --test switch-branch.test.mjs` alongside the previous file. You'll need Git 2.23 or newer and a recent version of Node.js.
+
+```js
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { switchBranch } from './switch-branch.mjs';
+
+test('switches to a local branch with an apostrophe in its name', async (t) => {
+  const cwd = await mkdtemp(join(tmpdir(), 'branch-picker-'));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+
+  git('init', '-q');
+  git('-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+      'commit', '--allow-empty', '-qm', 'Initial commit');
+  const branch = "fix/what's-new";
+  git('branch', branch);
+
+  await switchBranch(branch, cwd);
+  assert.equal(git('branch', '--show-current'), branch);
+  await assert.rejects(switchBranch('-', cwd), /Select an existing local branch/);
+});
+```
+
+My favorite bit of this test is that both branches point to the exact same commit. If you compared the commit SHA before and after running the CLI, you couldn't tell whether your code did anything at all. Ask Git which branch you're on.
+
+Next time you're reviewing a Node.js CLI and you run into an interactive prompt, follow the code that builds the list of choices. In this case the developer at the keyboard only had to press Enter. Someone else had already done the typing.
