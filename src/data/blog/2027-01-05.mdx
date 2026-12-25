@@ -1,0 +1,84 @@
+---
+title: 'Should you use bcrypt in Node.js in 2027?'
+description: >-
+  I’d pick Argon2id for a new Node.js app. If you already use bcrypt, its 72-byte limit matters most when you migrate passwords at login.
+date: '2027-01-05'
+pubDate: '2027-01-05'
+keywords: ['Node.js password hashing', 'bcrypt npm', 'Argon2id', 'bcrypt migration']
+slug: 'should-you-use-bcrypt-in-nodejs-2027'
+draft: false
+tags: ['nodejs', 'bcrypt', 'argon2', 'cryptography']
+image: ~/assets/images/blog/nodejs-bcrypt-2027.jpg
+---
+
+In 2024, I recommended using bcrypt or scrypt in my [Node.js authentication and cryptography best practices](/blog/owasp-nodejs-authentication-authorization-cryptography-practices). If you followed my advice and installed the `bcrypt` npm package, do you need to send all your users a password reset email?
+
+No. And if you opened a pull request today to add `bcrypt` to a new Node.js application, I’d ask you to use **Argon2id**.
+
+There’s a third pull request I’d spend a bit more time reviewing. It’s the one that migrates your users from bcrypt to Argon2id the next time they log in.
+
+## How many bytes are in a JavaScript string?
+
+Let’s start with a bit of JavaScript. What do you expect the following two lines to print?
+
+```js
+const password = '🔐'.repeat(20);
+
+console.log(password.length);
+console.log(Buffer.byteLength(password, 'utf8'));
+```
+
+You get `40` and `80`. JavaScript’s `String.length` counts UTF-16 code units. Each of those 20 emoji takes up two code units and four bytes when encoded as UTF-8.
+
+Why do I care about the encoding? Because the [bcrypt npm package](https://github.com/kelektiv/node.bcrypt.js#security-issues-and-concerns) uses only the first **72 bytes** of the UTF-8 string. You could add a check for `password.length <= 72` to your Express.js route, write a unit test for a 73-character password, get a green check mark on GitHub and still silently truncate passwords.
+
+I’ve [written about the Okta incident](/blog/okta-bcrypt-security-incident-bun-nodejs) where Okta concatenated a user ID, a username and a password to generate a cache key with bcrypt. Here we managed to exceed the same limit with just the password.
+
+If you still accept new passwords with bcrypt, check `Buffer.byteLength(password, 'utf8')` on the server and reject anything over 72 bytes with a useful validation message. Be careful where you add that check. Put it in the login route and you could lock out users who’ve been signing in just fine for years.
+
+## What changed for Node.js developers?
+
+As of Node.js 24.7.0 you have [crypto.argon2()](https://nodejs.org/api/crypto.html#cryptoargon2algorithm-parameters-callback) available in Node.js core. So, do you still need to npm install anything to hash a password with Argon2id?
+
+You don’t. Would I still use an npm package for this? I would.
+
+The Node.js API gives you a buffer with the derived key. Think about what you’ll need a year from now when you increase the memory cost and someone logs in with a password they set today. Which parameters do you use to verify it? Where did you store the salt?
+
+I like the [argon2 npm package](https://github.com/ranisalt/node-argon2) for this use case. It generates a random salt for you and returns an encoded string that includes the algorithm, version, cost parameters, salt and hash. Here’s what that looks like after you run `npm install argon2` and save the following as `password.mjs`:
+
+```js
+import * as argon2 from 'argon2';
+
+const password = '🔐'.repeat(20); // Example input only
+const storedHash = await argon2.hash(password, { type: argon2.argon2id });
+
+// Show just the algorithm, version and cost parameters.
+console.log(storedHash.split('$').slice(1, 4));
+console.log(await argon2.verify(storedHash, password)); // true
+```
+
+Run `node password.mjs`. The interesting part of the output is the bit that looks like `m=65536,t=3,p=4`. That’s 64 MiB of memory, three passes and four lanes of parallelism. Save the **entire** `storedHash` string in your database. By the way, if your password column is a `VARCHAR(60)` because that’s exactly what you needed for bcrypt, now would be a good time to change it.
+
+The memory cost is a big part of why I prefer Argon2id. If someone gets hold of your password hashes, they’ll need to budget memory for each concurrent password guess. You’ll also pay that cost for every concurrent password verification on your Node.js server.
+
+The [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) recommends a minimum of 19 MiB, two iterations and one lane for Argon2id. It reserves bcrypt for legacy systems with a work factor of at least 10. I’d benchmark the async API with concurrent logins under the same memory limits I deploy to production. Four hashes running at once at 64 MiB each already account for 256 MiB before you factor in the rest of your Node.js application.
+
+## What would I look for in that migration pull request?
+
+Say you’ve just signed up with a long passphrase. You made a typo towards the end of it when you signed in on your phone. The login worked. Your password manager on your laptop still has the original passphrase.
+
+Now the application has a successful return value from `bcrypt.compare()` and the password you typed on your phone. It hashes that input with Argon2id and updates your account.
+
+The next morning you open your laptop and your password manager fills in the correct passphrase. Login failed.
+
+If the typo was past byte 72, bcrypt never checked that part of the password. Argon2id will. We’ve effectively let a login request change your password without asking you.
+
+Here’s how I’d roll out the migration for an application that passed UTF-8 passwords directly to bcrypt:
+
+1. Use Argon2id for signups, password changes and resets. Keep the bcrypt verifier around for existing accounts.
+2. After a successful bcrypt verification, rehash the submitted password with Argon2id if it’s **under 72 bytes**. Only update the row if the stored hash still matches the one you verified. You don’t want a slow login request to undo a password reset.
+3. At **72 bytes or more**, take the user through your verified password change or recovery flow. Have them explicitly set the password they want to use going forward.
+
+Why include exactly 72 bytes? Because the old hash can’t tell you whether the user originally supplied 72 bytes or 82. If you’ve always enforced a 72-byte limit at every point where a password could be set, you have information I don’t have in this example.
+
+That’s the question I’d leave on the pull request. Can you show me what the signup and password reset routes accepted when this password was set? I’m more interested in that bit of Git history than in which version of bcrypt you have in your `package-lock.json` today.
