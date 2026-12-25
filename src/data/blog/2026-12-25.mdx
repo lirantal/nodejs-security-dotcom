@@ -1,0 +1,171 @@
+---
+title: 'How to allow npm install scripts selectively with LavaMoat'
+description: >-
+  Keep ignore-scripts enabled in .npmrc, run one npm package’s postinstall with LavaMoat, and see what happens to that permission when you upgrade the package.
+date: '2026-12-25'
+pubDate: '2026-12-25'
+keywords: ['npm ignore-scripts', 'LavaMoat allow-scripts', 'npm postinstall']
+slug: 'npm-allow-scripts-lavamoat'
+draft: false
+tags: ['nodejs', 'npm', 'malicious packages', 'supply chain security']
+image: ~/assets/images/blog/npm-allow-scripts-lavamoat.jpg
+---
+
+So you added `ignore-scripts=true` to your `.npmrc` file and now your build is broken. Do you remove that one line and try again?
+
+In [my article on npm ignore-scripts](/blog/npm-ignore-scripts-best-practices-as-security-mitigation-for-malicious-packages) I recommended disabling npm lifecycle scripts. After all, why would a transitive dependency get to execute arbitrary commands on your laptop just because you ran `npm install`?
+
+Well, what if one of your dependencies actually needs to execute a command? Say it downloads a browser binary for your end-to-end tests. You'd like to allow that one npm package to run its `postinstall` script. What about the other 800 dependencies in your `node_modules` directory?
+
+Let's try this out with [LavaMoat](https://github.com/LavaMoat/LavaMoat). We'll write our own npm package so you know exactly what you're about to allow. Then we'll bump the patch version and see if we still have permission to run the script. That last bit surprised me.
+
+## Getting started with allow-scripts setup
+
+I used Node.js 24, npm 11.9.0 and `@lavamoat/allow-scripts` 5.1.1 for this example. From a terminal, create a new Node.js project and run the following commands:
+
+```sh
+mkdir demo
+cd demo
+npm init -y
+npm install --save-dev --ignore-scripts @lavamoat/allow-scripts@5.1.1
+npx --no-install allow-scripts setup
+```
+
+Why pass `--ignore-scripts` on that first install? Think about doing this in an existing project. You're about to install a tool to disable lifecycle scripts and in the process you could end up running them all!
+
+Also, pay attention to the npm package name. The executable is called `allow-scripts` but the package is scoped to `@lavamoat`. I use `npx --no-install` so that if I missed the installation step, npx won't go off and fetch an entirely different package called `allow-scripts`.
+
+Have a look at the `.npmrc` file that `setup` created in the root of the project:
+
+```ini
+ignore-scripts=true
+```
+
+You'll also find a rather oddly named dev dependency in your `package.json` file, `@lavamoat/preinstall-always-fail`. It does exactly what it says. If someone accidentally removes the `.npmrc` file and npm runs that package's `preinstall`, the install fails. Treat this as a warning that something went wrong. Other scripts may have already run by then.
+
+## Did npm install my package?
+
+Let's create a package called `greeting` that generates a file at install time. Run these commands from the `demo` directory:
+
+```sh
+mkdir greeting
+cd greeting
+npm init -y
+npm pkg set scripts.postinstall="node generate.cjs"
+```
+
+Create a file named `generate.cjs` in the `greeting` directory with this one line of JavaScript:
+
+```js
+require('node:fs').writeFileSync('hello.txt', 'Hello from postinstall!\n')
+```
+
+Now package it up and install it in the parent project. We can do all of this locally without publishing anything to the npm registry.
+
+```sh
+npm pack --silent
+cd ..
+npm install ./greeting/greeting-1.0.0.tgz
+ls node_modules/greeting
+```
+
+Here's what I got back:
+
+```text
+generate.cjs  package.json
+```
+
+Where's `hello.txt`? npm successfully installed the package. It skipped the very script that generates the file our application expects to find.
+
+## How do I allow just one npm package to run its postinstall?
+
+From the `demo` directory, ask LavaMoat to find dependencies with install scripts:
+
+```sh
+npx --no-install allow-scripts auto
+```
+
+Open the project's `package.json` file. Here's the section that was added to mine:
+
+```json
+{
+  "lavamoat": {
+    "allowScripts": {
+      "@lavamoat/preinstall-always-fail#3.0.2": false,
+      "greeting#1.0.0": false
+    }
+  }
+}
+```
+
+Both entries are set to `false`. Go ahead and run `npx --no-install allow-scripts run` at this point and you'll get a message that says `no allowed lifecycle scripts found in configuration`.
+
+Before you change that, take a look at what actually shipped in the npm package:
+
+```sh
+cat node_modules/greeting/package.json
+cat node_modules/greeting/generate.cjs
+```
+
+I like doing this exercise because reading `"postinstall": "node generate.cjs"` tells you very little about what the script does. In our case we can follow it all the way down to a single file write.
+
+In the parent project's `package.json`, change just the `"greeting#1.0.0"` entry to `true`. Leave the LavaMoat guard set to `false`. Now run:
+
+```sh
+npx --no-install allow-scripts run
+cat node_modules/greeting/hello.txt
+```
+
+And there it is:
+
+```text
+Hello from postinstall!
+```
+
+We still have `ignore-scripts=true` in our `.npmrc` file. We explicitly asked LavaMoat to run the approved package's lifecycle scripts. The permission covers the package's install hooks, and LavaMoat also runs lifecycle scripts for the top-level project. An approved script can access files and environment variables available to the process. There's no sandbox here.
+
+## What happens when you upgrade an npm package?
+
+Let's release a patch version of our little npm package. Keep the script exactly as it is.
+
+```sh
+cd greeting
+npm pkg set version=1.0.1
+npm pack --silent
+cd ..
+npm install ./greeting/greeting-1.0.1.tgz
+npx --no-install allow-scripts run
+```
+
+The last command exited with a status code of 1. Here's the interesting part of the output:
+
+```text
+packages missing configuration:
+- greeting#1.0.1 [1 location(s)]
+```
+
+Great, right? I approved version 1.0.0 and now I'm being asked to review 1.0.1.
+
+The CLI suggests running `npx --no-install allow-scripts auto` to populate the configuration. I did. Have a look at the change it made in `package.json`:
+
+```diff
+-      "greeting#1.0.0": true
++      "greeting#1.0.1": true
+```
+
+Did you catch that? The first time we ran `auto`, our new dependency was denied by default. This time, **the approval followed the version bump**. With `@lavamoat/allow-scripts` 5.1.1, running `auto` followed by `run` would have executed the new version's script without requiring a separate approval.
+
+## Running LavaMoat in CI
+
+Here's what I'd put in the build job, with dev dependencies installed:
+
+```sh
+npm ci
+npx --no-install allow-scripts run
+```
+
+Commit the project's `.npmrc`, `package.json` and `package-lock.json` together. If you're checking in this demo you'll also need the local tarball referenced by the lockfile.
+
+I leave `auto` out of CI. When a dependency update fails the build, I want to see the proposed policy change in the pull request alongside the lockfile change. And if the maintainer left `"postinstall": "node generate.cjs"` untouched? I'd still want to know what changed in `generate.cjs`.
+
+For more on the available commands, see the [LavaMoat allow-scripts guide](https://lavamoat.github.io/guides/allow-scripts/). If you're reviewing the rest of your package manager settings, I've also written about [hardening npm and pnpm against supply chain attacks](/blog/hardening-your-npm-pnpm-config-for-shai-hulud).
