@@ -1,0 +1,98 @@
+---
+title: 'Should you hash or encrypt passwords in Node.js?'
+description: >-
+  Learn how to hash and verify passwords with Argon2id in Node.js and why a failed login can leave a plaintext password in your application logs.
+date: '2026-12-25'
+pubDate: '2026-12-25'
+keywords: ['Node.js password hashing', 'Argon2id', 'password encryption', 'secure logging']
+slug: 'nodejs-password-hashing-encryption-security-best-practices'
+draft: false
+tags: ['nodejs', 'password', 'hashing', 'authentication']
+image: ~/assets/images/blog/nodejs-password-hashing.jpg
+---
+
+When was the last time you typed your password into the email field of a login form?
+
+I’m asking because if you’re a Node.js developer and you’ve taken care to redact the `password` property from your application logs, I have a follow-up question for you. What do you log when you can’t find a user by their email address?
+
+Think plaintext passwords are a thing of the past? Have a look at this security notice from Replit.
+
+![Replit notice about potential employee access to a small subset of user passwords in plaintext and a request to reset them](/images/blog/replit-plaintext-password.png)
+
+Replit attributed the potential access to a security configuration issue and said it had no evidence of misuse. The notice doesn’t say where those passwords were visible. Can we conclude that Replit stored plaintext passwords in its users table? No. As we’ll see in a minute, you can do everything right with password hashing and still end up storing a plaintext password elsewhere.
+
+## Should you encrypt passwords in Node.js?
+
+Let’s say you’re building a Node.js application that sends transactional emails. You have two passwords to deal with. One belongs to the user who just signed up for your application. The other is the SMTP password you use to send them a welcome email.
+
+When you connect to the mail server, your application needs to retrieve the SMTP credential. That’s a good use case for a secrets manager. If you manage encrypted credentials yourself, you’ll also need to manage access to the key that decrypts them.
+
+Now, when would you need to retrieve the original password the user signed up with?
+
+You don’t. When the user logs in, they provide you with a password. All you need to do is verify that it matches the one they signed up with. **Store a password hash.** If they forget their password, give them a way to set a new one using a short-lived, single-use reset link.
+
+What about encrypting the database? By all means, do that too. Once your Node.js application issues a `SELECT` query, the database happily returns the contents of the password column. What would you like that query to return?
+
+## How to hash and verify a password in Node.js
+
+If you’re reaching for `crypto.createHash('sha256')`, hold on. SHA-256 is designed to be fast. With password storage you want each verification to cost time and memory, even if someone gets hold of a copy of your database and can bypass all the rate limiting you’ve applied to your login route.
+
+I’ll use Argon2id, the first choice in the [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Let’s install the [argon2 npm package](https://www.npmjs.com/package/argon2) and try a little experiment.
+
+```sh
+npm install argon2
+```
+
+Save the following JavaScript code to a file called `password.mjs` and run it with `node password.mjs`.
+
+```js
+import argon2 from 'argon2';
+
+const password = 'this is a throwaway example';
+const passwordHash = await argon2.hash(password, { type: argon2.argon2id });
+const anotherHash = await argon2.hash(password, { type: argon2.argon2id });
+
+console.log(passwordHash === anotherHash);
+console.log(await argon2.verify(passwordHash, password));
+console.log(await argon2.verify(passwordHash, 'a typo'));
+```
+
+What do you expect the first `console.log()` to print? We’ve used the exact same password twice.
+
+```text
+false
+true
+false
+```
+
+The first time you call `argon2.hash()` the library generates a random salt. The second time you call it you get a fresh salt. This is also why two users who happen to choose the same password end up with different values in your database.
+
+So how did the second `console.log()` print `true`? Where did `verify()` get the salt from?
+
+It’s right there in `passwordHash`. The string starts with `$argon2id$` and includes the version, the cost parameters, the salt and the resulting hash. At signup, persist that **entire string**. At login, fetch it from the database and pass it as the first argument to `argon2.verify()`. The second argument is the password from the login form.
+
+How expensive is that call? With version 0.44.0 of the npm package, the defaults include `m=65536,t=3,p=4`. That’s 65,536 KiB (64 MiB) of memory per hash, three passes and a parallelism of four. Four hashes running at the same time already account for about 256 MiB of memory. How much memory did you allocate to that Node.js container?
+
+Benchmark concurrent logins with your actual resource limits. Apply rate limits to login and signup requests and bound the number of password operations you run concurrently. An asynchronous JavaScript API still needs memory to do the work.
+
+## Where else did you store the plaintext password?
+
+Back to that login form. Here’s a line of code you might come across in an Express.js application when the database lookup fails.
+
+```js
+logger.warn({ email: req.body.email }, 'User not found');
+```
+
+No `req.body.password` in sight. Yet if I paste my password into the wrong field and the request makes it to your server, you’ve just shipped my password to your logging service. You might even have a much longer retention period for those logs than you do for deleted user accounts.
+
+What information did you actually need to troubleshoot the failed login? If you want to correlate the failure with other events for the same request, you can use a server-generated request ID. For example, with a request ID assigned by your Express.js middleware, I’d log the following.
+
+```js
+logger.warn({ requestId: req.id }, 'Login failed');
+```
+
+I’d also check what the middleware logs **before** the request makes it to the route handler. Does your error reporting SDK attach the request body to an exception? What happens when the database is down and the login route throws?
+
+Here’s a test I’d add to your [Node.js authentication](/blog/owasp-nodejs-authentication-authorization-cryptography-practices) test suite. Use a unique, fake password in a test environment and capture the logs and error reports. Exercise a successful login, a failed login and a database error. Repeat the failed login with the fake password in the email field. Use a value that looks like an email address so it passes form validation.
+
+Assert that the value never appears in any of those records. That last test is the one I’d expect to catch a bug even if you’ve already configured your logger to redact `password`.
